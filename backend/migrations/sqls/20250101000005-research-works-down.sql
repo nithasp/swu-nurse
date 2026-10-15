@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS work_members;
+DROP TABLE IF EXISTS textbooks;
+DROP TABLE IF EXISTS articles;
+DROP TABLE IF EXISTS researches;

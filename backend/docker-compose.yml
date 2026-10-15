@@ -1,0 +1,23 @@
+name: swu-nurse-database
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: swu-nurse-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: swu_user
+      POSTGRES_PASSWORD: swu_pass
+      POSTGRES_DB: swu_nurse_dev
+    ports:
+      - '127.0.0.1:5434:5432'
+    volumes:
+      - swu_postgres17_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U swu_user -d swu_nurse_dev']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  swu_postgres17_data:

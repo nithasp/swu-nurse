@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS personnel_trainings;
+DROP TABLE IF EXISTS personnel_leaves;
+DROP TABLE IF EXISTS personnel_contracts;
+DROP TABLE IF EXISTS personnel_education_additional_progress;
+DROP TABLE IF EXISTS personnel_education_additionals;
+DROP TABLE IF EXISTS personnel_educations;
+DROP TABLE IF EXISTS personnel_currencies;
+DROP TABLE IF EXISTS personnel_addresses;
+DROP TABLE IF EXISTS personnel_emergency_contacts;
+DROP TABLE IF EXISTS personnel_current_address;
+DROP TABLE IF EXISTS personnel_history;
+DROP TABLE IF EXISTS personnel_info;

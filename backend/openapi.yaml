@@ -1,0 +1,1044 @@
+openapi: 3.0.3
+
+info:
+  title: SWU Nurse API
+  version: 1.0.0
+  description: |
+    REST API for the Faculty of Nursing (SWU) academic & personnel management system: accounts and
+    roles, personnel records with their sub-records (addresses, rate holdings, education, further
+    education, training, contracts, leave, CV), research works (researches, articles, textbooks),
+    academic service projects, dashboards, reports, master data, usage history and file uploads
+    stored on Cloudflare R2 or the local disk.
+
+    A GraphQL endpoint with the same data lives at `POST /graphql`, with the Altair client at `/altair`.
+
+    ## Base path
+
+    Every REST route is served under `/api/v1`, e.g. `POST /api/v1/auth/login`. The paths below
+    leave the prefix out.
+
+    ## Response envelope
+
+    Every route answers with the same envelope the frontend reads:
+
+    ```json
+    { "code": 20000, "message": "สำเร็จ", "responseObject": { } }
+    ```
+
+    `code` is `20000` on success. Errors keep the HTTP status and use a numeric code the client
+    keys on: `40000` invalid request, `40100` token missing/expired/invalid (the client returns to
+    the login page), `40101` wrong credentials, `40300` forbidden, `40301` demo account is
+    read-only, `40400` not found, `40900` conflict, `42900` rate limited, `50000` internal error.
+
+    ## Pagination
+
+    Lists take `offset` (default 0) and `max` (page size, default 10; `-1` returns everything) and
+    answer with the list under its own key plus `total`.
+
+    ## Authentication
+
+    Sign in with `POST /auth/login` (or `POST /auth/demo` for the shared demo account) and send
+    the returned token on every other call:
+
+    ```
+    Authorization: Bearer <token>
+    ```
+
+    Tokens are HS256 JWTs bound to a server-side session row; `PUT /auth/logout` revokes the
+    session so the token stops working at once. Each role grants a set of menu permissions; a
+    route answers `403` when the selected role lacks the menu it belongs to.
+
+    ## Dates
+
+    Request bodies send timestamps as ISO 8601 (`YYYY-MM-DDTHH:mm:ssZ`) and calendar dates as
+    `YYYY-MM-DD`. Years in filters (`year`, `recordYear`) are Buddhist years (พ.ศ.).
+
+servers:
+  - url: /api/v1
+
+tags:
+  - name: Auth
+  - name: Account
+  - name: Roles
+  - name: Personnel
+  - name: Personnel sub-records
+  - name: Research
+  - name: Articles
+  - name: Textbooks
+  - name: Academic services
+  - name: Dashboards
+  - name: Reports
+  - name: Master data
+  - name: Master data management
+  - name: History
+  - name: Files
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    offset:
+      name: offset
+      in: query
+      schema: { type: integer, default: 0 }
+    max:
+      name: max
+      in: query
+      description: Page size; -1 returns everything
+      schema: { type: integer, default: 10 }
+    keyword:
+      name: keyword
+      in: query
+      schema: { type: string }
+    id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer }
+    subId:
+      name: subId
+      in: path
+      required: true
+      schema: { type: integer }
+    masterType:
+      name: type
+      in: path
+      required: true
+      description: prefix, personnelType, personnelStatus, workBranch, agency, position, academicPosition, contractType, leaveType, trainingType, educationLevel, educationCert, educationBranch, educationInstitution, reportTopic, impactFactor, textbookImpactFactor, inventionType
+      schema: { type: string }
+  schemas:
+    Envelope:
+      type: object
+      properties:
+        code: { type: integer, example: 20000 }
+        message: { type: string, example: สำเร็จ }
+        responseObject: { nullable: true }
+    Error:
+      type: object
+      properties:
+        code: { type: integer, example: 40100 }
+        message: { type: string }
+        responseObject: { nullable: true, example: null }
+        error: { type: string, example: token_expired }
+    Profile:
+      type: object
+      properties:
+        id: { type: integer }
+        username: { type: string }
+        firstname: { type: string }
+        lastname: { type: string }
+        email: { type: string }
+        selectedRoleId: { type: integer }
+        roleName: { type: string }
+        isDemo: { type: boolean }
+    LoginResult:
+      type: object
+      properties:
+        token: { type: string }
+        profile: { $ref: '#/components/schemas/Profile' }
+        roles:
+          type: array
+          items: { $ref: '#/components/schemas/IdName' }
+        setFirstTimePass:
+          type: boolean
+          description: false when the account must change its password before using the system
+    IdName:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+    FileChange:
+      type: object
+      description: Attach (`add`) or detach and delete (`delete`) an uploaded file
+      properties:
+        fileId: { type: integer }
+        add: { type: boolean }
+        delete: { type: boolean }
+    FileRef:
+      type: object
+      properties:
+        fileId: { type: integer }
+        filename: { type: string }
+        url: { type: string }
+        link: { type: string }
+    Person:
+      type: object
+      description: Owner or member of a research work
+      properties:
+        userId: { type: integer, description: 0 for an external person }
+        prefix: { type: integer }
+        positionId: { type: integer }
+        personnelType: { type: integer, description: master id of บุคลากรภายใน / บุคลากรภายนอก }
+        name: { type: string, description: Free-text name for external people }
+  responses:
+    Unauthorized:
+      description: Token missing, expired or revoked (code 40100)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: The selected role lacks this menu (code 40300) or the demo account is read-only (40301)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Ok:
+      description: Success envelope
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+    Xlsx:
+      description: An .xlsx workbook
+      content:
+        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+          schema: { type: string, format: binary }
+
+security:
+  - bearerAuth: []
+
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Sign in with username and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string, example: admin@swu.ac.th }
+                password: { type: string, example: Admin@12345678 }
+      responses:
+        '200':
+          description: Token, profile and the roles to choose from
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - properties:
+                      responseObject: { $ref: '#/components/schemas/LoginResult' }
+        '401':
+          description: Wrong credentials (code 40101)
+  /auth/demo:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Sign in as the shared demo account without a password
+      description: Used by the frontend to open the site for visitors. Answers 404 when DEMO_LOGIN_ENABLED=false.
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /auth/register:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Create an account with the default role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password, firstname, lastname]
+              properties:
+                username: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                confirmPassword: { type: string }
+                firstname: { type: string }
+                lastname: { type: string }
+      responses:
+        '201': { $ref: '#/components/responses/Ok' }
+        '409': { description: Username already exists }
+  /auth/logout:
+    put:
+      tags: [Auth]
+      summary: Revoke the current session
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /account/profile:
+    get:
+      tags: [Account]
+      summary: Profile of the signed-in user
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /account/role:
+    get:
+      tags: [Account]
+      summary: Roles the user may act as
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    put:
+      tags: [Account]
+      summary: Select the active role
+      parameters:
+        - name: roleId
+          in: query
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /account/setFirstTime:
+    post:
+      tags: [Account]
+      summary: Set the password on first login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password: { type: string }
+                confirmPassword: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /account/permission:
+    get:
+      tags: [Account]
+      summary: Sidebar menu tree with permission flags for the selected role
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /role:
+    get:
+      tags: [Roles]
+      summary: List roles
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+        - $ref: '#/components/parameters/keyword'
+        - name: enabled
+          in: query
+          schema: { type: string, enum: ['2', '1', '0'] }
+          description: 2 = all, 1 = enabled, 0 = disabled
+        - name: permissionIds
+          in: query
+          schema: { type: string }
+          description: Comma-separated permission ids
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Roles]
+      summary: Create a role
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                enabled: { type: boolean }
+                permissionIds: { type: array, items: { type: integer } }
+      responses:
+        '201': { $ref: '#/components/responses/Ok' }
+  /role/permission:
+    get:
+      tags: [Roles]
+      summary: Permissions that can be granted to a role
+      parameters:
+        - $ref: '#/components/parameters/keyword'
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /role/{id}:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      tags: [Roles]
+      summary: Role detail
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Roles]
+      summary: Update a role
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    delete:
+      tags: [Roles]
+      summary: Delete a role (refused for the fixed admin role or while users hold it)
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /personnel/list:
+    get:
+      tags: [Personnel]
+      summary: List personnel
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+        - $ref: '#/components/parameters/keyword'
+        - { name: agencyIds, in: query, schema: { type: string }, description: Comma-separated agency ids }
+        - { name: personnelStatusIds, in: query, schema: { type: string } }
+        - { name: dateStartedAtSwuA, in: query, schema: { type: string, format: date-time } }
+        - { name: dateStartedAtSwuB, in: query, schema: { type: string, format: date-time } }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /personnel/short:
+    get:
+      tags: [Personnel]
+      summary: Personnel id/fullname pairs for dropdowns
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+        - $ref: '#/components/parameters/keyword'
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /personnel/add:
+    post:
+      tags: [Personnel]
+      summary: Create a personnel account and record
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username: { type: string }
+                password: { type: string }
+                enabled: { type: boolean }
+                roles: { type: array, items: { type: integer } }
+                info: { type: object, description: Registration fields (prefixId, firstname, lastname, citizenId, dateStartedAtSwu, personnelTypeId, imageId, ...) }
+      responses:
+        '201': { $ref: '#/components/responses/Ok' }
+  /personnel/template:
+    get:
+      tags: [Personnel]
+      summary: Excel import template
+      responses:
+        '200': { $ref: '#/components/responses/Xlsx' }
+  /personnel/export:
+    get:
+      tags: [Personnel]
+      summary: Export the filtered list as Excel
+      responses:
+        '200': { $ref: '#/components/responses/Xlsx' }
+  /personnel/import:
+    post:
+      tags: [Personnel]
+      summary: Import personnel from an uploaded template (see POST /fileupload)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fileId: { type: integer }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /personnel/{id}:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      tags: [Personnel]
+      summary: Personnel detail (account, roles and registration info)
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Personnel]
+      summary: Update personnel
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    delete:
+      tags: [Personnel]
+      summary: Delete personnel (soft delete, sessions revoked)
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /personnel/{id}/changePassword:
+    post:
+      tags: [Personnel]
+      summary: Reset a personnel password
+      parameters:
+        - $ref: '#/components/parameters/id'
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /personnel/{id}/history:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      tags: [Personnel]
+      summary: Personal history and current address
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Personnel]
+      summary: Save personal history and current address
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /personnel/{id}/emergency/list:
+    get:
+      tags: [Personnel]
+      summary: Emergency contacts
+      parameters:
+        - $ref: '#/components/parameters/id'
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /personnel/{id}/emergency:
+    post:
+      tags: [Personnel]
+      summary: Create or update emergency contacts (id 0 inserts)
+      parameters:
+        - $ref: '#/components/parameters/id'
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /personnel/{id}/emergency/{emergencyId}:
+    delete:
+      tags: [Personnel]
+      summary: Delete an emergency contact
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - { name: emergencyId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /personnel/{id}/cv:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      tags: [Personnel]
+      summary: CV file reference
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Personnel]
+      summary: Upload a CV (multipart field `file`, .pdf/.docx)
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    delete:
+      tags: [Personnel]
+      summary: Remove the CV
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /personnel/{id}/{resource}/list:
+    get:
+      tags: [Personnel sub-records]
+      summary: List a personnel sub-record
+      description: |
+        `resource` is one of `address`, `currency` (rate holding), `education`, `educationAdditional`
+        (further education), `educationAdditionalProgress` (takes `educationAdditionalId`), `contract`,
+        `leave`, `training`. The list comes back under `addressList`, `currencyList`, `educations`,
+        `contracts`, `leaves` or `trainings` plus `total`.
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - { name: resource, in: path, required: true, schema: { type: string } }
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /personnel/{id}/{resource}:
+    post:
+      tags: [Personnel sub-records]
+      summary: Create a sub-record (body may carry `files` as FileChange[])
+      parameters:
+        - $ref: '#/components/parameters/id'
+        - { name: resource, in: path, required: true, schema: { type: string } }
+      responses:
+        '201': { $ref: '#/components/responses/Ok' }
+  /personnel/{id}/{resource}/{subId}:
+    parameters:
+      - $ref: '#/components/parameters/id'
+      - { name: resource, in: path, required: true, schema: { type: string } }
+      - $ref: '#/components/parameters/subId'
+    get:
+      tags: [Personnel sub-records]
+      summary: Sub-record detail with its files
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Personnel sub-records]
+      summary: Update a sub-record
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    delete:
+      tags: [Personnel sub-records]
+      summary: Delete a sub-record and its files
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /personnel/leave/report/list:
+    get:
+      tags: [Reports]
+      summary: Leave report
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+        - $ref: '#/components/parameters/keyword'
+        - { name: agencies, in: query, schema: { type: string } }
+        - { name: leaveType, in: query, schema: { type: string } }
+        - { name: dateStart, in: query, schema: { type: string, format: date-time } }
+        - { name: dateEnd, in: query, schema: { type: string, format: date-time } }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /personnel/training/report/list:
+    get:
+      tags: [Reports]
+      summary: Training report (count of trainings per person per year)
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+        - { name: agencyId, in: query, schema: { type: string } }
+        - { name: trainingTypeId, in: query, schema: { type: string } }
+        - { name: yearType, in: query, schema: { type: string, enum: ['1', '2'] }, description: 1 budget year, 2 education year }
+        - { name: year, in: query, schema: { type: string }, description: Buddhist year }
+        - { name: numberOfYears, in: query, schema: { type: string, enum: ['1', '2'] }, description: 1 = 3 years, 2 = 6 years }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /academic/report/list:
+    get:
+      tags: [Reports]
+      summary: Academic services integrated with teaching/research
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+        - $ref: '#/components/parameters/keyword'
+        - { name: educationYear, in: query, schema: { type: string }, description: Comma-separated educationYear master ids }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /researches:
+    get:
+      tags: [Research]
+      summary: List researches (also used by the research dashboard)
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+        - $ref: '#/components/parameters/keyword'
+        - { name: recordYear, in: query, schema: { type: string }, description: Comma-separated Buddhist years }
+        - { name: leaderId, in: query, schema: { type: string } }
+        - { name: dataTypeId, in: query, schema: { type: string }, description: Impact factor ids }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Research]
+      summary: Create a research
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                datePublish: { type: string, format: date }
+                leader: { $ref: '#/components/schemas/Person' }
+                members: { type: array, items: { $ref: '#/components/schemas/Person' } }
+                contractNumber: { type: string }
+                dateContractStart: { type: string, format: date }
+                dateContractEnd: { type: string, format: date }
+                fundingId: { type: integer }
+                budgetSponser: { type: string }
+                budgetAmount: { type: number }
+                humanEthicsCertificate: { type: string }
+                publisher: { type: string }
+                impactFactorId: { type: integer }
+                weight: { type: number }
+                cost: { type: number }
+                files: { type: array, items: { $ref: '#/components/schemas/FileChange' } }
+      responses:
+        '201': { $ref: '#/components/responses/Ok' }
+  /researches/{id}:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      tags: [Research]
+      summary: Research detail (`responseObject.researches`)
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Research]
+      summary: Update a research
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    delete:
+      tags: [Research]
+      summary: Delete a research
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /researches/template:
+    get:
+      tags: [Research]
+      summary: Excel import template
+      responses:
+        '200': { $ref: '#/components/responses/Xlsx' }
+  /researches/export:
+    get:
+      tags: [Research]
+      summary: Export the filtered list
+      responses:
+        '200': { $ref: '#/components/responses/Xlsx' }
+  /researches/import:
+    post:
+      tags: [Research]
+      summary: Import from an uploaded template
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /article:
+    get:
+      tags: [Articles]
+      summary: List articles
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+        - $ref: '#/components/parameters/keyword'
+        - { name: recordYear, in: query, schema: { type: string } }
+        - { name: authorId, in: query, schema: { type: string } }
+        - { name: articleType, in: query, schema: { type: string } }
+        - { name: dataTypeId, in: query, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Articles]
+      summary: Create an article (body like research plus `articleType`, `author`)
+      responses:
+        '201': { $ref: '#/components/responses/Ok' }
+  /article/{id}:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      tags: [Articles]
+      summary: Article detail (`responseObject.article`)
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Articles]
+      summary: Update an article
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    delete:
+      tags: [Articles]
+      summary: Delete an article
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /article/template:
+    get:
+      tags: [Articles]
+      summary: Excel import template
+      responses:
+        '200': { $ref: '#/components/responses/Xlsx' }
+  /article/export:
+    get:
+      tags: [Articles]
+      summary: Export the filtered list
+      responses:
+        '200': { $ref: '#/components/responses/Xlsx' }
+  /article/import:
+    post:
+      tags: [Articles]
+      summary: Import from an uploaded template
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /textbook:
+    get:
+      tags: [Textbooks]
+      summary: List textbooks
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+        - $ref: '#/components/parameters/keyword'
+        - { name: recordYear, in: query, schema: { type: string } }
+        - { name: textbookOwner, in: query, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Textbooks]
+      summary: Create a textbook (body like research plus `author`, `experts`, `funding` text)
+      responses:
+        '201': { $ref: '#/components/responses/Ok' }
+  /textbook/{id}:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      tags: [Textbooks]
+      summary: Textbook detail (`responseObject.textbook`)
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Textbooks]
+      summary: Update a textbook
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    delete:
+      tags: [Textbooks]
+      summary: Delete a textbook
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /textbook/template:
+    get:
+      tags: [Textbooks]
+      summary: Excel import template
+      responses:
+        '200': { $ref: '#/components/responses/Xlsx' }
+  /textbook/export:
+    get:
+      tags: [Textbooks]
+      summary: Export the filtered list
+      responses:
+        '200': { $ref: '#/components/responses/Xlsx' }
+  /textbook/import:
+    post:
+      tags: [Textbooks]
+      summary: Import from an uploaded template
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /academic/list:
+    get:
+      tags: [Academic services]
+      summary: List academic service projects
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+        - $ref: '#/components/parameters/keyword'
+        - { name: educationYearIds, in: query, schema: { type: string }, description: Comma-separated educationYear master ids }
+        - { name: budgetSourceIds, in: query, schema: { type: string } }
+        - { name: ownerIds, in: query, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /academic/owner:
+    get:
+      tags: [Academic services]
+      summary: Project owners for the filter dropdown
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /academic:
+    post:
+      tags: [Academic services]
+      summary: Create a project (budgetSourceId 1 = income, 2 = government budget, 3 = registration fee)
+      responses:
+        '201': { $ref: '#/components/responses/Ok' }
+  /academic/{id}:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      tags: [Academic services]
+      summary: Project detail (`responseObject.academic`)
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Academic services]
+      summary: Update a project
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    delete:
+      tags: [Academic services]
+      summary: Delete a project
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /academic/template:
+    get:
+      tags: [Academic services]
+      summary: Excel import template
+      responses:
+        '200': { $ref: '#/components/responses/Xlsx' }
+  /academic/export:
+    get:
+      tags: [Academic services]
+      summary: Export the filtered list
+      responses:
+        '200': { $ref: '#/components/responses/Xlsx' }
+  /academic/import:
+    post:
+      tags: [Academic services]
+      summary: Import from an uploaded template
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /dashboard/personnel/agency:
+    get:
+      tags: [Dashboards]
+      summary: Personnel per agency with vacancies and percentages (`/export` variant returns .xlsx)
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /dashboard/personnel/educationLevel:
+    get:
+      tags: [Dashboards]
+      summary: Highest education level per personnel type
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /dashboard/personnel/academicPosition:
+    get:
+      tags: [Dashboards]
+      summary: Academic positions per personnel type
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /dashboard/researches/percent:
+    get:
+      tags: [Dashboards]
+      summary: Researches, articles and textbooks per year
+      parameters:
+        - { name: yearType, in: query, schema: { type: string, enum: ['1', '2'] }, description: 1 calendar, 2 education year }
+        - { name: year, in: query, schema: { type: string } }
+        - { name: numberOfYears, in: query, schema: { type: string, enum: ['1', '2'] } }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /dashboard/researches/year:
+    get:
+      tags: [Dashboards]
+      summary: Research count per lecturer per year
+      parameters:
+        - { name: agency, in: query, schema: { type: integer } }
+        - { name: leader, in: query, schema: { type: string } }
+        - { name: researches, in: query, schema: { type: string } }
+        - { name: yearType, in: query, schema: { type: string } }
+        - { name: year, in: query, schema: { type: string } }
+        - { name: numberOfYear, in: query, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /dashboard/researches/agency:
+    get:
+      tags: [Dashboards]
+      summary: Research count per agency per year
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /dashboard/researches/funding:
+    get:
+      tags: [Dashboards]
+      summary: Internal vs external funding per year
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /dashboard/academic/owner/summary:
+    get:
+      tags: [Dashboards]
+      summary: Academic projects per owner per year
+      parameters:
+        - { name: ownerIds, in: query, schema: { type: string } }
+        - { name: yearType, in: query, schema: { type: string, enum: [budget, education] } }
+        - { name: year, in: query, schema: { type: string } }
+        - { name: yearPrevCount, in: query, schema: { type: string, enum: ['3', '6'] } }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /dashboard/academic/budgetSource/summary:
+    get:
+      tags: [Dashboards]
+      summary: Budget per source per budget year
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /dashboard/academic/budgetSource/amountSummary:
+    get:
+      tags: [Dashboards]
+      summary: Project count per source per year
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /master/{list}:
+    get:
+      tags: [Master data]
+      summary: Lookup list for a dropdown
+      description: |
+        `list` is one of prefix, internalPrefix, personnelType, personnelStatus, agency, position, workBranch,
+        academicPosition, division, budgetType, currency, addressType, bloodType, bloodTypeRh, ethnicity,
+        nationality, religion, maritalStatus, militaryServiceStatus, province, district (`provinceId`),
+        subdistrict (`districtId`), country, educationLevel, educationCertification, educationalInstitution,
+        educationalBranchGroup, educationalBranch, reportTopic, leaveType (`parent` = annualLeave | educationalLeave),
+        trainingType, trainingPaymentType, contractType, budgetSource, impactFactor, textbookImpactFactor,
+        inventionType, articleType, funding, personnelInExternal, educationYear, budgetYear, recordYear,
+        articleYear, textbookYear, leader, articleOwner, textbookOwner, members (`remove` ids to exclude).
+      parameters:
+        - { name: list, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /masterManagement/{type}:
+    parameters:
+      - $ref: '#/components/parameters/masterType'
+    get:
+      tags: [Master data management]
+      summary: List items of a managed master list
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+        - $ref: '#/components/parameters/keyword'
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Master data management]
+      summary: Create an item
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nameTh: { type: string }
+                nameEn: { type: string, description: prefix only }
+                amount: { type: integer, description: agency only (number of positions) }
+                parent: { type: string, description: leaveType only, annualLeave or educationalLeave }
+      responses:
+        '201': { $ref: '#/components/responses/Ok' }
+  /masterManagement/{type}/{id}:
+    parameters:
+      - $ref: '#/components/parameters/masterType'
+      - $ref: '#/components/parameters/id'
+    get:
+      tags: [Master data management]
+      summary: Item detail
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Master data management]
+      summary: Update an item
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    delete:
+      tags: [Master data management]
+      summary: Delete an item (soft delete)
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /history/list:
+    get:
+      tags: [History]
+      summary: Usage history
+      parameters:
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/max'
+        - $ref: '#/components/parameters/keyword'
+        - { name: roleIds, in: query, schema: { type: string } }
+        - { name: moduleIds, in: query, schema: { type: string }, description: Comma-separated menu codes }
+        - { name: dateA, in: query, schema: { type: string, format: date-time } }
+        - { name: dateB, in: query, schema: { type: string, format: date-time } }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /history/role:
+    get:
+      tags: [History]
+      summary: Roles for the filter
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /history/module:
+    get:
+      tags: [History]
+      summary: Menus for the filter
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /fileupload:
+    post:
+      tags: [Files]
+      summary: Upload a file (.pdf, .docx, .xlsx or an image) to R2 / local storage
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '201':
+          description: '`{ fileId, filename, url }` to reference from a record'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Envelope' }
