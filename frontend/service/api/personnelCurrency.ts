@@ -1,5 +1,8 @@
+import type { Paging } from "~/models/common";
+import type { PersonnelCurrencyBody, PersonnelCurrencyUpdateBody } from "~/models/personnelCurrency";
+
 export default {
-   async fetchPersonnelCurrency(personnelId: string, filters: { offset: number; max: number }) {
+   async fetchPersonnelCurrency(personnelId: string, filters: Paging) {
       const { offset, max } = filters;
       const options = {
          method: "GET",
@@ -14,33 +17,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async addPersonnelCurrency(
-      personnelId: string,
-      body: {
-         currencyId: any;
-         currencyNumber: any;
-         budgetTypeId: number;
-         positionId: number;
-         workBranchId: number;
-         agencyId: number;
-         salary: any;
-         experienceCompensation: any;
-         specialCompensation: any;
-         currencyType: string;
-         divisionId: number;
-         academicPositionId: number;
-         placementDate: string;
-         currentLevel: any;
-         maxLevel: any;
-         files: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-            filename?: string;
-            link?: string;
-         }[];
-      }
-   ) {
+   async addPersonnelCurrency(personnelId: string, body: PersonnelCurrencyBody) {
       body = {
          ...body,
          currencyNumber: body.currencyNumber ? String(Math.floor(body.currencyNumber)) : "",
@@ -59,39 +36,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updatePersonnelCurrency(
-      personnelId: string,
-      currencyId: string,
-      body: {
-         currencyId: any;
-         currencyNumber: any;
-         budgetTypeId: number;
-         positionId: number;
-         workBranchId: number;
-         agencyId: number;
-         salary: any;
-         experienceCompensation: any;
-         specialCompensation: any;
-         currencyType: string;
-         divisionId: number;
-         academicPositionId: number;
-         placementDate: string;
-         currentLevel: any;
-         maxLevel: any;
-         files: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-            filename?: string;
-            link?: string;
-         }[];
-         filesDelete: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-         }[];
-      }
-   ) {
+   async updatePersonnelCurrency(personnelId: string, currencyId: string, body: PersonnelCurrencyUpdateBody) {
       body = {
          ...body,
          currencyNumber: body.currencyNumber ? String(Math.floor(body.currencyNumber)) : "",

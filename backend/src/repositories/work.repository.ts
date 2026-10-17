@@ -1,45 +1,13 @@
 import pool from '../database';
+import { IdNameOption } from '../types/common.types';
 import { Queryable, Row } from '../types/database.types';
 import { Paging } from '../types/pagination.types';
+import { WorkConfig, WorkFilters, WorkMemberInput, WorkOwnerInput, WorkType } from '../types/work.types';
 import { BUDDHIST_OFFSET } from '../utils/dates';
 import { limitClause } from '../utils/paging';
 import { camelRow, camelRows, requireRow } from '../utils/rows';
 import { likePattern } from '../utils/text';
-import { coerce, col, ColumnSpec } from './subResource.repository';
-
-export type WorkType = 'research' | 'article' | 'textbook';
-
-export interface WorkFilters {
-  keyword?: string | undefined;
-  recordYears?: number[] | undefined;
-  ownerIds?: number[] | undefined;
-  impactFactorIds?: number[] | undefined;
-  articleTypeIds?: number[] | undefined;
-  ids?: number[] | undefined;
-  memberUserIds?: number[] | undefined;
-}
-
-export interface WorkOwnerInput {
-  userId: number | null;
-  prefixId: number | null;
-  personnelTypeId: number | null;
-  name: string | null;
-}
-
-export interface WorkMemberInput {
-  userId: number | null;
-  positionId: number | null;
-  personnelTypeId: number | null;
-  name: string | null;
-  role: 'member' | 'expert';
-}
-
-interface WorkConfig {
-  table: string;
-  type: WorkType;
-  ownerPrefix: 'leader' | 'author';
-  columns: ColumnSpec[];
-}
+import { coerce, col } from './subResource.repository';
 
 const CONFIGS: Record<WorkType, WorkConfig> = {
   research: {
@@ -288,7 +256,7 @@ export class WorkRepository {
     return (rowCount ?? 0) > 0;
   }
 
-  async owners(db: Queryable = pool): Promise<{ id: number; name: string }[]> {
+  async owners(db: Queryable = pool): Promise<IdNameOption[]> {
     const p = this.cfg.ownerPrefix;
     const { rows } = await db.query(
       `SELECT DISTINCT w.${p}_user_id AS id, TRIM(CONCAT_WS(' ', pi.firstname, pi.lastname)) AS name

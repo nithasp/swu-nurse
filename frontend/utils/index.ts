@@ -1,4 +1,5 @@
 import moment from "moment";
+import type { TextDateInput } from "~/models/date";
 
 export const debounce = (func: Function, timeout: any) => {
    let timeoutId: any;
@@ -18,7 +19,7 @@ export const formatCurrency = (value: any, digits: any) => {
    return dollarUSLocale.format(value);
 };
 
-export const genTextDate = (data: { date: any; format: string; oldFormat?: string; isBuddhistYear: boolean }) => {
+export const genTextDate = (data: TextDateInput) => {
    let result = "";
    const { date, format, oldFormat, isBuddhistYear } = data;
    if (date) {

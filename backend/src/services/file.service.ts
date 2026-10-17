@@ -4,20 +4,18 @@ import { logger } from '../logger';
 import { FileRepository } from '../repositories/file.repository';
 import { storage } from '../storage';
 import { Queryable } from '../types/database.types';
-import { FileChange, FileRef, StoredFile } from '../types/file.types';
+import {
+  FileChange,
+  FileContents,
+  FileRef,
+  StoredFile,
+  UploadedFile,
+  UploadInput,
+} from '../types/file.types';
 import { AppError } from '../utils/errors';
 
 const SAFE_NAME = /[^a-zA-Z0-9._-]+/g;
 const MAX_FILES_PER_ENTITY = 3;
-
-export interface UploadInput {
-  buffer: Buffer;
-  originalName: string;
-  mimeType: string;
-  size: number;
-  uploadedBy: number | null;
-  folder?: string;
-}
 
 export function createFileService(files: FileRepository) {
   async function urlOf(file: StoredFile): Promise<string> {
@@ -38,7 +36,7 @@ export function createFileService(files: FileRepository) {
     urlOf,
     toRef,
 
-    async upload(input: UploadInput): Promise<StoredFile & { publicUrl: string }> {
+    async upload(input: UploadInput): Promise<UploadedFile> {
       const ext = path.extname(input.originalName).toLowerCase().slice(0, 10);
       const base =
         path
@@ -63,7 +61,7 @@ export function createFileService(files: FileRepository) {
       return files.findById(id);
     },
 
-    async contents(id: number): Promise<{ file: StoredFile; buffer: Buffer }> {
+    async contents(id: number): Promise<FileContents> {
       const file = await files.findById(id);
       if (!file) throw new AppError('ไม่พบไฟล์ที่อัปโหลด', 404, 'not_found');
       return { file, buffer: await storage.download(file.storageKey) };

@@ -2,7 +2,7 @@
    <div class="flex justify-between items-center mb-5 flex-wrap gap-y-3">
       <div class="bg-white rounded-xl px-4 py-2 flex items-center gap-x-2">
          <img :src="ReportIcon" alt="Icon" />
-         <h1 class="text-xl">เปรียบเทียบจำนวนงานวิจัยในแต่ละสาขาวิชา</h1>
+         <h1 class="text-xl">{{ $t("dashboard.research.tabs.comparisonByField") }}</h1>
       </div>
       <ButtonPrint id="button-print" @click="handlePrint" />
    </div>
@@ -10,26 +10,25 @@
       <div class="flex items-end flex-wrap gap-y-3">
          <div class="flex items-center gap-y-3 gap-x-6 flex-wrap">
             <div class="w-full sm:w-[250px]">
-               <p class="text-sm mb-1.5 text-gray-400">งานวิจัย</p>
+               <p class="text-sm mb-1.5 text-gray-400">{{ $t("dashboard.research.research") }}</p>
                <SelectMulti :options="researchList" v-model="filters.researches" optionAttribute="name"
-                  searchablePlaceholder="ค้นหารายชื่องานวิจัย" labelDefalut="-- เลือก --"
+                  :searchablePlaceholder="$t('dashboard.research.searchResearch')" :labelDefalut="$t('common.selectPlaceholder')"
                   :labelDefalutIsPlaceholder="true" />
             </div>
             <div class="w-full sm:w-max">
-               <p class="text-sm mb-1.5 text-gray-400">ประเภทปี</p>
+               <p class="text-sm mb-1.5 text-gray-400">{{ $t("year.type") }}</p>
                <div class="flex gap-x-3">
                   <Radio :lists="yearsType" v-model="filters.yearType" />
                </div>
             </div>
             <div class="w-full sm:w-[280px]">
-               <p class="text-sm mb-1.5 text-gray-400">{{ filters.yearType ? (filters.yearType == "1" ? "ปีปฏิทิน" :
-                  "ปีการศึกษา") : "ปี" }}</p>
+               <p class="text-sm mb-1.5 text-gray-400">{{ filters.yearType ? (filters.yearType == "1" ? $t("year.calendar") : $t("year.education")) : $t("year.label") }}</p>
                <Select class="w-full sm:w-[260px]" v-model="filters.year"
                   :options="filters.yearType ? (filters.yearType == '1' ? recordYearList : educationYearList) : []"
-                  attributeValue="id" attributeOption="name" placeholder="-- เลือก --" />
+                  attributeValue="id" attributeOption="name" :placeholder="$t('common.selectPlaceholder')" />
             </div>
             <div class="w-full sm:w-max">
-               <p class="text-sm mb-1.5 text-gray-400">จำนวนปี</p>
+               <p class="text-sm mb-1.5 text-gray-400">{{ $t("year.count") }}</p>
                <div class="flex gap-x-3">
                   <Radio :lists="numberOfYear" v-model="filters.numberOfYear" />
                </div>
@@ -39,9 +38,8 @@
    </div>
    <div v-if="!isLoading && filters.researches.length && filters.year && filters.yearType && filters.numberOfYear">
       <div class="bg-white rounded-lg p-4 mb-5">
-         <BarChart idChart="comparisonByField" :labels="labels.sort()" :datasets="datasets" labelY="จำนวนชิ้นผลงาน"
-            :labelX="filters.yearType ? (filters.yearType == '1' ?
-               'ปีปฏิทิน' : 'ปีการศึกษา') : 'ปี'" tooltipShow="research-comparison-by-field" />
+         <BarChart idChart="comparisonByField" :labels="labels.sort()" :datasets="datasets" :labelY="$t('dashboard.research.worksCount')"
+            :labelX="filters.yearType ? (filters.yearType == '1' ? $t('year.calendar') : $t('year.education')) : $t('year.label')" tooltipShow="research-comparison-by-field" />
       </div>
       <div class="bg-white rounded-lg p-4">
          <div class="flex justify-end mb-4">
@@ -67,8 +65,8 @@
          }" :sortButton="{
             size: 'xs',
          }" :columns="columns" :loading="isLoading"
-            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: 'กำลังโหลด...' }"
-            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: 'ไม่มีข้อมูล' }"
+            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: $t('common.loading') }"
+            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: $t('common.noData') }"
             :progress="{ color: 'primary', animation: 'carousel' }" :rows="tableData">
             <template #name-data="{ row }">
                <p class="max-w-[200px] text-wrap line-clamp-2">{{ row.name }}</p>
@@ -126,13 +124,14 @@ const filters = ref({
    yearType: "",
    numberOfYear: "",
 });
-const yearsType = ref([
-   { value: "1", label: "ปีปฏิทิน" },
-   { value: "2", label: "ปีการศึกษา" },
+const { t } = useI18n();
+const yearsType = computed(() => [
+   { value: "1", label: t("year.calendar") },
+   { value: "2", label: t("year.education") },
 ]);
-const numberOfYear = ref([
-   { value: "1", label: "3 ปีย้อนหลัง" },
-   { value: "2", label: "6 ปีย้อนหลัง" },
+const numberOfYear = computed(() => [
+   { value: "1", label: t("year.pastYears", { count: 3 }) },
+   { value: "2", label: t("year.pastYears", { count: 6 }) },
 ]);
 
 watch(
@@ -165,8 +164,14 @@ const labels = ref([]);
 const datasets = ref([]);
 const columns = ref([]);
 
-const getDataChart = async () => {
-   isLoading.value = true;
+useLocaleRefresh(() => {
+   if (filters.value.researches.length && filters.value.year && filters.value.yearType && filters.value.numberOfYear) {
+      getDataChart(true);
+   }
+});
+
+const getDataChart = async (quiet = false) => {
+   if (!quiet) isLoading.value = true;
    const res = await fetchDashboardAgency(filters.value);
    datasets.value = [];
    tableData.value = [];
@@ -176,7 +181,7 @@ const getDataChart = async () => {
       labels.value = years;
 
       columns.value = [
-         { key: "name", label: "รายการ", class: "min-w-[200px]" },
+         { key: "name", label: t("common.item"), class: "min-w-[200px]" },
          ...years.map((year, i) => ({ key: `year${i + 1}`, label: year, class: "min-w-[80px] text-center" })),
          { key: "total", label: "", class: "min-w-[80px] text-center" },
       ];
@@ -189,7 +194,7 @@ const getDataChart = async () => {
             backgroundColor: getColorsList(index),
             maxBarThickness: 30,
             categoryPercentage: 0.5,
-            yearTypeValue: filters.value.yearType ? (filters.value.yearType == '1' ? 'ปีปฏิทิน' : 'ปีการศึกษา') : 'ปี'
+            yearTypeValue: filters.value.yearType ? (filters.value.yearType == '1' ? t("year.calendar") : t("year.education")) : t("year.label")
          };
 
          const dataItem = datas[index];
@@ -203,14 +208,14 @@ const getDataChart = async () => {
          datasets.value.push(objectDatasets);
       });
 
-      const formatRow = (name, data) => ({
+      const formatRow = (name, data, isPercent = false) => ({
          name,
          ...data.reduce((acc, value, i) => ({ ...acc, [`year${i + 1}`]: value }), {}),
-         total: `${name === "ร้อยละ" ? data.reduce((acc, item) => acc + item, 0) + "%" : data[data.length - 1]}`,
+         total: `${isPercent ? data.reduce((acc, item) => acc + item, 0) + "%" : data[data.length - 1]}`,
          class: "!bg-primary-50",
       });
-      tableData.value.push(formatRow("รวม", summary));
-      tableData.value.push(formatRow("ร้อยละ", percent));
+      tableData.value.push(formatRow(t("common.total"), summary));
+      tableData.value.push(formatRow(t("common.percent"), percent, true));
    }
    isLoading.value = false;
 };
@@ -224,7 +229,7 @@ const clickExport = () => {
       url += `&researches=${ids}`;
    }
    
-   exportFile(url, `เปรียบเทียบจำนวนงานวิจัยในแต่ละสาขาวิชา-${dateFormExport()}`);
+   exportFile(url, `${t("dashboard.research.tabs.comparisonByField")}-${dateFormExport()}`);
 };
 
 const handlePrint = () => {

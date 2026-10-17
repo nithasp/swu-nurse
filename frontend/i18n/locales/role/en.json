@@ -1,0 +1,11 @@
+{
+   "role": {
+      "title": "User Roles",
+      "formName": "user role",
+      "permission": "Permissions",
+      "searchPermission": "Search permissions",
+      "status": "Status",
+      "name": "Role name",
+      "updatedAt": "Last updated"
+   }
+}

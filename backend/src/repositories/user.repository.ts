@@ -1,7 +1,7 @@
 import pool from '../database';
 import { RoleOption } from '../types/auth.types';
 import { Queryable, Row } from '../types/database.types';
-import { NewUser, StoredUser, UserRecord } from '../types/user.types';
+import { AccountChanges, NewUser, StoredUser, UserRecord } from '../types/user.types';
 import { requireRow } from '../utils/rows';
 
 const USER_FIELDS = `u.id, u.username, u.first_time_pass, u.enabled, u.is_demo, u.selected_role_id,
@@ -57,11 +57,7 @@ export class UserRepository {
     return id;
   }
 
-  async updateAccount(
-    id: number,
-    changes: { username?: string; enabled?: boolean },
-    db: Queryable = pool,
-  ): Promise<boolean> {
+  async updateAccount(id: number, changes: AccountChanges, db: Queryable = pool): Promise<boolean> {
     const fields: string[] = [];
     const values: unknown[] = [];
     if (changes.username !== undefined) fields.push(`username = $${values.push(changes.username.trim())}`);

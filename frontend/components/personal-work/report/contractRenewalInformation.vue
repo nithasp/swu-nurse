@@ -1,6 +1,6 @@
 <template>
    <div class="bg-primary-500 rounded-t-lg h-[38px] px-4 flex items-center justify-between">
-      <h2 class="text-white text-xl">ข้อมูลการต่อสัญญา</h2>
+      <h2 class="text-white text-xl">{{ $t("personalWork.tabs.contract") }}</h2>
       <ButtonAddWhite v-if="modePersonnel == 'edit'" @click="btnOpenForm('create')" />
    </div>
    <div class="bg-white px-[26px] py-8">
@@ -27,15 +27,15 @@
             size: 'xs',
          }"
          :columns="[
-            { key: 'dateContract', label: 'วันที่ทำสัญญา', class: 'min-w-[120px]' },
-            { key: 'dateHired', label: 'วันที่จ้าง', class: 'min-w-[120px]' },
-            { key: 'dateContractExpired', label: 'วันที่ครบสัญญา', class: 'min-w-[120px]' },
-            { key: 'dateCreated', label: 'วันที่เพิ่มข้อมูล', class: 'min-w-[120px]' },
-            { key: 'actions', label: 'จัดการ', class: 'w-10' },
+            { key: 'dateContract', label: $t('personalWork.columns.contractDate'), class: 'min-w-[120px]' },
+            { key: 'dateHired', label: $t('personalWork.columns.employmentDate'), class: 'min-w-[120px]' },
+            { key: 'dateContractExpired', label: $t('personalWork.columns.contractEndDate'), class: 'min-w-[120px]' },
+            { key: 'dateCreated', label: $t('personalWork.columns.createdAt'), class: 'min-w-[120px]' },
+            { key: 'actions', label: $t('common.actions'), class: 'w-10' },
          ]"
          :loading="isLoading"
-         :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: 'กำลังโหลด...' }"
-         :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: 'ไม่มีข้อมูล' }"
+         :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: $t('common.loading') }"
+         :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: $t('common.noData') }"
          :progress="{ color: 'primary', animation: 'carousel' }"
          :rows="tableData"
       >
@@ -68,8 +68,8 @@
    <DialogConfirm
       :isOpen="isOpenDelete"
       :setDialog="setDialogDelete"
-      title="ลบข้อมูล"
-      desc="คุณต้องการลบข้อมูลนี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteRecord')"
+      :desc="$t('common.confirmDelete')"
       icon="danger"
       :btnAction="fnDelete"
    />
@@ -84,6 +84,7 @@ import Loading from "~/components/loading";
 import DialogConfirm from "~/components/dialog/confirm";
 import usePersonnelContractAPI from "~/service/api/personnel/contract";
 const { fetchPersonnelContractList, deletePersonnelContract } = usePersonnelContractAPI;
+const { t } = useI18n();
 
 const props = defineProps({
    modePersonnel: String,
@@ -135,7 +136,7 @@ const genMenuTable = (row) => {
       result = [
          [
             {
-               label: "แก้ไข",
+               label: t("common.edit"),
                icon: "i-heroicons-pencil-square",
                click: () => {
                   contractId.value = row.id;
@@ -145,7 +146,7 @@ const genMenuTable = (row) => {
          ],
          [
             {
-               label: "ลบ",
+               label: t("common.delete"),
                icon: "i-heroicons-trash",
                click: () => {
                   contractId.value = row.id;
@@ -158,7 +159,7 @@ const genMenuTable = (row) => {
       result = [
          [
             {
-               label: "ดู",
+               label: t("common.view"),
                icon: "i-heroicons-eye",
                click: () => {
                   contractId.value = row.id;

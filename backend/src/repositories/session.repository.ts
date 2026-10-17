@@ -1,15 +1,8 @@
 import pool from '../database';
-import { SessionSource } from '../types/auth.types';
+import { SessionRecord, SessionSource } from '../types/auth.types';
 import { Queryable } from '../types/database.types';
 import { requireRow } from '../utils/rows';
 import { clip } from '../utils/text';
-
-export interface SessionRecord {
-  id: string;
-  userId: number;
-  isDemo: boolean;
-  expiresAt: Date;
-}
 
 export class SessionRepository {
   async create(

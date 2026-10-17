@@ -1,24 +1,20 @@
 import { withTransaction } from '../database';
-import {
-  WorkFilters,
-  WorkMemberInput,
-  WorkOwnerInput,
-  WorkRepository,
-} from '../repositories/work.repository';
+import { WorkRepository } from '../repositories/work.repository';
+import { CodeNameOption } from '../types/common.types';
 import { Row } from '../types/database.types';
 import { FileChange } from '../types/file.types';
 import { Page, Paging } from '../types/pagination.types';
+import {
+  WorkFilters,
+  WorkMemberInput,
+  WorkMemberName,
+  WorkOwnerInput,
+  WorkServiceDeps,
+} from '../types/work.types';
 import { currentYearBE } from '../utils/dates';
 import { notFound } from '../utils/errors';
 import { pageOf } from '../utils/paging';
 import { idOrNull, numberOr, textOrNull } from '../utils/rows';
-import { FileService } from './file.service';
-import { MasterService } from './master.service';
-
-interface Deps {
-  master: MasterService;
-  files: FileService;
-}
 
 const ownerFromBody = (body: Row | undefined): WorkOwnerInput => ({
   userId: idOrNull(body?.userId),
@@ -38,14 +34,13 @@ const membersFromBody = (list: unknown, role: 'member' | 'expert'): WorkMemberIn
     role,
   }));
 
-// The list templates loop over `member` as objects ({ member: name }) and show "-" when it is empty.
 const splitMembers = (value: unknown): string[] =>
   String(value ?? '')
     .split(' | ')
     .map((name) => name.trim())
     .filter(Boolean);
 
-const memberList = (value: unknown): { member: string }[] | null => {
+const memberList = (value: unknown): WorkMemberName[] | null => {
   const names = splitMembers(value);
   return names.length ? names.map((member) => ({ member })) : null;
 };
@@ -56,7 +51,7 @@ const ref = (id: unknown, name: unknown, extra: Row = {}): Row => ({
   ...extra,
 });
 
-export function createWorkService(repo: WorkRepository, { master, files }: Deps) {
+export function createWorkService(repo: WorkRepository, { master, files }: WorkServiceDeps) {
   const entityType = repo.type;
   const labels = { research: 'งานวิจัย', article: 'บทความ', textbook: 'หนังสือ/ตำรา' } as const;
 
@@ -210,7 +205,7 @@ export function createWorkService(repo: WorkRepository, { master, files }: Deps)
     owners: () => repo.owners(),
 
     // Years that have data, plus the last few years so a fresh database still offers choices.
-    async years(): Promise<{ id: string; name: string }[]> {
+    async years(): Promise<CodeNameOption[]> {
       const current = currentYearBE();
       const set = new Set<number>(await repo.years());
       for (let i = 0; i < 6; i += 1) set.add(current - i);

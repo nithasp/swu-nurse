@@ -1,18 +1,14 @@
 import pool from '../database';
+import { AcademicBudgetYearRow, AcademicFilters, AcademicOwnerYearRow } from '../types/academic.types';
+import { IdNameOption } from '../types/common.types';
 import { Queryable, Row } from '../types/database.types';
 import { Paging } from '../types/pagination.types';
+import { ColumnSpec } from '../types/subResource.types';
 import { sqlYearBE } from '../utils/dates';
 import { limitClause } from '../utils/paging';
 import { camelRow, camelRows, requireRow } from '../utils/rows';
 import { likePattern } from '../utils/text';
-import { coerce, col, ColumnSpec } from './subResource.repository';
-
-export interface AcademicFilters {
-  keyword?: string | undefined;
-  educationYears?: number[] | undefined;
-  budgetSourceIds?: number[] | undefined;
-  ownerIds?: number[] | undefined;
-}
+import { coerce, col } from './subResource.repository';
 
 export const ACADEMIC_COLUMNS: ColumnSpec[] = [
   col('budgetSourceId', 'id'),
@@ -133,7 +129,7 @@ export class AcademicRepository {
     return (rowCount ?? 0) > 0;
   }
 
-  async owners(keyword: string | undefined, db: Queryable = pool): Promise<{ id: number; name: string }[]> {
+  async owners(keyword: string | undefined, db: Queryable = pool): Promise<IdNameOption[]> {
     const params: unknown[] = [];
     const like = keyword ? ` AND (pi.firstname ILIKE $1 OR pi.lastname ILIKE $1)` : '';
     if (keyword) params.push(likePattern(keyword));
@@ -151,7 +147,7 @@ export class AcademicRepository {
     yearSql: string,
     years: number[],
     db: Queryable = pool,
-  ): Promise<{ ownerId: number; year: number; total: number }[]> {
+  ): Promise<AcademicOwnerYearRow[]> {
     const { rows } = await db.query(
       `SELECT a.owner_user_id AS owner_id, ${yearSql} AS year, COUNT(*) AS total
        FROM academic_services a
@@ -171,7 +167,7 @@ export class AcademicRepository {
     yearSql: string,
     years: number[],
     db: Queryable = pool,
-  ): Promise<{ budgetSourceId: number; year: number; total: number; amount: number }[]> {
+  ): Promise<AcademicBudgetYearRow[]> {
     const { rows } = await db.query(
       `SELECT a.budget_source_id, ${yearSql} AS year, COUNT(*) AS total,
               COALESCE(SUM(COALESCE(a.receive_budget, a.revenue, 0)), 0) AS amount

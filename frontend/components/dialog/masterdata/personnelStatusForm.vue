@@ -9,13 +9,13 @@
       :initialFocus="removeAutoFocus"
    >
       <div class="p-6">
-         <p class="text-primary-500 text-xl">{{ actionMode == "edit" ? "แก้ไข" : actionMode == "create" ? "เพิ่ม" : "" }}สถานภาพบุคลากร</p>
+         <p class="text-primary-500 text-xl first-letter:uppercase">{{ $t(actionMode == "edit" ? "common.formTitle.edit" : actionMode == "create" ? "common.formTitle.create" : "common.formTitle.view", { name: $t("master.personnelStatus.formName") }) }}</p>
          <div class="h-[1px] bg-primary-500 mt-2 mb-8"></div>
          <div class="grid grid-cols-1 sm:grid-cols-none justify-center gap-y-3 sm:gap-2">
             <div class="grid sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right mt-2">สถานภาพบุคลากร<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right mt-2">{{ $t("master.personnelStatus.label") }}<span class="text-red-500"> *</span> :</p>
                <Input
-                  placeholder="สถานภาพบุคลากร"
+                  :placeholder="$t('master.personnelStatus.label')"
                   class="flex flex-col sm:w-[260px]"
                   v-model="form.nameTh"
                   heightClass="h-[38px]"
@@ -38,8 +38,8 @@
    <DialogConfirm
       :isOpen="isOpenConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="fnSave"
    />
@@ -77,7 +77,7 @@ const resetForm = () => {
    validator.value = {
       nameTh: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
    };
 };

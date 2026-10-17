@@ -1,0 +1,52 @@
+{
+   "dashboard": {
+      "personal": {
+         "tabs": {
+            "staffPercent": "Staff count and share by department",
+            "education": "Academic staff qualifications",
+            "position": "Academic positions"
+         }
+      },
+      "academic": {
+         "tabs": {
+            "comparisonByYear": "Academic services per lecturer by year (count/percentage)",
+            "budgetAllocation": "Budget allocation",
+            "yearServiceProjects": "Academic service projects by year"
+         }
+      },
+      "research": {
+         "tabs": {
+            "percent": "Research output (count/percentage)",
+            "comparisonByYear": "Research output per lecturer by year",
+            "comparisonByField": "Research output by field of study",
+            "fundingSupport": "Internal and external research grants"
+         },
+         "fundingSupportTitle": "Internal and external research grants",
+         "research": "Research",
+         "searchResearch": "Search research",
+         "workUnit": "Department",
+         "worksCount": "Number of works",
+         "grantsCount": "Number of grants",
+         "bars": {
+            "research": "Research articles",
+            "article": "Research/academic articles",
+            "textbook": "Textbooks",
+            "intellectualProperty": "Intellectual property"
+         },
+         "internalGrants": "Internal grants",
+         "externalGrants": "External grants"
+      },
+      "staffCount": "Number of staff",
+      "educationLevel": "Qualification level",
+      "academicPosition": "Academic position",
+      "department": "Department",
+      "count": "Count",
+      "vacancies": "Vacancies",
+      "budget": "Budget",
+      "budgetSource": "Budget source",
+      "staffList": "Staff",
+      "searchStaff": "Search staff",
+      "projectCount": "Number of projects",
+      "fullName": "Full name"
+   }
+}

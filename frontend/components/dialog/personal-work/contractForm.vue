@@ -9,16 +9,16 @@
       :initialFocus="removeAutoFocus"
    >
       <div class="p-6">
-         <p class="text-primary-500 text-xl">{{ actionMode == "edit" ? "แก้ไข" : actionMode == "create" ? "เพิ่ม" : "" }}ข้อมูลการต่อสัญญา</p>
+         <p class="text-primary-500 text-xl first-letter:uppercase">{{ $t(actionMode == "edit" ? "common.formTitle.edit" : actionMode == "create" ? "common.formTitle.create" : "common.formTitle.view", { name: $t("personalWork.contract.formName") }) }}</p>
          <div class="h-[1px] bg-primary-500 mt-2 mb-8"></div>
          <form v-if="!loadingForm">
             <div class="grid grid-cols-1 lg:grid-cols-2 justify-center gap-y-3 sm:gap-2">
                <div class="grid items-center tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-                  <p class="text-sm tablet:text-right">เลขที่สัญญา :</p>
+                  <p class="text-sm tablet:text-right">{{ $t("personalWork.columns.contractNumber") }} :</p>
                   <Input placeholder="" class="flex flex-col tablet:w-[310px]" v-model="form.contractNo" heightClass="h-[38px]" :disabled="actionMode == 'view'" />
                </div>
                <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-                  <p class="text-sm tablet:text-right mt-0 tablet:mt-2">ประเภทสัญญา<span class="text-red-500"> *</span> :</p>
+                  <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.contract.contractType") }}<span class="text-red-500"> *</span> :</p>
                   <div class="tablet:w-[310px]">
                      <Select
                         v-model="form.contractTypeId"
@@ -31,12 +31,12 @@
                   </div>
                </div>
                <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-                  <p class="text-sm tablet:text-right mt-0 tablet:mt-2">วันที่ทำสัญญา<span class="text-red-500"> *</span> :</p>
+                  <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.columns.contractDate") }}<span class="text-red-500"> *</span> :</p>
                   <div class="tablet:w-[310px]">
                      <Datepicker
                         inputId="dateContract"
                         v-model="form.dateContract"
-                        placeholder="วัน/เดือน/ปี"
+                        :placeholder="$t('common.datePlaceholder')"
                         inputHeight="h-[38px]"
                         class="w-full sm:w-auto"
                         :requireInput="{ showMessage: validator.dateContract?.showMessage, message: validator.dateContract?.message }"
@@ -46,7 +46,7 @@
                </div>
                <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
                   <div class="tablet:flex tablet:justify-end mt-0 tablet:mt-2">
-                     <Checkbox label="ยกเลิกสัญญา" v-model="form.cancelContract" @change="changeCancelContract($event)" :disabled="actionMode == 'view'" />
+                     <Checkbox :label="$t('personalWork.contract.cancel')" v-model="form.cancelContract" @change="changeCancelContract($event)" :disabled="actionMode == 'view'" />
                      <span v-if="form.cancelContract" class="text-sm text-red-500 ps-0.5">*</span>
                      <p class="text-sm ps-0.5">:</p>
                   </div>
@@ -54,7 +54,7 @@
                      <Datepicker
                         inputId="dateContractCancel"
                         v-model="form.dateContractCancel"
-                        placeholder="วัน/เดือน/ปี"
+                        :placeholder="$t('common.datePlaceholder')"
                         inputHeight="h-[38px]"
                         class="w-full tablet:w-auto"
                         :disabled="!form.cancelContract || actionMode == 'view'"
@@ -63,12 +63,12 @@
                   </div>
                </div>
                <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-                  <p class="text-sm tablet:text-right mt-0 tablet:mt-2">วันที่จ้าง<span class="text-red-500"> *</span> :</p>
+                  <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.columns.employmentDate") }}<span class="text-red-500"> *</span> :</p>
                   <div class="tablet:w-[310px]">
                      <Datepicker
                         inputId="dateHired"
                         v-model="form.dateHired"
-                        placeholder="วัน/เดือน/ปี"
+                        :placeholder="$t('common.datePlaceholder')"
                         inputHeight="h-[38px]"
                         class="w-full tablet:w-auto"
                         :requireInput="{ showMessage: validator.dateHired?.showMessage, message: validator.dateHired?.message }"
@@ -78,12 +78,12 @@
                </div>
                <div></div>
                <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-                  <p class="text-sm tablet:text-right mt-0 tablet:mt-2">วันที่ครบสัญญา<span class="text-red-500"> *</span> :</p>
+                  <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.columns.contractEndDate") }}<span class="text-red-500"> *</span> :</p>
                   <div class="tablet:w-[310px]">
                      <Datepicker
                         inputId="dateContractExpired"
                         v-model="form.dateContractExpired"
-                        placeholder="วัน/เดือน/ปี"
+                        :placeholder="$t('common.datePlaceholder')"
                         inputHeight="h-[38px]"
                         class="w-full sm:w-auto"
                         :requireInput="{ showMessage: validator.dateContractExpired?.showMessage, message: validator.dateContractExpired?.message }"
@@ -99,20 +99,20 @@
                      <div class="rounded-lg bg-gray-200 px-3 h-[38px] w-14 flex justify-center items-center">
                         <p class="text-sm">{{ formatCurrency(dateCal.years) || 0 }}</p>
                      </div>
-                     <p class="text-sm">ปี :</p>
+                     <p class="text-sm">{{ $t("personalWork.units.years") }} :</p>
                      <div class="rounded-lg bg-gray-200 px-3 h-[38px] w-14 flex justify-center items-center">
                         <p class="text-sm">{{ formatCurrency(dateCal.months) || 0 }}</p>
                      </div>
-                     <p class="text-sm">เดือน</p>
+                     <p class="text-sm">{{ $t("personalWork.units.months") }}</p>
                      <div class="rounded-lg bg-gray-200 px-3 h-[38px] w-14 flex justify-center items-center">
                         <p class="text-sm">{{ formatCurrency(dateCal.days) || 0 }}</p>
                      </div>
-                     <p class="text-sm">วัน</p>
+                     <p class="text-sm">{{ $t("personalWork.units.days") }}</p>
                   </div>
                </div>
                <div></div>
                <div class="grid tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-                  <p class="text-sm tablet:text-right mt-2">รายละเอียดสัญญา :</p>
+                  <p class="text-sm tablet:text-right mt-2">{{ $t("personalWork.contract.details") }} :</p>
                   <div class="tablet:w-[310px]">
                      <Textarea v-model="form.detail" rows="3" :disabled="actionMode == 'view'" />
                   </div>
@@ -120,7 +120,7 @@
             </div>
             <div class="grid grid-cols-1 tablet:grid-cols-none gap-y-3 tablet:gap-2 mt-1">
                <div v-if="actionMode != 'view' && form.files.length < 3" class="grid tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-                  <p class="text-sm tablet:text-right tablet:mt-2.5">แนบไฟล์ :</p>
+                  <p class="text-sm tablet:text-right tablet:mt-2.5">{{ $t("personalWork.attachFiles") }} :</p>
                   <div>
                      <ButtonChooseFile :action="selectFile" />
                      <input type="file" accept=".xlsx, .docx, .pdf" id="input_file_leave" multiple class="hidden" @change="changeFile" />
@@ -129,7 +129,7 @@
                <div class="grid gap-2">
                   <div class="grid tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
                      <div>
-                        <p v-if="actionMode == 'view' || form.files.length == 3" class="text-sm tablet:text-right tablet:mt-2">แนบไฟล์ :</p>
+                        <p v-if="actionMode == 'view' || form.files.length == 3" class="text-sm tablet:text-right tablet:mt-2">{{ $t("personalWork.attachFiles") }} :</p>
                      </div>
                      <div class="space-y-2">
                         <div
@@ -156,16 +156,16 @@
    <DialogConfirm
       :isOpen="isOpenConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="fnSave"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteFile"
       :setDialog="setDialogDeleteFile"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="fnDeleteFile"
    />
@@ -186,6 +186,7 @@ import usePersonnelContractAPI from "~/service/api/personnel/contract";
 const { fetchPersonnelContract, addPersonnelContract, updatePersonnelContract } = usePersonnelContractAPI;
 import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchContractTypeList } = useMasterDataAPI;
+const { t } = useI18n();
 
 const props = defineProps({
    isOpen: Boolean,
@@ -222,19 +223,19 @@ const resetForm = () => {
    validator.value = {
       dateHired: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       contractTypeId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       dateContract: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       dateContractExpired: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
    };
 };
@@ -282,7 +283,7 @@ const submitForm = async () => {
          setDialogConfirm(true);
          messageError.value = "";
       } else {
-         messageError.value = "โปรดกรอกข้อมูลให้ครบถ้วน";
+         messageError.value = t("validation.fillAll");
       }
    }, 100);
 };
@@ -338,7 +339,7 @@ const changeFile = async (e) => {
 
       if (alertMaxFile) {
          const toast = useToast();
-         toast.add({ title: "อัปโหลดได้ 3 ไฟล์เท่านั้น ไฟล์ที่เกินมาจะไม่ถูกอัปโหลด", color: "red" });
+         toast.add({ title: t("message.maxThreeFiles"), color: "red" });
       }
    }
 };
@@ -453,7 +454,7 @@ const changeCancelContract = (checked) => {
          ...validator.value,
          dateContractCancel: {
             showMessage: false,
-            message: "กรอกข้อมูลไม่ครบถ้วน",
+            message: "validation.incomplete",
          },
       };
    } else {

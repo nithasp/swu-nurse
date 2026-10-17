@@ -22,9 +22,10 @@ import {
   textbookService,
 } from '../services';
 import { windowOf } from '../services/dashboard.service';
-import { buildWorkbook, parseWorkbook, SheetColumn } from '../services/excel.service';
+import { buildWorkbook, parseWorkbook } from '../services/excel.service';
 import { WorkService } from '../services/work.service';
 import { Row } from '../types/database.types';
+import { SheetColumn, WorkTemplateDef } from '../types/excel.types';
 import { asyncHandler } from '../utils/asyncHandler';
 import { thaiDate } from '../utils/dates';
 import { AppError } from '../utils/errors';
@@ -110,10 +111,7 @@ export const personnelImport = asyncHandler(async (req: Request, res: Response) 
   sendSuccess(res, result, `นำเข้าข้อมูลสำเร็จ ${result.imported} รายการ`);
 });
 
-const WORK_TEMPLATES: Record<
-  string,
-  { columns: SheetColumn[]; sample: Row; title: string; ownerParam: string }
-> = {
+const WORK_TEMPLATES: Record<string, WorkTemplateDef> = {
   research: {
     title: 'งานวิจัย',
     ownerParam: 'leaderId',

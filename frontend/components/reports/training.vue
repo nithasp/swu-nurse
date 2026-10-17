@@ -2,51 +2,51 @@
    <div class="flex justify-between items-center mb-5 flex-wrap gap-y-3">
       <div class="bg-white rounded-xl px-4 py-2 flex items-center gap-x-2">
          <img :src="ReportIcon" alt="Icon" />
-         <h1 class="text-xl">ข้อมูลการฝึกอบรม</h1>
+         <h1 class="text-xl">{{ $t("reports.trainingData") }}</h1>
       </div>
    </div>
    <div class="bg-white rounded-lg p-4">
       <form class="flex items-end justify-between flex-wrap gap-y-3" @submit="reloadTable">
          <div class="flex items-center gap-y-3 gap-x-6 flex-wrap">
             <div class="w-full sm:w-[280px]">
-               <p class="text-sm mb-1.5 text-gray-400">หน่วยงานที่ปฏิบัติงาน</p>
+               <p class="text-sm mb-1.5 text-gray-400">{{ $t("reports.workDepartment") }}</p>
                <SelectMulti
                   :options="agencyList"
                   v-model="filters.agencyId"
                   optionAttribute="name"
-                  searchablePlaceholder="ค้นหาหน่วยงานที่ปฏิบัติงาน"
-                  labelDefalut="ทั้งหมด"
+                  :searchablePlaceholder="$t('reports.searchWorkDepartment')"
+                  :labelDefalut="$t('common.all')"
                />
             </div>
             <div class="w-full sm:w-[180px]">
-               <p class="text-sm mb-1.5 text-gray-400">ประเภทการฝึกอบรม</p>
+               <p class="text-sm mb-1.5 text-gray-400">{{ $t("reports.trainingType") }}</p>
                <SelectMulti
                   :options="trainingTypeList"
                   v-model="filters.trainingTypeId"
                   optionAttribute="name"
-                  searchablePlaceholder="ค้นหาประเภทการฝึกอบรม"
-                  labelDefalut="ทั้งหมด"
+                  :searchablePlaceholder="$t('reports.searchTrainingType')"
+                  :labelDefalut="$t('common.all')"
                />
             </div>
             <div class="w-full sm:w-max">
-               <p class="text-sm mb-1.5 text-gray-400">ประเภทปี</p>
+               <p class="text-sm mb-1.5 text-gray-400">{{ $t("year.type") }}</p>
                <div class="flex gap-x-3">
                   <Radio :lists="yearsType" v-model="filters.yearType" />
                </div>
             </div>
             <div class="w-full sm:w-[164px]">
-               <p class="text-sm mb-1.5 text-gray-400">{{ filters.yearType ? (filters.yearType == "1" ? "ปีงบประมาณ" : "ปีการศึกษา") : "ปี" }}</p>
+               <p class="text-sm mb-1.5 text-gray-400">{{ filters.yearType ? (filters.yearType == "1" ? $t("year.budget") : $t("year.education")) : $t("year.label") }}</p>
                <Select
                   class="w-full sm:w-[164px]"
                   v-model="filters.year"
                   :options="filters.yearType ? (filters.yearType == '1' ? budgetYearListList : educationYearList) : []"
                   :attributeValue="filters.yearType == '1' ? 'name' : 'nameTh'"
                   :attributeOption="filters.yearType == '1' ? 'name' : 'nameTh'"
-                  placeholder="-- เลือก --"
+                  :placeholder="$t('common.selectPlaceholder')"
                />
             </div>
             <div class="w-full sm:w-max">
-               <p class="text-sm mb-1.5 text-gray-400">จำนวนปี</p>
+               <p class="text-sm mb-1.5 text-gray-400">{{ $t("year.count") }}</p>
                <div class="flex gap-x-3">
                   <Radio :lists="yearsCount" v-model="filters.numberOfYears" />
                </div>
@@ -63,7 +63,7 @@
          <div class="flex justify-between items-center mb-4 flex-wrap gap-3">
             <div class="flex gap-3 items-center">
                <SelectShowList :setShowList="setShowList" />
-               <p class="text-gray-400 text-sm">{{ formatCurrency(total) }} รายการ</p>
+               <p class="text-gray-400 text-sm">{{ $t("common.itemCount", { count: formatCurrency(total) }) }}</p>
             </div>
             <div class="flex items-center gap-3 flex-wrap">
                <ButtonExport />
@@ -93,25 +93,25 @@
                size: 'xs',
             }"
             :columns="[
-               { key: 'order', label: 'ลำดับ', class: 'min-w-[65px] text-center' },
-               { key: 'prefix', label: 'คำนำหน้า', class: 'min-w-[120px]' },
-               { key: 'firstName', label: 'ชื่อ', class: 'min-w-[150px]' },
-               { key: 'lastName', label: 'นามสกุล', class: 'min-w-[150px]' },
-               { key: 'position', label: 'ตำแหน่ง', class: 'min-w-[150px]' },
-               { key: 'academicPosition', label: 'ตำแหน่งทางวิชาการ', class: 'min-w-[200px]' },
-               { key: 'educationCert', label: 'วุฒิ', class: 'min-w-[200px]' },
-               { key: 'dateTrainingStart', label: 'วันเริ่มปฏิบัติการ', class: 'min-w-[150px]' },
+               { key: 'order', label: $t('common.order'), class: 'min-w-[65px] text-center' },
+               { key: 'prefix', label: $t('reports.prefix'), class: 'min-w-[120px]' },
+               { key: 'firstName', label: $t('reports.firstName'), class: 'min-w-[150px]' },
+               { key: 'lastName', label: $t('reports.lastName'), class: 'min-w-[150px]' },
+               { key: 'position', label: $t('reports.position'), class: 'min-w-[150px]' },
+               { key: 'academicPosition', label: $t('reports.academicPosition'), class: 'min-w-[200px]' },
+               { key: 'educationCert', label: $t('reports.qualification'), class: 'min-w-[200px]' },
+               { key: 'dateTrainingStart', label: $t('reports.trainingStartDate'), class: 'min-w-[150px]' },
                { key: 'trainingStatistics', label: '', class: summary.length == 6 ? 'min-w-[300px]' : 'min-w-[180px]' },
             ]"
             :loading="isLoading"
-            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: 'กำลังโหลด...' }"
-            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: 'ไม่มีข้อมูล' }"
+            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: $t('common.loading') }"
+            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: $t('common.noData') }"
             :progress="{ color: 'primary', animation: 'carousel' }"
             :rows="tableData"
          >
             <template #trainingStatistics-header="{ row }">
                <div class="text-center">
-                  <p class="text-xs font-sarabun-bold mb-1">สถิติการฝึกอบรม</p>
+                  <p class="text-xs font-sarabun-bold mb-1">{{ $t("reports.trainingStats") }}</p>
                   <div class="flex justify-around">
                      <p class="text-xs font-sarabun-bold" v-for="val in [...summary].reverse()" :key="val.year">{{ val.year }}</p>
                   </div>
@@ -176,6 +176,7 @@ const { fetchPersonnelTrainingReport } = useReportsTrainingAPI;
 
 import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchAgencyList, fetchBudgetYearList, fetchEducationYearList, fetchTrainingTypeList } = useMasterDataAPI;
+const { t } = useI18n();
 
 const filters = ref({
    agencyId: [],
@@ -188,15 +189,15 @@ const filters = ref({
    currentPage: 1,
 });
 
-const yearsType = [
-   { value: "1", label: "ปีงบประมาณ" },
-   { value: "2", label: "ปีการศึกษา" },
-];
+const yearsType = computed(() => [
+   { value: "1", label: t("year.budget") },
+   { value: "2", label: t("year.education") },
+]);
 
-const yearsCount = [
-   { value: "1", label: "3 ปีย้อนหลัง" },
-   { value: "2", label: "6 ปีย้อนหลัง" },
-];
+const yearsCount = computed(() => [
+   { value: "1", label: t("year.pastYears", { count: 3 }) },
+   { value: "2", label: t("year.pastYears", { count: 6 }) },
+]);
 
 const tableData = ref([]);
 const isLoading = ref(true);

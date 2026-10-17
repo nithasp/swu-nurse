@@ -1,22 +1,9 @@
 import { NextFunction, Request, Response } from 'express';
 import { PERMISSION_NAMES } from '../constants/permissions';
 import { activityService } from '../services';
-import { ActivityAction } from '../types/activityLog.types';
+import { ActivityAction, ActivityNote, ModuleRule } from '../types/activityLog.types';
 import { requestSource } from '../utils/request';
 
-interface ModuleRule {
-  pattern: RegExp;
-  module: string;
-}
-
-interface ActivityNote {
-  action: ActivityAction;
-  moduleCode: string;
-  userId?: number | null;
-  username?: string | null;
-}
-
-// Which sidebar menu a request belongs to, for the usage history page.
 const MODULE_RULES: ModuleRule[] = [
   { pattern: /^\/dashboard\/personnel/, module: 'DashboardPersonnel' },
   { pattern: /^\/dashboard\/researches/, module: 'DashboardResearch' },

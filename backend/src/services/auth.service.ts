@@ -1,33 +1,19 @@
 import { config } from '../config';
 import { withTransaction } from '../database';
-import { PersonnelRepository } from '../repositories/personnel.repository';
-import { RoleRepository } from '../repositories/role.repository';
-import { UserRepository } from '../repositories/user.repository';
-import { LoginResult, SessionSource } from '../types/auth.types';
+import {
+  AuthServiceDeps,
+  LoginResult,
+  RegisterInput,
+  RegisterResult,
+  SessionSource,
+} from '../types/auth.types';
 import { UserRecord } from '../types/user.types';
 import { AppError } from '../utils/errors';
-import { AccountService } from './account.service';
 import { hashPassword, spendVerifyTime, verifyPassword } from './password.service';
-import { TokenService } from './token.service';
-
-interface Deps {
-  users: UserRepository;
-  roles: RoleRepository;
-  personnel: PersonnelRepository;
-  tokens: TokenService;
-  account: AccountService;
-}
-
-export interface RegisterInput {
-  username: string;
-  password: string;
-  firstname: string;
-  lastname: string;
-}
 
 const INVALID_LOGIN = 'ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง';
 
-export function createAuthService({ users, roles, personnel, tokens, account }: Deps) {
+export function createAuthService({ users, roles, personnel, tokens, account }: AuthServiceDeps) {
   async function startSession(
     user: UserRecord,
     isDemo: boolean,
@@ -67,7 +53,7 @@ export function createAuthService({ users, roles, personnel, tokens, account }: 
       return startSession(user, true, source);
     },
 
-    async register(input: RegisterInput): Promise<{ id: number; username: string }> {
+    async register(input: RegisterInput): Promise<RegisterResult> {
       if (!config.selfRegisterEnabled) throw new AppError('ระบบไม่เปิดให้สมัครสมาชิก', 403, 'forbidden');
       if (await users.findByUsername(input.username)) {
         throw new AppError('ชื่อผู้ใช้งานนี้มีอยู่ในระบบแล้ว', 409, 'conflict');

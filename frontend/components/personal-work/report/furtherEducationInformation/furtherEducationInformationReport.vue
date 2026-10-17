@@ -1,6 +1,6 @@
 <template>
    <div class="bg-primary-500 rounded-t-lg h-[38px] px-4 flex items-center justify-between">
-      <h2 class="text-white text-xl">รายงานความก้าวหน้าการลาศึกษาต่อ</h2>
+      <h2 class="text-white text-xl">{{ $t("personalWork.columns.progressReport") }}</h2>
       <ButtonAddWhite v-if="mode === 'edit'" @click="btnOpenForm('create')" />
    </div>
    <div class="bg-white px-[26px] py-8">
@@ -29,27 +29,27 @@
          :columns="[
             {
                key: 'dateReported',
-               label: 'วันที่รายงาน',
+               label: $t('personalWork.columns.reportDate'),
                class: 'min-w-[120px]',
             },
             {
                key: 'educationYearLevel',
-               label: 'ปีที่ศึกษาต่อ',
+               label: $t('personalWork.columns.studyYear'),
                class: 'min-w-24',
             },
             {
                key: 'reportTopic',
-               label: 'หัวข้อรายงาน',
+               label: $t('personalWork.columns.reportTopic'),
                class: 'min-w-[120px]',
             },
             {
                key: 'detail',
-               label: 'รายละเอียดความก้าวหน้า',
+               label: $t('personalWork.columns.progressDetails'),
                class: 'min-w-[180px]',
             },
             {
                key: 'dateCreated',
-               label: 'วันที่เพิ่มข้อมูล',
+               label: $t('personalWork.columns.createdAt'),
                class: 'min-w-32',
             },
             { key: 'actions', label: 'Action', class: 'min-w-[120px]' },
@@ -57,11 +57,11 @@
          :loading="isLoading"
          :loading-state="{
             icon: 'i-heroicons-arrow-path-20-solid',
-            label: 'กำลังโหลด...',
+            label: $t('common.loading'),
          }"
          :empty-state="{
             icon: 'i-heroicons-circle-stack-20-solid',
-            label: 'ไม่มีข้อมูล',
+            label: $t('common.noData'),
          }"
          :progress="{ color: 'primary', animation: 'carousel' }"
          :rows="personnels"
@@ -80,8 +80,8 @@
    <DialogConfirm
       :isOpen="isDialogConfirmOpen"
       :setDialog="setDialogConfirm"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="handleDeletePersonnelEducationAdditionalProgress"
    />
@@ -105,6 +105,7 @@ import usePersonnelEducationAdditionalProgressAPI from "~/service/api/personnelE
 const { fetchPersonnelEducationAdditionalProgressList, deletePersonnelEducationAdditionalProgress } = usePersonnelEducationAdditionalProgressAPI;
 
 const toast = useToast();
+const { t } = useI18n();
 const props = defineProps({
    personnelId: String,
    educationAdditionalId: Number,
@@ -136,7 +137,7 @@ const genMenuTable = (row) => {
       result = [
          [
             {
-               label: "ดู",
+               label: t("common.view"),
                icon: "i-heroicons-eye",
                click: () => {
                   educationAdditionalProgressId.value = row.id;
@@ -149,7 +150,7 @@ const genMenuTable = (row) => {
       result = [
          [
             {
-               label: "แก้ไข",
+               label: t("common.edit"),
                icon: "i-heroicons-pencil-square",
                click: () => {
                   educationAdditionalProgressId.value = row.id;
@@ -159,7 +160,7 @@ const genMenuTable = (row) => {
          ],
          [
             {
-               label: "ลบ",
+               label: t("common.delete"),
                icon: "i-heroicons-trash",
                click: () => {
                   educationAdditionalProgressId.value = row.id;

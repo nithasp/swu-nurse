@@ -1,5 +1,8 @@
+import type { Paging } from "~/models/common";
+import type { TrainingForm, TrainingUpdateForm } from "~/models/personnel/training";
+
 export default {
-   async fetchPersonnelTrainingList(personnelId: string, filters: { offset: number; max: number }) {
+   async fetchPersonnelTrainingList(personnelId: string, filters: Paging) {
       const { offset, max } = filters;
       const options = {
          method: "GET",
@@ -14,32 +17,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async addPersonnelTraining(
-      personnelId: string,
-      data: {
-         educationYearId: number;
-         dateTrainingStart: string;
-         dateTrainingEnd: string;
-         duration: string;
-         course: string;
-         trainingPaymentTypeId: number;
-         files: any[];
-         budgetYearId: number;
-         subject: string;
-         trainingTypeId: number;
-         institution: string;
-         location: string;
-         lecturer: string;
-         matchGuideline: MatchGuideline;
-         objective: string;
-         detail: string;
-         summary: string;
-         apply: string;
-         evaluation: string;
-         suggestion: string;
-         trainingPayment: string;
-      }
-   ) {
+   async addPersonnelTraining(personnelId: string, data: TrainingForm) {
       const req = {
          educationYearId: data.educationYearId || 0,
          dateTrainingStart: genTextDate({ date: data.dateTrainingStart, format: "YYYY-MM-DDTHH:mm:ssZ", oldFormat: "DD/MM/YYYY", isBuddhistYear: true }),
@@ -91,34 +69,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updatePersonnelTraining(
-      personnelId: string,
-      data: {
-         id: number;
-         educationYearId: number;
-         dateTrainingStart: string;
-         dateTrainingEnd: string;
-         duration: string;
-         course: string;
-         trainingPaymentTypeId: number;
-         files: any[];
-         filesDelete: any[];
-         budgetYearId: number;
-         subject: string;
-         trainingTypeId: number;
-         institution: string;
-         location: string;
-         lecturer: string;
-         matchGuideline: MatchGuideline;
-         objective: string;
-         detail: string;
-         summary: string;
-         apply: string;
-         evaluation: string;
-         suggestion: string;
-         trainingPayment: string;
-      }
-   ) {
+   async updatePersonnelTraining(personnelId: string, data: TrainingUpdateForm) {
       const req = {
          educationYearId: data.educationYearId || 0,
          dateTrainingStart: genTextDate({ date: data.dateTrainingStart, format: "YYYY-MM-DDTHH:mm:ssZ", oldFormat: "DD/MM/YYYY", isBuddhistYear: true }),
@@ -187,15 +138,3 @@ export default {
       return await fetchApi(options);
    },
 };
-
-interface MatchGuideline {
-   vision: boolean;
-   nurse: boolean;
-   teaching: boolean;
-   research: boolean;
-   academic: boolean;
-   profession: boolean;
-   management: boolean;
-   other: boolean;
-   otherRemark?: string;
-}

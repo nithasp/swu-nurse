@@ -1,16 +1,10 @@
-import { LeaveReportFilters, ReportRepository } from '../repositories/report.repository';
+import { ReportRepository } from '../repositories/report.repository';
 import { Row } from '../types/database.types';
 import { Paging } from '../types/pagination.types';
+import { LeaveReportFilters, TrainingReportInput } from '../types/report.types';
 import { daysBetween, sqlYearBE, toDate } from '../utils/dates';
 import { numberOr } from '../utils/rows';
 import { fullName, round2 } from '../utils/text';
-import { YearWindow } from './dashboard.service';
-
-export interface TrainingReportInput {
-  agencyIds: number[];
-  trainingTypeIds: number[];
-  window: YearWindow;
-}
 
 // Full-day leaves count in days; half-day leaves (morning/afternoon) count in hours.
 export function leaveAmount(row: Row): number {

@@ -1,6 +1,6 @@
 <template>
    <div>
-      <UButton color="primary" variant="solid" label="เลือกไฟล์" block class="rounded-lg h-10 w-[110px]" @click="action()">
+      <UButton color="primary" variant="solid" :label="$t('common.chooseFile')" block class="rounded-lg h-10 min-w-[110px] w-max px-3" @click="action()">
          <template #leading>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                <g clip-path="url(#clip0_379_32660)">
@@ -17,7 +17,7 @@
             </svg>
          </template>
       </UButton>
-      <p class="text-xs text-[#A6A6A6] mt-1">รองรับสกุลไฟล์ .PDF, .DOCX, .XLSX และแนะนำขนาดแต่ละไฟล์ไม่เกิน 20 MB สูงสุด 3 ไฟล์</p>
+      <p class="text-xs text-[#A6A6A6] mt-1">{{ $t("common.fileHint") }}</p>
    </div>
 </template>
 <script setup>

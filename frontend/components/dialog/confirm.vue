@@ -14,7 +14,7 @@
          <img v-else-if="icon == 'danger'" :src="DangerIcon" alt="Icon Danger" class="w-12 h-12 m-auto" />
          <div class="text-center mt-5">
             <p class="text-gray-900 font-sarabun-bold mb-1">{{ title || "-" }}</p>
-            <p class="text-gray-500" v-if="desc" v-html="desc"></p>
+            <p class="text-gray-500 whitespace-pre-line" v-if="desc">{{ desc }}</p>
          </div>
 
          <div class="mt-8 flex justify-between flex-wrap gap-y-3">
@@ -22,13 +22,13 @@
                size="lg"
                color="white"
                variant="solid"
-               label="ยกเลิก"
+               :label="$t('common.cancel')"
                block
                class="rounded-lg w-full sm:w-[170px] border border-gray-100 !ring-0"
                @click="setDialog(false)"
                ref="removeAutoFocus"
             />
-            <UButton size="lg" color="primary" variant="solid" label="ตกลง" block class="rounded-lg w-full sm:w-[170px]" @click="btnAction" />
+            <UButton size="lg" color="primary" variant="solid" :label="$t('common.ok')" block class="rounded-lg w-full sm:w-[170px]" @click="btnAction" />
          </div>
       </div>
    </UModal>

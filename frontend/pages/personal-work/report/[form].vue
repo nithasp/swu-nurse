@@ -3,7 +3,7 @@
       <div class="flex items-center gap-2 pl-4 pr-6 py-2.5 rounded-xl bg-[#ffffffbf]">
          <img :src="route.params.form === 'create' ? ReportIcon2 : ReportIcon3" alt="personal-work-report-icon" class="w-8 h-8" />
          <p class="text-xl text-[#333333]">
-            {{ route.params.form === "create" ? "เพิ่มรายงานบุคลากร" : "รายงานบุคลากร" }}
+            {{ route.params.form === "create" ? $t("personalWork.report.createTitle") : $t("personalWork.report.title") }}
          </p>
       </div>
       <div class="flex justify-between items-center gap-3.5 mt-4 md:mt-0">
@@ -31,17 +31,17 @@
                class="mb-6 sm:grid sm:grid-cols-[1fr_1fr] sm:gap-3 sm:mt-5 sm:mb-0 sm:relative sm:pt-8 xl:grid-cols-[80px_164px_164px_164px_164px_164px] xl:mt-0 xl:pt-0"
             >
                <div class="flex relative pt-4 mt-4 sm:absolute sm:top-[-18px] sm:z-0 sm:left-0 xl:static xl:mt-5">
-                  <p class="text-sm text-gray-700 whitespace-nowrap mb-2">ภาษาไทย</p>
+                  <p class="text-sm text-gray-700 whitespace-nowrap mb-2">{{ $t("personalWork.form.thai") }}</p>
                   <span class="text-error-500 text-sm" v-if="route.params.form !== 'view'">*</span>
                </div>
                <div class="mb-2 sm:mt-[10px] xl:mt-0">
-                  <p class="text-[#344054] text-sm mb-1.5">คำนำหน้าชื่อภายนอก</p>
+                  <p class="text-[#344054] text-sm mb-1.5">{{ $t("personalWork.form.externalPrefix") }}</p>
 
                   <div>
                      <USelectMenu
                         v-model="form.info.prefixId"
                         :options="prefix"
-                        placeholder="คำนำหน้าชื่อ"
+                        :placeholder="$t('common.prefix')"
                         value-attribute="id"
                         option-attribute="nameTh"
                         :disabled="route.params.form === 'view'"
@@ -64,17 +64,17 @@
                      </USelectMenu>
 
                      <div class="flex items-center mt-2" v-if="validator.prefixId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.prefixId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.prefixId?.message && $t(validator.prefixId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="mb-2 sm:mt-[10px] xl:mt-0">
-                  <p class="text-[#344054] text-sm mb-1.5">คำนำหน้าชื่อภายใน</p>
+                  <p class="text-[#344054] text-sm mb-1.5">{{ $t("personalWork.form.internalPrefix") }}</p>
                   <div class="">
                      <USelectMenu
                         v-model="form.info.internalPrefixId"
                         :options="internalPrefix"
-                        placeholder="คำนำหน้าชื่อ"
+                        :placeholder="$t('common.prefix')"
                         value-attribute="id"
                         option-attribute="nameTh"
                         :disabled="route.params.form === 'view'"
@@ -96,10 +96,10 @@
                   </div>
                </div>
                <div class="mb-2">
-                  <p class="text-[#344054] text-sm mb-1.5">ชื่อ</p>
+                  <p class="text-[#344054] text-sm mb-1.5">{{ $t("personalWork.form.firstName") }}</p>
                   <Input
                      v-model="form.info.firstname"
-                     placeholder="ชื่อ"
+                     :placeholder="$t('personalWork.form.firstName')"
                      class="flex flex-col w-full text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -109,10 +109,10 @@
                   />
                </div>
                <div class="mb-2">
-                  <p class="text-[#344054] text-sm mb-1.5">ชื่อกลาง</p>
+                  <p class="text-[#344054] text-sm mb-1.5">{{ $t("personalWork.form.middleName") }}</p>
                   <Input
                      v-model="form.info.middlename"
-                     placeholder="ชื่อกลาง"
+                     :placeholder="$t('personalWork.form.middleName')"
                      class="flex flex-col w-full text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -120,10 +120,10 @@
                   />
                </div>
                <div class="mb-2">
-                  <p class="text-[#344054] text-sm mb-1.5">นามสกุล</p>
+                  <p class="text-[#344054] text-sm mb-1.5">{{ $t("personalWork.form.lastName") }}</p>
                   <Input
                      v-model="form.info.lastname"
-                     placeholder="นามสกุล"
+                     :placeholder="$t('personalWork.form.lastName')"
                      class="flex flex-col w-full text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -135,16 +135,16 @@
             </div>
             <div class="mb-6 sm:grid sm:grid-cols-[1fr_1fr] sm:gap-3 sm:mt-5 sm:mb-3 sm:relative xl:grid-cols-[80px_164px_164px_164px_164px_164px] xl:mb-0 xl:mt-2">
                <div class="flex sm:absolute sm:top-[-5px] sm:z-0 sm:left-0 xl:static">
-                  <p class="text-sm text-gray-700 whitespace-nowrap mt-2 mb-2">ภาษาอังกฤษ</p>
+                  <p class="text-sm text-gray-700 whitespace-nowrap mt-2 mb-2">{{ $t("personalWork.form.english") }}</p>
                   <span class="text-error-500 text-sm mt-2" v-if="route.params.form !== 'view'">*</span>
                </div>
 
                <div class="mb-2 sm:mt-[32px] xl:mt-0">
-                  <p class="text-[#344054] text-sm mb-1.5 xl:hidden">Prefix</p>
+                  <p class="text-[#344054] text-sm mb-1.5 xl:hidden">{{ $t("personalWork.form.prefixEn") }}</p>
                   <USelectMenu
                      v-model="form.info.prefixId"
                      :options="prefix"
-                     placeholder="Prefix"
+                     :placeholder="$t('personalWork.form.prefixEn')"
                      value-attribute="id"
                      option-attribute="nameEn"
                      :disabled="route.params.form === 'view'"
@@ -166,16 +166,16 @@
                   >
                   </USelectMenu>
                   <div class="flex items-center mt-2" v-if="validator.prefixId?.showMessage">
-                     <label class="text-error-500 text-sm">{{ validator.prefixId?.message }}</label>
+                     <label class="text-error-500 text-sm">{{ validator.prefixId?.message && $t(validator.prefixId.message) }}</label>
                   </div>
                </div>
 
                <div class="mb-2 sm:mt-[32px] xl:mt-0">
-                  <p class="text-[#344054] text-sm mb-1.5 xl:hidden">Prefix</p>
+                  <p class="text-[#344054] text-sm mb-1.5 xl:hidden">{{ $t("personalWork.form.prefixEn") }}</p>
                   <USelectMenu
                      v-model="form.info.internalPrefixId"
                      :options="internalPrefix"
-                     placeholder="Prefix"
+                     :placeholder="$t('personalWork.form.prefixEn')"
                      value-attribute="id"
                      option-attribute="nameEn"
                      :disabled="route.params.form === 'view'"
@@ -197,10 +197,10 @@
                </div>
 
                <div class="mb-2">
-                  <p class="text-[#344054] text-sm mb-1.5 xl:hidden">Firstname</p>
+                  <p class="text-[#344054] text-sm mb-1.5 xl:hidden">{{ $t("personalWork.form.firstNameEn") }}</p>
                   <Input
                      v-model="form.info.firstnameEn"
-                     placeholder="Firstname"
+                     :placeholder="$t('personalWork.form.firstNameEn')"
                      class="flex flex-col w-full text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -211,10 +211,10 @@
                </div>
 
                <div class="mb-2">
-                  <p class="text-[#344054] text-sm mb-1.5 xl:hidden">Middlename</p>
+                  <p class="text-[#344054] text-sm mb-1.5 xl:hidden">{{ $t("personalWork.form.middleNameEn") }}</p>
                   <Input
                      v-model="form.info.middlenameEn"
-                     placeholder="Middlename"
+                     :placeholder="$t('personalWork.form.middleNameEn')"
                      class="flex flex-col w-full text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -223,10 +223,10 @@
                </div>
 
                <div class="mb-2">
-                  <p class="text-[#344054] text-sm mb-1.5 xl:hidden">Lastname</p>
+                  <p class="text-[#344054] text-sm mb-1.5 xl:hidden">{{ $t("personalWork.form.lastNameEn") }}</p>
                   <Input
                      v-model="form.info.lastnameEn"
-                     placeholder="Lastname"
+                     :placeholder="$t('personalWork.form.lastNameEn')"
                      class="flex flex-col w-full text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -240,14 +240,14 @@
                <div class="xl:grid xl:grid-cols-[148px_168px] xl:gap-2.5">
                   <div class="flex justify-self-end">
                      <p class="text-sm text-gray-700 whitespace-nowrap pt-2 mb-2">
-                        <span>ชื่อล็อคอินเข้าใช้งาน</span>
+                        <span>{{ $t("personalWork.form.loginName") }}</span>
                         <span class="text-error-500 text-sm" v-if="route.params.form !== 'view'">*&nbsp;</span>
                         <span>:&nbsp;</span>
                      </p>
                   </div>
                   <Input
                      v-model="form.username"
-                     placeholder="ชื่อล็อคอินเข้าใช้งาน"
+                     :placeholder="$t('personalWork.form.loginName')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -263,7 +263,7 @@
                <div class="w-full sm:w-[calc(50%-6px)] xl:grid xl:grid-cols-[148px_168px] xl:gap-2.5">
                   <div class="flex justify-self-end">
                      <p class="text-sm text-gray-700 whitespace-nowrap pt-2 mb-2">
-                        <span>ระดับการใช้งาน</span>
+                        <span>{{ $t("personalWork.form.accessLevel") }}</span>
                         <span class="text-error-500 text-sm" v-if="route.params.form !== 'view'">*&nbsp;</span>
                         <span>:&nbsp;</span>
                      </p>
@@ -272,7 +272,7 @@
                      <USelectMenu
                         v-model="form.roles"
                         :options="roles"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         multiple
                         value-attribute="id"
                         option-attribute="name"
@@ -308,14 +308,14 @@
                      </USelectMenu>
 
                      <div class="flex items-center mt-2" v-if="validator.roles?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.roles?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.roles?.message && $t(validator.roles.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="xl:grid xl:grid-cols-[148px_168px] xl:gap-2.5" v-if="route.params.form === 'create'">
                   <div class="flex justify-self-end">
                      <p class="text-sm text-gray-700 whitespace-nowrap pt-2 mb-2 xl:mb-0">
-                        <span>รหัสผ่าน</span>
+                        <span>{{ $t("personalWork.form.password") }}</span>
                         <span class="text-error-500 text-sm" v-if="route.params.form !== 'view'">*&nbsp;</span>
                         <span>:&nbsp;</span>
                      </p>
@@ -323,7 +323,7 @@
                   <Input
                      v-model="form.password"
                      type="password"
-                     placeholder="รหัสผ่าน"
+                     :placeholder="$t('personalWork.form.password')"
                      class="flex flex-col text-sm whitespace-nowrap"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -334,7 +334,7 @@
                <div class="xl:grid xl:grid-cols-[148px_168px] xl:gap-2.5" v-if="route.params.form === 'create'">
                   <div class="flex justify-self-end">
                      <p class="text-sm text-gray-700 whitespace-nowrap pt-2 mb-2 xl:mb-0">
-                        <span>ยืนยันรหัสผ่าน</span>
+                        <span>{{ $t("personalWork.form.confirmPassword") }}</span>
                         <span class="text-error-500 text-sm" v-if="route.params.form !== 'view'">*&nbsp;</span>
                         <span>:&nbsp;</span>
                      </p>
@@ -343,13 +343,13 @@
                      <Input
                         v-model="confirmPassword"
                         type="password"
-                        placeholder="ยืนยันรหัสผ่าน"
+                        :placeholder="$t('personalWork.form.confirmPassword')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
                         :requireInput="{
                            showMessage: checkConfirmPassword() ? true : validator.confirmPassword?.showMessage,
-                           message: checkConfirmPassword() ? 'รหัสผ่านไม่ตรงกัน' : validator.confirmPassword?.message,
+                           message: checkConfirmPassword() ? $t('validation.passwordMismatch') : validator.confirmPassword?.message,
                         }"
                         @change="(event) => clearRequireOnChange({ value: event.target.value, key: 'confirmPassword' })"
                         :disabled="route.params.form === 'view'"
@@ -359,7 +359,7 @@
                <div class="w-full sm:w-[calc(50%-6px)] xl:grid xl:grid-cols-[148px_168px] xl:gap-2.5">
                   <div class="flex justify-self-end">
                      <p class="text-sm text-gray-700 whitespace-nowrap pt-2 mb-2">
-                        <span>สถานะการใช้งาน</span>
+                        <span>{{ $t("personalWork.form.accountStatus") }}</span>
                         <span class="text-error-500 text-sm" v-if="route.params.form !== 'view'">*&nbsp;</span>
                         <span>:&nbsp;</span>
                      </p>
@@ -368,7 +368,7 @@
                      <USelectMenu
                         v-model="form.enabled"
                         :options="usageStatus"
-                        placeholder="สถานะการใช้งาน"
+                        :placeholder="$t('personalWork.form.accountStatus')"
                         value-attribute="id"
                         option-attribute="name"
                         :disabled="route.params.form === 'view'"
@@ -399,7 +399,7 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.enabled?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.enabled?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.enabled?.message && $t(validator.enabled.message) }}</label>
                      </div>
                   </div>
                </div>
@@ -409,12 +409,12 @@
             </div>
          </div>
          <div id="personnel-information-section2" class="bg-white">
-            <h1 class="text-white text-xl px-5 py-1.5 bg-primary-500 rounded-t-lg">รายละเอียดทั่วไป</h1>
+            <h1 class="text-white text-xl px-5 py-1.5 bg-primary-500 rounded-t-lg">{{ $t("personalWork.form.generalDetails") }}</h1>
             <div :class="[route.params.form !== 'view' ? 'xl:gap-y-1' : 'xl:gap-y-3', 'grid grid-cols-[1fr] gap-3 p-3 bg-white md:grid-cols-[1fr_1fr]']">
                <div class="grid sm:grid-cols-[1fr] gap-2.5 items-center xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div :class="[validator.gender?.showMessage ? 'pb-5' : '', 'flex xl:justify-self-end']">
                      <p class="text-sm text-gray-700">
-                        <span>เพศ</span>
+                        <span>{{ $t("personalWork.form.gender") }}</span>
                         <span class="text-error-500 text-sm" v-if="route.params.form !== 'view'">*&nbsp;</span>
                         <span>:&nbsp;</span>
                      </p>
@@ -426,7 +426,7 @@
                         <Input
                            v-model="form.info.gender"
                            type="text"
-                           placeholder="เพศ"
+                           :placeholder="$t('personalWork.form.gender')"
                            class="flex flex-col text-sm"
                            heightClass="h-[38px]"
                            placeholderColor="text-gray-100"
@@ -440,11 +440,11 @@
                            :options="[
                               {
                                  value: 'ชาย',
-                                 label: 'ชาย',
+                                 label: $t('personalWork.form.male'),
                               },
                               {
                                  value: 'หญิง',
-                                 label: 'หญิง',
+                                 label: $t('personalWork.form.female'),
                               },
                            ]"
                            :ui="{
@@ -452,7 +452,7 @@
                            }"
                         />
                         <div class="flex items-center mt-2" v-if="validator.gender?.showMessage">
-                           <label class="text-error-500 text-sm">{{ validator.gender?.message }}</label>
+                           <label class="text-error-500 text-sm">{{ validator.gender?.message && $t(validator.gender.message) }}</label>
                         </div>
                      </div>
                   </div>
@@ -460,13 +460,13 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>เลขที่หนังสือเดินทาง</span>
+                        <span>{{ $t("personalWork.form.passportNo") }}</span>
                         <span>:&nbsp;</span>
                      </p>
                   </div>
                   <Input
                      v-model="form.info.passportNo"
-                     placeholder="เลขที่หนังสือเดินทาง"
+                     :placeholder="$t('personalWork.form.passportNo')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -476,7 +476,7 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>เลขประจำตัวประชาชน</span>
+                        <span>{{ $t("personalWork.report.citizenId") }}</span>
                         <span>:&nbsp;</span>
                      </p>
                   </div>
@@ -488,23 +488,23 @@
                         @input="formatIdCitizenInput"
                         @change="() => isCitizenIdError()"
                         maxlength="17"
-                        placeholder="เลขบัตรประจำตัวประชาชน 13 หลัก"
+                        :placeholder="$t('personalWork.form.citizenIdPlaceholder')"
                         :disabled="route.params.form === 'view'"
                         class="leading-[3] placeholder:text-gray-100 placeholder:h-full placeholder:text-sm rounded-lg px-[14px] w-full border border-gray-100 focus:outline-none focus:border-primary-50 disabled:bg-gray-100 disabled:opacity-75 disabled:cursor-not-allowed text-sm flex flex-col h-[38px]"
                      />
                      <!-- <div class="flex items-center mt-2" v-if="validator.citizenId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.citizenId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.citizenId?.message && $t(validator.citizenId.message) }}</label>
                      </div> -->
 
                      <div class="flex items-center mt-2" v-if="isCitizenIdErrorRef">
-                        <label class="text-error-500 text-sm">เลขประจำตัวประชาชนต้องมี 13 หลัก</label>
+                        <label class="text-error-500 text-sm">{{ $t("validation.citizenIdLength") }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>วันที่เริ่มทำงานที่ มศว.</span>
+                        <span>{{ $t("personalWork.form.startDateSwu") }}</span>
                         <span class="text-error-500 text-sm" v-if="route.params.form !== 'view'">*&nbsp;</span>
                         <span>:&nbsp;</span>
                      </p>
@@ -513,7 +513,7 @@
                      class="text-sm"
                      inputId="dateStartedAtSwu"
                      v-model="form.info.dateStartedAtSwu"
-                     :placeholder="'วัน/เดือน/ปี'"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      :requireInput="{ showMessage: validator.dateStartedAtSwu?.showMessage, message: validator.dateStartedAtSwu?.message }"
                      :disabled="route.params.form === 'view'"
@@ -522,7 +522,7 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>วันที่เริ่มรับราชการ</span>
+                        <span>{{ $t("personalWork.form.civilServiceStart") }}</span>
                         <span class="text-error-500 text-sm" v-if="route.params.form !== 'view'">*&nbsp;</span>
                         <span>:&nbsp;</span>
                      </p>
@@ -531,7 +531,7 @@
                      :class="(validator.personnelTypeId?.showMessage ? 'mt-[-28px] xl:!mt-0' : '', 'text-sm')"
                      inputId="dateStartedGov"
                      v-model="form.info.dateStartedGov"
-                     :placeholder="'วัน/เดือน/ปี'"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      :requireInput="{ showMessage: validator.dateStartedGov?.showMessage, message: validator.dateStartedGov?.message }"
                      :disabled="route.params.form === 'view'"
@@ -540,7 +540,7 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>ประเภทบุคลากร</span>
+                        <span>{{ $t("personalWork.form.personnelType") }}</span>
                         <span class="text-error-500 text-sm" v-if="route.params.form !== 'view'">*&nbsp;</span>
                         <span>:&nbsp;</span>
                      </p>
@@ -549,7 +549,7 @@
                      <USelectMenu
                         v-model="form.info.personnelTypeId"
                         :options="personnelType"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="nameTh"
                         :search-attributes="['nameTh']"
@@ -572,14 +572,14 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.personnelTypeId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.personnelTypeId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.personnelTypeId?.message && $t(validator.personnelTypeId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>วันที่รายงานตัว</span>
+                        <span>{{ $t("personalWork.form.reportDate") }}</span>
                         <span class="text-error-500 text-sm" v-if="route.params.form !== 'view'">*&nbsp;</span>
                         <span>:&nbsp;</span>
                      </p>
@@ -588,7 +588,7 @@
                      class="text-sm"
                      inputId="dateReportToWork"
                      v-model="form.info.dateReportToWork"
-                     :placeholder="'วัน/เดือน/ปี'"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      :requireInput="{ showMessage: validator.dateReportToWork?.showMessage, message: validator.dateReportToWork?.message }"
                      :disabled="route.params.form === 'view'"
@@ -598,14 +598,14 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>สถานภาพบุคลากร</span>
+                        <span>{{ $t("personalWork.form.personnelStatus") }}</span>
                         <span>:&nbsp;</span>
                      </p>
                   </div>
                   <USelectMenu
                      v-model="form.info.personnelStatusId"
                      :options="personnelStatus"
-                     placeholder="-- เลือก --"
+                     :placeholder="$t('common.selectPlaceholder')"
                      value-attribute="id"
                      option-attribute="nameTh"
                      :search-attributes="['nameTh']"
@@ -629,13 +629,13 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>เลขที่สมาชิกสภาการพยาบาล</span>
+                        <span>{{ $t("personalWork.form.councilMemberNo") }}</span>
                         <span>:&nbsp;</span>
                      </p>
                   </div>
                   <Input
                      v-model="form.info.nursingMembershipNo"
-                     placeholder="เลขที่สมาชิกสภาการพยาบาล"
+                     :placeholder="$t('personalWork.form.councilMemberNo')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -645,15 +645,15 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:pt-0 xl:justify-self-end">
                      <div class="text-sm text-gray-700 xl:text-right">
-                        <span>เลขที่ใบประกอบวิชาชีพ</span>
+                        <span>{{ $t("personalWork.form.licenseNo") }}</span>
                         <div class="hidden xl:block"></div>
-                        <span>การพยาบาลและผดุงครรภ์ ชั้น 1</span>
+                        <span>{{ $t("personalWork.form.licenseClass") }}</span>
                         <span>:&nbsp;</span>
                      </div>
                   </div>
                   <Input
                      v-model="form.info.professtionalLicenseNo"
-                     placeholder="เลขที่ใบประกอบวิชาชีพ"
+                     :placeholder="$t('personalWork.form.licenseNo')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -663,7 +663,7 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>วันหมดอายุ</span>
+                        <span>{{ $t("personalWork.form.expiryDate") }}</span>
                         <span>:&nbsp;</span>
                      </p>
                   </div>
@@ -671,7 +671,7 @@
                      class="text-sm"
                      inputId="expirationDate"
                      v-model="form.info.dateNursingMembershipExpired"
-                     :placeholder="'วัน/เดือน/ปี'"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      :disabled="route.params.form === 'view'"
                   />
@@ -679,7 +679,7 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>วันเริ่ม</span>
+                        <span>{{ $t("personalWork.form.startShort") }}</span>
                         <span>:&nbsp;</span>
                      </p>
                   </div>
@@ -687,7 +687,7 @@
                      class="text-sm"
                      inputId="dateStarted"
                      v-model="form.info.dateStarted"
-                     :placeholder="'วัน/เดือน/ปี'"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      :disabled="route.params.form === 'view'"
                   />
@@ -695,13 +695,13 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>เลขที่สมาชิกสมาคมพยาบาล</span>
+                        <span>{{ $t("personalWork.form.associationMemberNo") }}</span>
                         <span>:&nbsp;</span>
                      </p>
                   </div>
                   <Input
                      v-model="form.info.nursingAssociationNo"
-                     placeholder="เลขที่สมาชิกสมาคมพยาบาล"
+                     :placeholder="$t('personalWork.form.associationMemberNo')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -711,17 +711,17 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>วันหมดอายุสมาชิกสมาคมฯ</span>
+                        <span>{{ $t("personalWork.form.associationExpiry") }}</span>
                         <span>:&nbsp;</span>
                      </p>
                   </div>
                   <div class="grid grid-cols-[107px_auto] gap-4 items-center">
-                     <Checkbox v-model="form.info.nursingAssociationExpireType" label="ตลอดชีพ" :disabled="openDialogMode === 'view'" />
+                     <Checkbox v-model="form.info.nursingAssociationExpireType" :label="$t('personalWork.form.lifetime')" :disabled="openDialogMode === 'view'" />
                      <Datepicker
                         class="text-sm"
                         inputId="dateNursingAssociationExpired"
                         v-model="form.info.dateNursingAssociationExpired"
-                        :placeholder="'วัน/เดือน/ปี'"
+                        :placeholder="$t('common.datePlaceholder')"
                         inputHeight="h-[38px]"
                         :disabled="route.params.form === 'view' || form.info.nursingAssociationExpireType"
                      />
@@ -730,13 +730,13 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>เหตุผลที่พ้นจากราชการ</span>
+                        <span>{{ $t("personalWork.form.separationReason") }}</span>
                         <span>:&nbsp;</span>
                      </p>
                   </div>
                   <Input
                      v-model="form.info.reasonForRetirement"
-                     placeholder="เหตุผลที่พ้นจากราชการ"
+                     :placeholder="$t('personalWork.form.separationReason')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -746,7 +746,7 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>วันที่พ้นจากราชการ</span>
+                        <span>{{ $t("personalWork.form.separationDate") }}</span>
                         <span>:&nbsp;</span>
                      </p>
                   </div>
@@ -754,7 +754,7 @@
                      class="text-sm"
                      inputId="dateOfRetirement"
                      v-model="form.info.dateOfRetirement"
-                     :placeholder="'วัน/เดือน/ปี'"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      :disabled="route.params.form === 'view'"
                   />
@@ -763,13 +763,13 @@
                <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                   <div class="flex pt-2 xl:justify-self-end">
                      <p class="text-sm text-gray-700">
-                        <span>รายละเอียดที่ออกจากราชการ</span>
+                        <span>{{ $t("personalWork.form.separationDetails") }}</span>
                         <span>:&nbsp;</span>
                      </p>
                   </div>
                   <Input
                      v-model="form.info.detailForRetirement"
-                     placeholder="รายละเอียดที่ออกจากราชการ"
+                     :placeholder="$t('personalWork.form.separationDetails')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -797,7 +797,7 @@
             :key="`menu-${item.id}`"
             @click="currentTab = item.id"
          >
-            {{ item.title }}
+            {{ $t(item.title) }}
             <div v-if="item.id === currentTab" class="absolute bottom-[-5px] -translate-x-2/4 left-2/4 w-[108%] h-[2px] bg-primary-500"></div>
          </div>
       </div>
@@ -821,16 +821,16 @@
    <DialogConfirm
       :isOpen="isOpenDialogConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="handlePersonnel"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteFile"
       :setDialog="setDialogDeleteFile"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="fnDeleteFile"
    />
@@ -879,6 +879,7 @@ const { fetchRolesList } = useRoleAPI;
 
 const toast = useToast();
 const route = useRoute();
+const { t } = useI18n();
 const isLoading = ref(false);
 const isFormLoading = ref(false);
 const form = ref({
@@ -921,70 +922,70 @@ const form = ref({
 const validator = ref({
    prefixId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    firstname: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    lastname: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    firstnameEn: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    lastnameEn: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    username: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    password: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    confirmPassword: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    roles: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
       type: "array",
    },
    enabled: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
 
    // รายละเอียดทั่วไป
    gender: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    dateStartedAtSwu: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    dateStartedGov: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    personnelTypeId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    dateReportToWork: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    citizenId: {
       showMessage: false,
-      message: "เลขประจำตัวประชาชนต้องมี 13 หลัก",
+      message: "validation.citizenIdLength",
    },
 });
 
@@ -993,26 +994,26 @@ const internalPrefix = ref([]);
 const personnelType = ref([]);
 const personnelStatus = ref([]);
 const roles = ref([]);
-const usageStatus = ref([
-   { id: 1, status: true, name: "เปิด" },
-   { id: 2, status: false, name: "ปิด" },
+const usageStatus = computed(() => [
+   { id: 1, status: true, name: t("personalWork.form.on") },
+   { id: 2, status: false, name: t("personalWork.form.off") },
 ]);
 const enabledStatus = ref(0);
 const confirmPassword = ref("");
 const currentTab = ref("");
 const tabItems = ref([
-   { title: "ประวัติส่วนตัว", id: "personal-history" },
-   { title: "ที่อยู่", id: "personnel-address" },
+   { title: "personalWork.tabs.personalHistory", id: "personal-history" },
+   { title: "personalWork.tabs.address", id: "personnel-address" },
    {
-      title: "ข้อมูลการถือครองอัตราปัจจุบัน",
+      title: "personalWork.tabs.currentRate",
       id: "current-rate-holding-information",
    },
-   { title: "ข้อมูลการศึกษา", id: "educational-information" },
-   { title: "ข้อมูลการศึกษาต่อ", id: "further-education-information" },
-   { title: "ข้อมูลการฝึกอบรม", id: "training-information" },
-   { title: "ข้อมูลการต่อสัญญา", id: "contract-renewal-information" },
-   { title: "ข้อมูลการลา", id: "leave-information" },
-   { title: "เอกสาร CV", id: "cv-document" },
+   { title: "personalWork.tabs.education", id: "educational-information" },
+   { title: "personalWork.tabs.furtherEducation", id: "further-education-information" },
+   { title: "personalWork.tabs.training", id: "training-information" },
+   { title: "personalWork.tabs.contract", id: "contract-renewal-information" },
+   { title: "personalWork.tabs.leave", id: "leave-information" },
+   { title: "personalWork.tabs.cv", id: "cv-document" },
 ]);
 
 const filtersRole = ref({
@@ -1099,6 +1100,14 @@ watch(
       clearRequireOnChange({ value: newData, key: "dateReportToWork" });
    }
 );
+// role names come from the API; the selected role ids stay as they are
+useLocaleRefresh(async () => {
+   const res = await fetchRolesList(filtersRole.value);
+   if (res?.code === 20000) {
+      roles.value = res.responseObject.roles.sort((a, b) => b.isDefault - a.isDefault);
+   }
+});
+
 const getData = () => {
    isFormLoading.value = true;
    Promise.all([
@@ -1305,7 +1314,7 @@ const submitForm = () => {
    } else if (fail.length === 0 && !isCitizenIdErrorRef.value) {
       setDialogConfirm(true);
    } else {
-      toast.add({ title: "กรุณากรอกข้อมูลให้ครบถ้วน", color: "red" });
+      toast.add({ title: t("validation.fillAllPlease"), color: "red" });
    }
 };
 const clearRequireOnChange = (options) => {
@@ -1326,11 +1335,11 @@ const clearRequireOnChange = (options) => {
       if (options.key === "username") {
          if (form.value.username && !regexEmail.test(form.value.username)) {
             validator.value.username.showMessage = true;
-            validator.value.username.message = "รูปแบบอีเมลไม่ถูกต้อง";
+            validator.value.username.message = "validation.invalidEmail";
          }
          if (!form.value.username) {
             validator.value.username.showMessage = true;
-            validator.value.username.message = "กรอกข้อมูลไม่ครบถ้วน";
+            validator.value.username.message = "validation.incomplete";
          }
       }
 
@@ -1338,11 +1347,11 @@ const clearRequireOnChange = (options) => {
       if (options.key === "password") {
          if (form.value.password && !regexPassword.test(form.value.password)) {
             validator.value.password.showMessage = true;
-            validator.value.password.message = "รหัสผ่านต้องอยู่ระหว่าง 8-20 ตัว";
+            validator.value.password.message = "validation.passwordLength";
          }
          if (!form.value.password) {
             validator.value.password.showMessage = true;
-            validator.value.password.message = "กรอกข้อมูลไม่ครบถ้วน";
+            validator.value.password.message = "validation.incomplete";
          }
       }
    }

@@ -1,6 +1,8 @@
+import type { MasterForm, MasterListFilters, MasterUpdateForm } from "~/models/masterData";
+
 export default {
    //ตำแหน่งงาน
-   async fetchMasterPositionList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchMasterPositionList(filters: MasterListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -18,7 +20,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async createPosition(data: { nameTh: string }) {
+   async createPosition(data: MasterForm) {
       const req = {
          nameTh: data.nameTh,
       };
@@ -30,7 +32,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updatePosition(data: { id: number; nameTh: string }) {
+   async updatePosition(data: MasterUpdateForm) {
       const req = {
          nameTh: data.nameTh,
       };

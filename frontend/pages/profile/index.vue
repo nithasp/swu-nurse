@@ -1,6 +1,6 @@
 <template>
    <div class='mt-[215px]'>
-      <EmptyStage text="ไม่มีข้อมูล" />
+      <EmptyStage :text="$t('common.noData')" />
    </div>
 
 </template>

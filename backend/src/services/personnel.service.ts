@@ -1,41 +1,19 @@
 import { withTransaction } from '../database';
-import {
-  PERSONNEL_INFO_COLUMNS,
-  PersonnelFilters,
-  PersonnelRepository,
-} from '../repositories/personnel.repository';
-import { RoleRepository } from '../repositories/role.repository';
-import { SubResourceRepository } from '../repositories/subResource.repository';
-import { UserRepository } from '../repositories/user.repository';
+import { PERSONNEL_INFO_COLUMNS } from '../repositories/personnel.repository';
 import { Queryable, Row } from '../types/database.types';
 import { Page, Paging } from '../types/pagination.types';
+import {
+  PersonnelBody,
+  PersonnelFilters,
+  PersonnelHistoryBody,
+  PersonnelServiceDeps,
+} from '../types/personnel.types';
 import { ageYears, thaiDuration, toDate } from '../utils/dates';
 import { AppError, notFound } from '../utils/errors';
 import { pageOf } from '../utils/paging';
 import { csvIds, idOrNull, numberOr, toCamel } from '../utils/rows';
 import { fullName } from '../utils/text';
-import { FileService } from './file.service';
-import { MasterService } from './master.service';
 import { hashPassword } from './password.service';
-import { TokenService } from './token.service';
-
-interface Deps {
-  users: UserRepository;
-  personnel: PersonnelRepository;
-  roles: RoleRepository;
-  currencies: SubResourceRepository;
-  master: MasterService;
-  files: FileService;
-  tokens: TokenService;
-}
-
-export interface PersonnelBody {
-  username?: string;
-  password?: string;
-  enabled?: boolean | number | string;
-  roles?: number[];
-  info?: Row;
-}
 
 const isEnabled = (value: boolean | number | string | undefined, fallback: boolean): boolean =>
   value === undefined ? fallback : value === true || value === 1 || value === '1' || value === 'true';
@@ -80,7 +58,15 @@ export function toPersonnelSummary(row: Row): Row {
   };
 }
 
-export function createPersonnelService({ users, personnel, roles, currencies, master, files, tokens }: Deps) {
+export function createPersonnelService({
+  users,
+  personnel,
+  roles,
+  currencies,
+  master,
+  files,
+  tokens,
+}: PersonnelServiceDeps) {
   function infoFromRow(row: Row | null): Row {
     const info: Row = {};
     for (const spec of PERSONNEL_INFO_COLUMNS) {
@@ -258,7 +244,7 @@ export function createPersonnelService({ users, personnel, roles, currencies, ma
       };
     },
 
-    async updateHistory(id: number, body: { personnelHistory?: Row; currentAddress?: Row }): Promise<void> {
+    async updateHistory(id: number, body: PersonnelHistoryBody): Promise<void> {
       if (!(await users.findById(id))) throw notFound('บุคลากร');
       await withTransaction(async (tx) => {
         if (body.personnelHistory) {

@@ -15,17 +15,32 @@ import {
   textbookService,
 } from '../services';
 import { windowOf } from '../services/dashboard.service';
-import { AuthUser, SessionSource } from '../types/auth.types';
-import { Row } from '../types/database.types';
+import { AuthUser } from '../types/auth.types';
+import { YearType } from '../types/date.types';
+import {
+  AcademicListArgs,
+  GraphQLContext,
+  HistoryArgs,
+  IdArgs,
+  LoginArgs,
+  MasterCreateArgs,
+  MasterDataArgs,
+  MasterDeleteArgs,
+  MasterUpdateArgs,
+  PageInput,
+  PersonnelListArgs,
+  RoleCreateArgs,
+  RoleListArgs,
+  RoleUpdateArgs,
+  RowInputArgs,
+  RowUpdateArgs,
+  WorkListArgs,
+  YearCountArgs,
+  YearWindowArgs,
+} from '../types/graphql.types';
 import { Paging } from '../types/pagination.types';
-import { YearType } from '../utils/dates';
 import { AppError } from '../utils/errors';
 import { numericCode } from '../utils/response';
-
-export interface GraphQLContext {
-  user: AuthUser | null;
-  source: SessionSource;
-}
 
 function parseLiteral(ast: ValueNode): unknown {
   switch (ast.kind) {
@@ -95,7 +110,7 @@ function requireWritable(ctx: GraphQLContext): AuthUser {
   return user;
 }
 
-const paging = (page?: { offset?: number | null; max?: number | null } | null): Paging => ({
+const paging = (page?: PageInput | null): Paging => ({
   offset: Math.max(0, page?.offset ?? 0),
   max: page?.max === undefined || page?.max === null ? 10 : page.max < 0 ? null : page.max,
 });
@@ -109,13 +124,8 @@ const managedDef = (type: string) => {
 const yearTypeOf = (value: string | null | undefined, fallback: YearType): YearType =>
   value === 'calendar' || value === 'education' || value === 'budget' ? value : fallback;
 
-interface PageArgs {
-  page?: { offset?: number | null; max?: number | null } | null;
-  keyword?: string | null;
-}
-
 const workQueries = (service: typeof researchService, code: string) => ({
-  list: guard(async (ctx, args: PageArgs & { recordYears?: number[] | null; ownerIds?: number[] | null }) => {
+  list: guard(async (ctx, args: WorkListArgs) => {
     await requirePermission(ctx, code, 'DashboardResearch');
     const page = await service.list(
       {
@@ -127,7 +137,7 @@ const workQueries = (service: typeof researchService, code: string) => ({
     );
     return { items: page.items, total: page.total };
   }),
-  show: guard(async (ctx, args: { id: number }) => {
+  show: guard(async (ctx, args: IdArgs) => {
     await requirePermission(ctx, code);
     return service.show(args.id);
   }),
@@ -144,7 +154,7 @@ export const resolvers = {
     me: guard(async (ctx) => accountService.profile(requireUser(ctx).userId)),
     permissionMenu: guard(async (ctx) => accountService.permissionMenu(requireUser(ctx).userId)),
 
-    roles: guard(async (ctx, args: PageArgs & { enabled?: boolean | null }) => {
+    roles: guard(async (ctx, args: RoleListArgs) => {
       await requirePermission(ctx, 'PersonnelRoleManagement', 'PersonnelOverview');
       const page = await roleService.list(
         { keyword: args.keyword ?? undefined, enabled: args.enabled ?? undefined },
@@ -153,46 +163,39 @@ export const resolvers = {
       return { roles: page.items, total: page.total };
     }),
 
-    masterData: guard(
-      async (
-        ctx,
-        args: { type: string; parentId?: number | null; parentCode?: string | null; keyword?: string | null },
-      ) => {
-        requireUser(ctx);
-        const items = await masterService.ofType(args.type);
-        const needle = args.keyword?.toLowerCase();
-        return items.filter(
-          (item) =>
-            (!args.parentId || item.parentId === args.parentId) &&
-            (!args.parentCode || item.parentCode === args.parentCode) &&
-            (!needle ||
-              item.nameTh.toLowerCase().includes(needle) ||
-              item.nameEn?.toLowerCase().includes(needle)),
-        );
-      },
-    ),
+    masterData: guard(async (ctx, args: MasterDataArgs) => {
+      requireUser(ctx);
+      const items = await masterService.ofType(args.type);
+      const needle = args.keyword?.toLowerCase();
+      return items.filter(
+        (item) =>
+          (!args.parentId || item.parentId === args.parentId) &&
+          (!args.parentCode || item.parentCode === args.parentCode) &&
+          (!needle ||
+            item.nameTh.toLowerCase().includes(needle) ||
+            item.nameEn?.toLowerCase().includes(needle)),
+      );
+    }),
 
     masterDataTypes: guard(async (ctx) => {
       requireUser(ctx);
       return ALL_MASTER_TYPES;
     }),
 
-    personnelList: guard(
-      async (ctx, args: PageArgs & { agencyIds?: number[] | null; personnelStatusIds?: number[] | null }) => {
-        requireUser(ctx);
-        const page = await personnelService.list(
-          {
-            keyword: args.keyword ?? undefined,
-            agencyIds: args.agencyIds ?? undefined,
-            personnelStatusIds: args.personnelStatusIds ?? undefined,
-          },
-          paging(args.page),
-        );
-        return { personnels: page.items, total: page.total };
-      },
-    ),
+    personnelList: guard(async (ctx, args: PersonnelListArgs) => {
+      requireUser(ctx);
+      const page = await personnelService.list(
+        {
+          keyword: args.keyword ?? undefined,
+          agencyIds: args.agencyIds ?? undefined,
+          personnelStatusIds: args.personnelStatusIds ?? undefined,
+        },
+        paging(args.page),
+      );
+      return { personnels: page.items, total: page.total };
+    }),
 
-    personnel: guard(async (ctx, args: { id: number }) => {
+    personnel: guard(async (ctx, args: IdArgs) => {
       await requirePermission(ctx, 'PersonnelOverview');
       return personnelService.detail(args.id);
     }),
@@ -204,40 +207,36 @@ export const resolvers = {
     textbooks: textbookQ.list,
     textbook: textbookQ.show,
 
-    academicServices: guard(
-      async (ctx, args: PageArgs & { budgetSourceIds?: number[] | null; ownerIds?: number[] | null }) => {
-        await requirePermission(ctx, 'AdministrationOverview', 'DashboardAdministrator');
-        const page = await academicService.list(
-          {
-            keyword: args.keyword ?? undefined,
-            budgetSourceIds: args.budgetSourceIds ?? undefined,
-            ownerIds: args.ownerIds ?? undefined,
-          },
-          paging(args.page),
-        );
-        return { academicServices: page.items, total: page.total };
-      },
-    ),
+    academicServices: guard(async (ctx, args: AcademicListArgs) => {
+      await requirePermission(ctx, 'AdministrationOverview', 'DashboardAdministrator');
+      const page = await academicService.list(
+        {
+          keyword: args.keyword ?? undefined,
+          budgetSourceIds: args.budgetSourceIds ?? undefined,
+          ownerIds: args.ownerIds ?? undefined,
+        },
+        paging(args.page),
+      );
+      return { academicServices: page.items, total: page.total };
+    }),
 
-    academicService: guard(async (ctx, args: { id: number }) => {
+    academicService: guard(async (ctx, args: IdArgs) => {
       await requirePermission(ctx, 'AdministrationOverview');
       return academicService.show(args.id);
     }),
 
-    history: guard(
-      async (ctx, args: PageArgs & { roleIds?: number[] | null; moduleCodes?: string[] | null }) => {
-        await requirePermission(ctx, 'History');
-        const page = await activityService.list(
-          {
-            keyword: args.keyword ?? undefined,
-            roleIds: args.roleIds ?? undefined,
-            moduleCodes: args.moduleCodes ?? undefined,
-          },
-          paging(args.page),
-        );
-        return { historyList: page.items, total: page.total };
-      },
-    ),
+    history: guard(async (ctx, args: HistoryArgs) => {
+      await requirePermission(ctx, 'History');
+      const page = await activityService.list(
+        {
+          keyword: args.keyword ?? undefined,
+          roleIds: args.roleIds ?? undefined,
+          moduleCodes: args.moduleCodes ?? undefined,
+        },
+        paging(args.page),
+      );
+      return { historyList: page.items, total: page.total };
+    }),
 
     dashboardPersonnelAgency: guard(async (ctx) => {
       await requirePermission(ctx, 'DashboardPersonnel');
@@ -251,44 +250,36 @@ export const resolvers = {
       await requirePermission(ctx, 'DashboardPersonnel');
       return dashboardService.personnelByAcademicPosition();
     }),
-    dashboardResearchPercent: guard(
-      async (ctx, args: { yearType?: string | null; year?: number | null; count?: number | null }) => {
-        await requirePermission(ctx, 'DashboardResearch');
-        return dashboardService.researchPercent(
-          windowOf(yearTypeOf(args.yearType, 'calendar'), args.year, args.count ?? 3),
-        );
-      },
-    ),
-    dashboardResearchFunding: guard(
-      async (ctx, args: { yearType?: string | null; year?: number | null; count?: number | null }) => {
-        await requirePermission(ctx, 'DashboardResearch');
-        return dashboardService.researchFunding(
-          windowOf(yearTypeOf(args.yearType, 'budget'), args.year, args.count ?? 3),
-        );
-      },
-    ),
-    dashboardAcademicBudgetSource: guard(
-      async (ctx, args: { year?: number | null; count?: number | null }) => {
-        await requirePermission(ctx, 'DashboardAdministrator');
-        return dashboardService.academicByBudgetSource(
-          windowOf('budget', args.year, args.count ?? 3),
-          'amount',
-        );
-      },
-    ),
+    dashboardResearchPercent: guard(async (ctx, args: YearWindowArgs) => {
+      await requirePermission(ctx, 'DashboardResearch');
+      return dashboardService.researchPercent(
+        windowOf(yearTypeOf(args.yearType, 'calendar'), args.year, args.count ?? 3),
+      );
+    }),
+    dashboardResearchFunding: guard(async (ctx, args: YearWindowArgs) => {
+      await requirePermission(ctx, 'DashboardResearch');
+      return dashboardService.researchFunding(
+        windowOf(yearTypeOf(args.yearType, 'budget'), args.year, args.count ?? 3),
+      );
+    }),
+    dashboardAcademicBudgetSource: guard(async (ctx, args: YearCountArgs) => {
+      await requirePermission(ctx, 'DashboardAdministrator');
+      return dashboardService.academicByBudgetSource(
+        windowOf('budget', args.year, args.count ?? 3),
+        'amount',
+      );
+    }),
   },
 
   Mutation: {
-    login: guard(async (ctx, args: { username: string; password: string }) =>
-      authService.login(args.username, args.password, ctx.source),
-    ),
+    login: guard(async (ctx, args: LoginArgs) => authService.login(args.username, args.password, ctx.source)),
     demoLogin: guard(async (ctx) => authService.demoLogin(ctx.source)),
     logout: guard(async (ctx) => {
       await authService.logout(requireUser(ctx).sessionId);
       return true;
     }),
 
-    createMasterData: guard(async (ctx, args: { type: string; input: Row }) => {
+    createMasterData: guard(async (ctx, args: MasterCreateArgs) => {
       requireWritable(ctx);
       await requirePermission(ctx, 'Master');
       const def = managedDef(args.type);
@@ -299,7 +290,7 @@ export const resolvers = {
         parentCode: (args.input.parent as string | null) ?? undefined,
       });
     }),
-    updateMasterData: guard(async (ctx, args: { type: string; id: number; input: Row }) => {
+    updateMasterData: guard(async (ctx, args: MasterUpdateArgs) => {
       requireWritable(ctx);
       await requirePermission(ctx, 'Master');
       const def = managedDef(args.type);
@@ -310,81 +301,68 @@ export const resolvers = {
         parentCode: (args.input.parent as string | null) ?? undefined,
       });
     }),
-    deleteMasterData: guard(async (ctx, args: { type: string; id: number }) => {
+    deleteMasterData: guard(async (ctx, args: MasterDeleteArgs) => {
       requireWritable(ctx);
       await requirePermission(ctx, 'Master');
       await masterService.remove(managedDef(args.type), args.id);
       return true;
     }),
 
-    createRole: guard(
-      async (
-        ctx,
-        args: { input: { name: string; enabled?: boolean | null; permissionIds?: number[] | null } },
-      ) => {
-        requireWritable(ctx);
-        await requirePermission(ctx, 'PersonnelRoleManagement');
-        return roleService.create({
-          name: args.input.name,
-          enabled: args.input.enabled ?? true,
-          permissionIds: args.input.permissionIds ?? [],
-        });
-      },
-    ),
-    updateRole: guard(
-      async (
-        ctx,
-        args: {
-          id: number;
-          input: { name: string; enabled?: boolean | null; permissionIds?: number[] | null };
-        },
-      ) => {
-        requireWritable(ctx);
-        await requirePermission(ctx, 'PersonnelRoleManagement');
-        return roleService.update(args.id, {
-          name: args.input.name,
-          enabled: args.input.enabled ?? true,
-          permissionIds: args.input.permissionIds ?? [],
-        });
-      },
-    ),
-    deleteRole: guard(async (ctx, args: { id: number }) => {
+    createRole: guard(async (ctx, args: RoleCreateArgs) => {
+      requireWritable(ctx);
+      await requirePermission(ctx, 'PersonnelRoleManagement');
+      return roleService.create({
+        name: args.input.name,
+        enabled: args.input.enabled ?? true,
+        permissionIds: args.input.permissionIds ?? [],
+      });
+    }),
+    updateRole: guard(async (ctx, args: RoleUpdateArgs) => {
+      requireWritable(ctx);
+      await requirePermission(ctx, 'PersonnelRoleManagement');
+      return roleService.update(args.id, {
+        name: args.input.name,
+        enabled: args.input.enabled ?? true,
+        permissionIds: args.input.permissionIds ?? [],
+      });
+    }),
+    deleteRole: guard(async (ctx, args: IdArgs) => {
       requireWritable(ctx);
       await requirePermission(ctx, 'PersonnelRoleManagement');
       await roleService.remove(args.id);
       return true;
     }),
 
-    createResearch: guard(async (ctx, args: { input: Row }) => {
+    createResearch: guard(async (ctx, args: RowInputArgs) => {
       const user = requireWritable(ctx);
       await requirePermission(ctx, 'ResearchOverview');
       return researchService.create(args.input, user.userId);
     }),
-    updateResearch: guard(async (ctx, args: { id: number; input: Row }) => {
+    updateResearch: guard(async (ctx, args: RowUpdateArgs) => {
       requireWritable(ctx);
       await requirePermission(ctx, 'ResearchOverview');
       await researchService.update(args.id, args.input);
       return true;
     }),
-    deleteResearch: guard(async (ctx, args: { id: number }) => {
+    deleteResearch: guard(async (ctx, args: IdArgs) => {
       requireWritable(ctx);
       await requirePermission(ctx, 'ResearchOverview');
       await researchService.remove(args.id);
       return true;
     }),
 
-    createAcademicService: guard(async (ctx, args: { input: Row }) => {
+    createAcademicService: guard(async (ctx, args: RowInputArgs) => {
       const user = requireWritable(ctx);
       await requirePermission(ctx, 'AdministrationOverview');
       return academicService.create(args.input, user.userId);
     }),
-    updateAcademicService: guard(async (ctx, args: { id: number; input: Row }) => {
+    updateAcademicService: guard(async (ctx, args: RowUpdateArgs) => {
       requireWritable(ctx);
       await requirePermission(ctx, 'AdministrationOverview');
       await academicService.update(args.id, args.input);
       return true;
     }),
-    deleteAcademicService: guard(async (ctx, args: { id: number }) => {
+    deleteAcademicService: guard(async (ctx, args: IdArgs) => {
       requireWritable(ctx);
       await requirePermission(ctx, 'AdministrationOverview');
       await academicService.remove(args.id);

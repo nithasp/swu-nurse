@@ -1,6 +1,8 @@
+import type { MasterForm, MasterListFilters, MasterUpdateForm } from "~/models/masterData";
+
 export default {
    //ประเภทการฝึกอบรม
-   async fetchMasterTrainingTypeList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchMasterTrainingTypeList(filters: MasterListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -18,7 +20,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async createTrainingType(data: { nameTh: string }) {
+   async createTrainingType(data: MasterForm) {
       const req = {
          nameTh: data.nameTh,
       };
@@ -30,7 +32,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateTrainingType(data: { id: number; nameTh: string }) {
+   async updateTrainingType(data: MasterUpdateForm) {
       const req = {
          nameTh: data.nameTh,
       };

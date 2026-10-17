@@ -1,7 +1,7 @@
 import pool from '../database';
 import { Queryable, Row } from '../types/database.types';
 import { Paging } from '../types/pagination.types';
-import { Permission, Role, RoleFilters, RoleInput } from '../types/role.types';
+import { Permission, Role, RoleFilters, RoleFlags, RoleInput } from '../types/role.types';
 import { limitClause } from '../utils/paging';
 import { requireRow } from '../utils/rows';
 import { likePattern } from '../utils/text';
@@ -56,11 +56,7 @@ export class RoleRepository {
     return rows[0] ? toRole(rows[0]) : null;
   }
 
-  async create(
-    input: RoleInput,
-    flags: { isFixed?: boolean; isDefault?: boolean } = {},
-    db: Queryable = pool,
-  ): Promise<Role> {
+  async create(input: RoleInput, flags: RoleFlags = {}, db: Queryable = pool): Promise<Role> {
     const { rows } = await db.query(
       `INSERT INTO roles (name, enabled, is_fixed, is_default) VALUES ($1, $2, $3, $4) RETURNING id`,
       [input.name.trim(), input.enabled, flags.isFixed ?? false, flags.isDefault ?? false],

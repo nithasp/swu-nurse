@@ -1,6 +1,8 @@
+import type { DistrictListFilters, LeaveTypeListFilters, MembersListFilters, PermissionListFilters, SubdistrictListFilters } from "~/models/masterDataList";
+
 export default {
    //สิทธิ์การเข้าใช้งาน
-   async fetchPermissionList(filters: { keyword: string }) {
+   async fetchPermissionList(filters: PermissionListFilters) {
       const options = {
          method: "GET",
          url: `/role/permission`,
@@ -68,7 +70,7 @@ export default {
       return await fetchApi(options);
    },
    //หัวหน้า/ ผู้ร่วมวิจัย
-   async fetchMembersList(filters: { remove: any[] }) {
+   async fetchMembersList(filters: MembersListFilters) {
       const options = {
          method: "GET",
          url: `/master/members`,
@@ -183,7 +185,7 @@ export default {
       return await fetchApi(options);
    },
    //อำเภอ
-   async fetchDistrictList(filters: { provinceId: string }) {
+   async fetchDistrictList(filters: DistrictListFilters) {
       const options = {
          method: "GET",
          url: `/master/district`,
@@ -195,7 +197,7 @@ export default {
       return await fetchApi(options);
    },
    //ตำบล
-   async fetchSubdistrictList(filters: { districtId: string }) {
+   async fetchSubdistrictList(filters: SubdistrictListFilters) {
       const options = {
          method: "GET",
          url: `/master/subdistrict`,
@@ -313,7 +315,7 @@ export default {
       return await fetchApi(options);
    },
    //ประเภทการลา
-   async fetchLeaveTypeList(filters: { parent: string }) {
+   async fetchLeaveTypeList(filters: LeaveTypeListFilters) {
       const options = {
          method: "GET",
          url: `/master/leaveType`,

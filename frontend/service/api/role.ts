@@ -1,5 +1,7 @@
+import type { RoleFilters, RoleForm, RoleUpdateForm } from "~/models/role";
+
 export default {
-   async fetchRolesList(filters: { keyword: string; offset: number; max: number; enabled: number; permissionIds: any[] }) {
+   async fetchRolesList(filters: RoleFilters) {
       const { keyword, offset, max, enabled, permissionIds } = filters;
       const options = {
          method: "GET",
@@ -21,7 +23,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async addRole(data: { name: string; enabled: string; permissionIds: any[] }) {
+   async addRole(data: RoleForm) {
       const { permissionIds, name, enabled } = data;
       const req = {
          permissionIds: permissionIds.map((item) => item.id),
@@ -35,7 +37,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateRole(data: { id: number; name: string; enabled: string; permissionIds: any[] }) {
+   async updateRole(data: RoleUpdateForm) {
       const { id, permissionIds, name, enabled } = data;
       const req = {
          permissionIds: permissionIds.map((item) => item.id),

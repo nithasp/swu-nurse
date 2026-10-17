@@ -1,17 +1,10 @@
 import pool from '../database';
 import { Queryable, Row } from '../types/database.types';
 import { Page, Paging } from '../types/pagination.types';
+import { ColumnSpec, ColumnType } from '../types/subResource.types';
 import { toDate, toDateOnly } from '../utils/dates';
 import { limitClause } from '../utils/paging';
 import { camelRow, idOrNull, numberOr, requireRow, textOrNull } from '../utils/rows';
-
-export type ColumnType = 'text' | 'int' | 'number' | 'bool' | 'timestamp' | 'date' | 'json' | 'id';
-
-export interface ColumnSpec {
-  field: string;
-  column: string;
-  type: ColumnType;
-}
 
 export const col = (field: string, type: ColumnType, column?: string): ColumnSpec => ({
   field,

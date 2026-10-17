@@ -9,14 +9,14 @@
       :initialFocus="removeAutoFocus"
    >
       <div class="p-6">
-         <p class="text-primary-500 text-xl">โปรดเปลี่ยนรหัสผ่านสำหรับเข้าใช้ครั้งแรก</p>
+         <p class="text-primary-500 text-xl">{{ $t("login.firstLogin.title") }}</p>
          <div class="h-[1px] bg-primary-500 mt-2 mb-8"></div>
          <form class="grid grid-cols-1 sm:grid-cols-none justify-center gap-y-3 sm:gap-2" @submit.prevent="submitForm">
             <div class="grid items-center sm:items-start sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right mt-0 sm:mt-2">รหัสผ่านใหม่<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right mt-0 sm:mt-2">{{ $t("login.firstLogin.newPassword") }}<span class="text-red-500"> *</span> :</p>
                <Input
                   type="password"
-                  placeholder="รหัสผ่านใหม่"
+                  :placeholder="$t('login.firstLogin.newPassword')"
                   class="flex flex-col sm:w-[260px]"
                   v-model="form.password"
                   heightClass="h-[38px]"
@@ -26,10 +26,10 @@
                />
             </div>
             <div class="grid items-center sm:items-start sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right mt-0 sm:mt-2">ยืนยันรหัสผ่านใหม่<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right mt-0 sm:mt-2">{{ $t("login.firstLogin.confirmNewPassword") }}<span class="text-red-500"> *</span> :</p>
                <Input
                   type="password"
-                  placeholder="ยืนยันรหัสผ่านใหม่"
+                  :placeholder="$t('login.firstLogin.confirmNewPassword')"
                   class="flex flex-col sm:w-[260px]"
                   v-model="form.confirmPassword"
                   heightClass="h-[38px]"
@@ -60,6 +60,7 @@ import ButtonSave from "~/components/button/save";
 import ButtonCancel from "~/components/button/cancel";
 import useAuthAPI from "~/service/api/auth";
 const { changePasswordFirst } = useAuthAPI;
+const { t } = useI18n();
 
 const props = defineProps({
    isOpen: Boolean,
@@ -89,11 +90,11 @@ watch(
          validator.value = {
             password: {
                showMessage: false,
-               message: "กรอกข้อมูลไม่ครบถ้วน",
+               message: "validation.incomplete",
             },
             confirmPassword: {
                showMessage: false,
-               message: "กรอกข้อมูลไม่ครบถ้วน",
+               message: "validation.incomplete",
             },
          };
       }
@@ -107,7 +108,7 @@ const submitForm = async () => {
    if (fail.length == 0) {
       const { password, confirmPassword } = form.value;
       if (password !== confirmPassword) {
-         messageError.value = "รหัสผ่านไม่ตรงกัน";
+         messageError.value = t("validation.passwordMismatch");
       } else {
          isLoading.value = true;
          const req = {

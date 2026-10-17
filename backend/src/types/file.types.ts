@@ -37,3 +37,21 @@ export interface StorageDriver {
   download(key: string): Promise<Buffer>;
   publicUrl(key: string, storedUrl: string | null): Promise<string>;
 }
+
+export interface UploadInput {
+  buffer: Buffer;
+  originalName: string;
+  mimeType: string;
+  size: number;
+  uploadedBy: number | null;
+  folder?: string;
+}
+
+export interface UploadedFile extends StoredFile {
+  publicUrl: string;
+}
+
+export interface FileContents {
+  file: StoredFile;
+  buffer: Buffer;
+}

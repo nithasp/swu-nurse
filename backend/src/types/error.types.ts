@@ -17,3 +17,14 @@ export interface HandledError {
   message: string;
   code: ErrorCode;
 }
+
+// Thrown values are `unknown`; these describe the few fields read off them.
+export interface NamedError {
+  name?: string;
+}
+
+export interface FrameworkError {
+  status?: number;
+  type?: string;
+  code?: unknown;
+}

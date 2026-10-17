@@ -1,5 +1,7 @@
+import type { AcademicReportFilters } from "~/models/reports/academic";
+
 export default {
-   async fetchAcademicList(filters: { keyword: string; offset: number; max: number; educationYear: any[] }) {
+   async fetchAcademicList(filters: AcademicReportFilters) {
       const { keyword, offset, max, educationYear } = filters;
       const options = {
          method: "GET",

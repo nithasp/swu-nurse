@@ -1,21 +1,19 @@
 import { config } from '../config';
 import { PERMISSION_TREE } from '../constants/permissions';
 import { logger } from '../logger';
-import { ActivityLogRepository } from '../repositories/activityLog.repository';
-import { RoleRepository } from '../repositories/role.repository';
-import { UserRepository } from '../repositories/user.repository';
-import { ActivityFilters, ActivityLog, NewActivityLog } from '../types/activityLog.types';
+import {
+  ActivityFilters,
+  ActivityLog,
+  ActivityServiceDeps,
+  NewActivityLog,
+} from '../types/activityLog.types';
+import { RoleOption } from '../types/auth.types';
+import { CodeNameOption } from '../types/common.types';
 import { Page, Paging } from '../types/pagination.types';
 import { fullName } from '../utils/text';
 import { pageOf } from '../utils/paging';
 
-interface Deps {
-  logs: ActivityLogRepository;
-  users: UserRepository;
-  roles: RoleRepository;
-}
-
-export function createActivityService({ logs, users, roles }: Deps) {
+export function createActivityService({ logs, users, roles }: ActivityServiceDeps) {
   const pendingWrites = new Set<Promise<void>>();
 
   async function enrich(entry: NewActivityLog): Promise<NewActivityLog> {
@@ -55,12 +53,12 @@ export function createActivityService({ logs, users, roles }: Deps) {
       );
     },
 
-    async roleOptions(): Promise<{ id: number; name: string }[]> {
+    async roleOptions(): Promise<RoleOption[]> {
       const all = await roles.index({}, { offset: 0, max: null });
       return all.map((role) => ({ id: role.id, name: role.name }));
     },
 
-    moduleOptions(): { id: string; name: string }[] {
+    moduleOptions(): CodeNameOption[] {
       return PERMISSION_TREE.flatMap((module) =>
         module.children?.length
           ? module.children.map((child) => ({ id: child.code, name: child.name }))

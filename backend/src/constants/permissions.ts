@@ -1,11 +1,6 @@
-export interface PermissionDef {
-  code: string;
-  name: string;
-  children?: PermissionDef[];
-}
+import { PermissionDef } from '../types/role.types';
 
-// The menu tree the frontend sidebar is built from (`GET /account/permission`). Codes must stay
-// in sync with components/sidebar.vue.
+// The menu tree the frontend sidebar is built from (`GET /account/permission`).
 export const PERMISSION_TREE: PermissionDef[] = [
   {
     code: 'Dashboard',

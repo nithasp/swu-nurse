@@ -10,7 +10,7 @@
                   <NuxtLink :to="menu.path" :class="[menu.subMenus.length == 0 && route.name == menu.key ? 'bg-primary-100' : '', 'text-white w-full rounded-md']">
                      <UTooltip
                         v-if="!fullSidebar"
-                        :text="menu.text"
+                        :text="$t(menu.text)"
                         :popper="{ placement: 'right', arrow: true, offsetDistance: 20 }"
                         :ui="{
                            ring: 'ring-gray-50',
@@ -26,7 +26,7 @@
                         }"
                         class="px-3 py-2"
                      >
-                        <img :src="menu.icon" :alt="menu.text" />
+                        <img :src="menu.icon" :alt="$t(menu.text)" />
                      </UTooltip>
                      <div
                         v-else
@@ -35,9 +35,9 @@
                            'flex items-center transition-colors w-full px-3 py-2 rounded-md',
                         ]"
                      >
-                        <img :src="menu.icon" :alt="menu.text" class="me-2" />
+                        <img :src="menu.icon" :alt="$t(menu.text)" class="me-2" />
                         <p class="text-white text-nowrap">
-                           {{ menu.text }}
+                           {{ $t(menu.text) }}
                         </p>
                      </div>
                   </NuxtLink>
@@ -62,8 +62,8 @@
                               'flex items-center cursor-pointer transition-colors rounded-md hover:bg-primary-100 h-10 w-full ps-11 pr-3 py-2',
                            ]"
                         >
-                           <img :src="subMenu.icon" :alt="subMenu.text" class="me-2 w-4" />
-                           <p class="text-white text-nowrap">{{ subMenu.text }}</p>
+                           <img :src="subMenu.icon" :alt="$t(subMenu.text)" class="me-2 w-4" />
+                           <p class="text-white text-nowrap">{{ $t(subMenu.text) }}</p>
                         </div>
                      </NuxtLink>
                   </div>
@@ -135,7 +135,7 @@ const getMenu = async () => {
             //    if (menu.permission) {
             //       obj = {
             //          key: "profile",
-            //          text: "ข้อมูลของฉัน",
+            //          text: "menu.profile",
             //          icon: BoxIcon,
             //          path: "/profile",
             //          id: ["profile"],
@@ -148,7 +148,7 @@ const getMenu = async () => {
                if (menu.permission) {
                   obj = {
                      key: "dashboard",
-                     text: "Dashboard",
+                     text: "menu.dashboard",
                      icon: DashboardIcon,
                      path: "",
                      subMenus: [],
@@ -161,7 +161,7 @@ const getMenu = async () => {
                               if (subMenu.permission) {
                                  obj.subMenus.push({
                                     icon: UserIcon,
-                                    text: "งานบุคคล",
+                                    text: "menu.personnel",
                                     path: "/dashboard/personal",
                                     id: ["dashboard-personal"],
                                  });
@@ -171,7 +171,7 @@ const getMenu = async () => {
                               if (subMenu.permission) {
                                  obj.subMenus.push({
                                     icon: ResearchIcon,
-                                    text: "งานวิจัย",
+                                    text: "menu.research",
                                     path: "/dashboard/research",
                                     id: ["dashboard-research"],
                                  });
@@ -181,7 +181,7 @@ const getMenu = async () => {
                               if (subMenu.permission) {
                                  obj.subMenus.push({
                                     icon: GraduationIcon,
-                                    text: "งานบริการวิชาการ",
+                                    text: "menu.academicServices",
                                     path: "/dashboard/academic",
                                     id: ["dashboard-academic"],
                                  });
@@ -197,7 +197,7 @@ const getMenu = async () => {
                if (menu.permission) {
                   obj = {
                      key: "personal",
-                     text: "งานบุคคล",
+                     text: "menu.personnel",
                      icon: UserIcon,
                      path: "",
                      subMenus: [],
@@ -210,7 +210,7 @@ const getMenu = async () => {
                               if (subMenu.permission) {
                                  obj.subMenus.push({
                                     icon: AppsIcon,
-                                    text: "รายงานบุคลากร",
+                                    text: "menu.personnelReport",
                                     path: "/personal-work/report",
                                     id: ["personal-work-report"],
                                  });
@@ -220,7 +220,7 @@ const getMenu = async () => {
                               if (subMenu.permission) {
                                  obj.subMenus.push({
                                     icon: SettingIcon,
-                                    text: "จัดการสิทธิ์ผู้ใช้งาน",
+                                    text: "menu.roleManagement",
                                     path: "/personal-work/role",
                                     id: ["personal-work-role"],
                                  });
@@ -236,7 +236,7 @@ const getMenu = async () => {
                if (menu.permission) {
                   obj = {
                      key: "research",
-                     text: "งานวิจัย",
+                     text: "menu.research",
                      icon: DocumentIcon,
                      path: "",
                      subMenus: [],
@@ -249,7 +249,7 @@ const getMenu = async () => {
                               if (subMenu.permission) {
                                  obj.subMenus.push({
                                     icon: ResearchIcon,
-                                    text: "งานวิจัย",
+                                    text: "menu.research",
                                     path: "/research-work/research",
                                     id: ["research-work-research"],
                                  });
@@ -259,7 +259,7 @@ const getMenu = async () => {
                               if (subMenu.permission) {
                                  obj.subMenus.push({
                                     icon: BookAltIcon,
-                                    text: "บทความวิจัย/วิชาการ",
+                                    text: "menu.researchArticles",
                                     path: "/research-work/articles",
                                     id: ["research-work-articles"],
                                  });
@@ -269,7 +269,7 @@ const getMenu = async () => {
                               if (subMenu.permission) {
                                  obj.subMenus.push({
                                     icon: BookIcon,
-                                    text: "หนังสือ/ตำรา",
+                                    text: "menu.books",
                                     path: "/research-work/books",
                                     id: ["research-work-books"],
                                  });
@@ -279,7 +279,7 @@ const getMenu = async () => {
                            //    if (subMenu.permission) {
                            //       obj.subMenus.push({
                            //          icon: HeadThinkingIcon,
-                           //          text: "ทรัพย์สินทางปัญญา",
+                           //          text: "menu.intellectualProperty",
                            //          path: "/research-work/intellectual-property",
                            //          id: ["research-work-intellectual-property"],
                            //       });
@@ -295,7 +295,7 @@ const getMenu = async () => {
                if (menu.permission) {
                   obj = {
                      key: "academic",
-                     text: "งานบริการวิชาการ",
+                     text: "menu.academicServices",
                      icon: DocumentIcon,
                      path: "",
                      subMenus: [],
@@ -308,7 +308,7 @@ const getMenu = async () => {
                               if (subMenu.permission) {
                                  obj.subMenus.push({
                                     icon: WorkIcon,
-                                    text: "งานบริการวิชาการ",
+                                    text: "menu.academicServices",
                                     path: "/academic-services/academic",
                                     id: ["academic-services-academic"],
                                  });
@@ -324,7 +324,7 @@ const getMenu = async () => {
                if (menu.permission) {
                   obj = {
                      key: "reports",
-                     text: "รายงาน",
+                     text: "menu.reports",
                      icon: DocumentIcon,
                      path: "",
                      subMenus: [],
@@ -337,7 +337,7 @@ const getMenu = async () => {
                               if (subMenu.permission) {
                                  obj.subMenus.push({
                                     icon: UserIcon,
-                                    text: "งานบุคคล",
+                                    text: "menu.personnel",
                                     path: "/reports/personal",
                                     id: ["reports-personal"],
                                  });
@@ -347,7 +347,7 @@ const getMenu = async () => {
                               if (subMenu.permission) {
                                  obj.subMenus.push({
                                     icon: WorkIcon,
-                                    text: "งานบริการวิชาการ",
+                                    text: "menu.academicServices",
                                     path: "/reports/academic",
                                     id: ["reports-academic"],
                                  });
@@ -363,7 +363,7 @@ const getMenu = async () => {
                if (menu.permission) {
                   obj = {
                      key: "master",
-                     text: "กำหนดค่าพื้นฐาน",
+                     text: "menu.master",
                      icon: SettingIcon,
                      path: "/master",
                      id: ["master"],
@@ -376,7 +376,7 @@ const getMenu = async () => {
                if (menu.permission) {
                   obj = {
                      key: "history",
-                     text: "ประวัติการใช้งาน",
+                     text: "menu.history",
                      icon: TimeIcon,
                      path: "/history",
                      id: ["history"],

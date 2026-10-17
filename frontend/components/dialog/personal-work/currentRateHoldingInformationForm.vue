@@ -12,10 +12,10 @@
             <div class="text-primary-500 text-xl">
                {{
                   openDialogMode === "edit"
-                     ? "แก้ไขข้อมูลการถือครองอัตราปัจจุบัน"
+                     ? $t("personalWork.rate.editTitle")
                      : openDialogMode === "create"
-                     ? "เพิ่มข้อมูลการถือครองอัตราปัจจุบัน"
-                     : "ข้อมูลการถือครองอัตราปัจจุบัน"
+                     ? $t("personalWork.rate.createTitle")
+                     : $t("personalWork.tabs.currentRate")
                }}
             </div>
          </div>
@@ -24,7 +24,7 @@
             <div class="grid grid-cols-1 justify-center gap-y-2 md:grid-cols-2">
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>เลขอัตรา</span>
+                     <span>{{ $t("personalWork.columns.positionNumber") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -34,7 +34,7 @@
                         <USelectMenu
                            v-model="form.currencyId"
                            :options="currencyList"
-                           placeholder="-- เลือก --"
+                           :placeholder="$t('common.selectPlaceholder')"
                            value-attribute="id"
                            option-attribute="no"
                            :disabled="openDialogMode === 'view'"
@@ -56,13 +56,13 @@
                         >
                         </USelectMenu>
                         <div class="flex items-center mt-2" v-if="validator.currencyId?.showMessage">
-                           <label class="text-error-500 text-sm">{{ validator.currencyId?.message }}</label>
+                           <label class="text-error-500 text-sm">{{ validator.currencyId?.message && $t(validator.currencyId.message) }}</label>
                         </div>
                      </div>
                      <Input
                         v-model="form.currencyNumber"
                         type="number"
-                        placeholder="เลขอัตรา"
+                        :placeholder="$t('personalWork.columns.positionNumber')"
                         class="flex flex-col text-sm w-full whitespace-nowrap"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -74,13 +74,13 @@
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>ประเภทอัตรา</span>
+                     <span>{{ $t("personalWork.columns.positionType") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <Input
                      v-model="form.currencyType"
-                     placeholder="เลขอัตรา"
+                     :placeholder="$t('personalWork.columns.positionNumber')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -89,7 +89,7 @@
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>งบประมาณที่ใช้</span>
+                     <span>{{ $t("personalWork.rate.budgetUsed") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -98,7 +98,7 @@
                      <USelectMenu
                         v-model="form.budgetTypeId"
                         :options="budgetTypeList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         :disabled="openDialogMode === 'view'"
@@ -120,20 +120,20 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.budgetTypeId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.budgetTypeId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.budgetTypeId?.message && $t(validator.budgetTypeId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>สังกัด</span>
+                     <span>{{ $t("personalWork.columns.affiliation") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <USelectMenu
                      v-model="form.divisionId"
                      :options="divisionList"
-                     placeholder="-- เลือก --"
+                     :placeholder="$t('common.selectPlaceholder')"
                      value-attribute="id"
                      option-attribute="name"
                      :disabled="openDialogMode === 'view'"
@@ -155,7 +155,7 @@
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>ตำแหน่งงาน</span>
+                     <span>{{ $t("personalWork.rate.positionName") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -164,11 +164,11 @@
                      <USelectMenu
                         v-model="form.positionId"
                         :options="positionList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         searchable
-                        searchable-placeholder="ตำแหน่งงาน"
+                        :searchable-placeholder="$t('personalWork.rate.positionName')"
                         :search-attributes="['name']"
                         :disabled="openDialogMode === 'view'"
                         :ui="{
@@ -189,13 +189,13 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.positionId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.positionId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.positionId?.message && $t(validator.positionId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>ตำแหน่งทางวิชาการ</span>
+                     <span>{{ $t("personalWork.rate.academicPosition") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -204,11 +204,11 @@
                      <USelectMenu
                         v-model="form.academicPositionId"
                         :options="academicPositionList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         searchable
-                        searchable-placeholder="ตำแหน่งทางวิชาการ"
+                        :searchable-placeholder="$t('personalWork.rate.academicPosition')"
                         :search-attributes="['name']"
                         :disabled="openDialogMode === 'view'"
                         :ui="{
@@ -229,13 +229,13 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.academicPositionId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.academicPositionId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.academicPositionId?.message && $t(validator.academicPositionId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>งาน</span>
+                     <span>{{ $t("personalWork.rate.section") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -244,11 +244,11 @@
                      <USelectMenu
                         v-model="form.workBranchId"
                         :options="workBranchList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         searchable
-                        searchable-placeholder="งาน"
+                        :searchable-placeholder="$t('personalWork.rate.section')"
                         :search-attributes="['name']"
                         :disabled="openDialogMode === 'view'"
                         :ui="{
@@ -269,13 +269,13 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.workBranchId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.workBranchId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.workBranchId?.message && $t(validator.workBranchId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>วันที่บรรจุ</span>
+                     <span>{{ $t("personalWork.rate.appointmentDate") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -284,7 +284,7 @@
                      class="text-sm"
                      v-model="form.placementDate"
                      inputId="startDate"
-                     :placeholder="'วัน/เดือน/ปี'"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      :requireInput="{ showMessage: validator.placementDate?.showMessage, message: validator.placementDate?.message }"
                      :disabled="openDialogMode === 'view'"
@@ -292,7 +292,7 @@
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>หน่วยงานที่ปฏิบัติงาน</span>
+                     <span>{{ $t("personalWork.columns.department") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -301,11 +301,11 @@
                      <USelectMenu
                         v-model="form.agencyId"
                         :options="agencyList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         searchable
-                        searchable-placeholder="หน่วยงานที่ปฏิบัติงาน"
+                        :searchable-placeholder="$t('personalWork.columns.department')"
                         :search-attributes="['name']"
                         :disabled="openDialogMode === 'view'"
                         :ui="{
@@ -326,20 +326,20 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.agencyId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.agencyId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.agencyId?.message && $t(validator.agencyId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>ระดับ&nbsp;/&nbsp;ชั้น</span>
+                     <span>{{ $t("personalWork.rate.levelClass") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <div class="flex items-start gap-[10px]">
                      <Input
                         v-model="form.currentLevel"
-                        placeholder="ระดับ"
+                        :placeholder="$t('personalWork.rate.level')"
                         class="flex flex-col text-sm w-full"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -348,7 +348,7 @@
                      <span class="mt-[5px]">/</span>
                      <Input
                         v-model="form.maxLevel"
-                        placeholder="ชั้น"
+                        :placeholder="$t('personalWork.rate.class')"
                         class="flex flex-col text-sm w-full"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -358,7 +358,7 @@
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>ค่าประสบการณ์</span>
+                     <span>{{ $t("personalWork.rate.experienceAllowance") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
@@ -374,17 +374,17 @@
                                  ['e', 'E', '+', '-'].includes(evt.key) && evt.preventDefault();
                               }
                            "
-                           placeholder="ค่าประสบการณ์"
+                           :placeholder="$t('personalWork.rate.experienceAllowance')"
                            :disabled="openDialogMode === 'view'"
                            class="leading-[3] placeholder:text-gray-100 placeholder:h-full placeholder:text-sm rounded-lg px-[14px] w-full border border-gray-100 focus:outline-none focus:border-primary-50 disabled:bg-gray-100 disabled:opacity-75 disabled:cursor-not-allowed text-sm flex flex-col h-[38px]"
                         />
                      </div>
-                     <span class="text-sm">บาท</span>
+                     <span class="text-sm">{{ $t("personalWork.rate.baht") }}</span>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>ค่าตอบแทนพิเศษ</span>
+                     <span>{{ $t("personalWork.rate.specialCompensation") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
@@ -400,17 +400,17 @@
                                  ['e', 'E', '+', '-'].includes(evt.key) && evt.preventDefault();
                               }
                            "
-                           placeholder="ค่าตอบแทนพิเศษ"
+                           :placeholder="$t('personalWork.rate.specialCompensation')"
                            :disabled="openDialogMode === 'view'"
                            class="leading-[3] placeholder:text-gray-100 placeholder:h-full placeholder:text-sm rounded-lg px-[14px] w-full border border-gray-100 focus:outline-none focus:border-primary-50 disabled:bg-gray-100 disabled:opacity-75 disabled:cursor-not-allowed text-sm flex flex-col h-[38px]"
                         />
                      </div>
-                     <span class="text-sm">บาท</span>
+                     <span class="text-sm">{{ $t("personalWork.rate.baht") }}</span>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]">
                   <p class="text-sm text-[#333] text-left mt-2 md:text-right">
-                     <span>เงินเดือน</span>
+                     <span>{{ $t("personalWork.columns.salary") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
@@ -426,12 +426,12 @@
                                  ['e', 'E', '+', '-'].includes(evt.key) && evt.preventDefault();
                               }
                            "
-                           placeholder="เงินเดือน"
+                           :placeholder="$t('personalWork.columns.salary')"
                            :disabled="openDialogMode === 'view'"
                            class="leading-[3] placeholder:text-gray-100 placeholder:h-full placeholder:text-sm rounded-lg px-[14px] w-full border border-gray-100 focus:outline-none focus:border-primary-50 disabled:bg-gray-100 disabled:opacity-75 disabled:cursor-not-allowed text-sm flex flex-col h-[38px]"
                         />
                      </div>
-                     <span class="text-sm">บาท</span>
+                     <span class="text-sm">{{ $t("personalWork.rate.baht") }}</span>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]"></div>
@@ -439,7 +439,7 @@
                   v-if="(openDialogMode === 'create' || openDialogMode === 'edit') && form.files.length < 3"
                   class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]"
                >
-                  <p class="text-sm text-[#333] md:text-right md:mt-2.5">แนบไฟล์ :</p>
+                  <p class="text-sm text-[#333] md:text-right md:mt-2.5">{{ $t("personalWork.attachFiles") }} :</p>
                   <div class="md:whitespace-nowrap">
                      <ButtonChooseFile :action="selectFile" />
                      <input type="file" accept=".xlsx, .docx, .pdf" id="input_file_currency" class="hidden" @change="changeFile" multiple />
@@ -450,7 +450,7 @@
                   class="grid grid-cols-1 gap-2 md:grid-cols-[149px_1fr]"
                ></div>
                <div :class="[openDialogMode === 'view' && form.files.length === 0 ? 'hidden' : 'grid', 'grid-cols-1 gap-2 sm:grid-cols-[149px_1fr]']">
-                  <div><p v-if="openDialogMode === 'view' || form.files.length === 3" class="text-sm text-[#333] md:text-right md:mt-2.5">แนบไฟล์ :</p></div>
+                  <div><p v-if="openDialogMode === 'view' || form.files.length === 3" class="text-sm text-[#333] md:text-right md:mt-2.5">{{ $t("personalWork.attachFiles") }} :</p></div>
                   <div class="space-y-2">
                      <div
                         v-for="(file, index) in form?.files"
@@ -480,16 +480,16 @@
    <DialogConfirm
       :isOpen="isOpenDialogConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="handlePersonnelCurrency"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteFile"
       :setDialog="setDialogDeleteFile"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="fnDeleteFile"
    />
@@ -511,6 +511,7 @@ import usePersonnelCurrencyAPI from "~/service/api/personnelCurrency";
 const { fetchPersonnelCurrencyById, addPersonnelCurrency, updatePersonnelCurrency } = usePersonnelCurrencyAPI;
 
 import useMasterDataAPI from "~/service/api/masterDataList";
+const { t } = useI18n();
 const { fetchCurrencyList, fetchBudgetTypeList, fetchPositionList, fetchAgencyList, fetchWorkBranchList, fetchAcademicPositionList, fetchDivisionList } =
    useMasterDataAPI;
 
@@ -537,35 +538,35 @@ const form = ref({
 const validator = ref({
    currencyId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    currencyNumber: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    budgetTypeId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    academicPositionId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    placementDate: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    positionId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    workBranchId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    agencyId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
 });
 const resetForm = () => {
@@ -591,35 +592,35 @@ const resetForm = () => {
    validator.value = {
       currencyId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       currencyNumber: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       budgetTypeId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       academicPositionId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       placementDate: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       positionId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       workBranchId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       agencyId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
    };
    experienceCompensation.value = null;
@@ -822,7 +823,7 @@ const changeFile = async (e) => {
       for (let i = 0; i < e.target.files.length; i++) {
          if (form.value.files.length >= 3) {
             isLoading.value = false;
-            toast.add({ title: "อัปโหลดได้ 3 ไฟล์เท่านั้น ไฟล์ที่เกินมาจะไม่ถูกอัปโหลด", color: "red" });
+            toast.add({ title: t("message.maxThreeFiles"), color: "red" });
             return;
          }
          const res = await uploadFile(e.target.files[i]);

@@ -1,5 +1,5 @@
 <template>
-   <UButton color="primary" variant="solid" :label="label || 'แก้ไข'" block class="rounded-lg w-full h-10 sm:w-[108px]">
+   <UButton color="primary" variant="solid" :label="label || $t('common.edit')" block class="rounded-lg w-full h-10 sm:w-[108px]">
       <template #leading>
          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
             <path

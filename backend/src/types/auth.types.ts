@@ -1,3 +1,9 @@
+import { PersonnelRepository } from '../repositories/personnel.repository';
+import { RoleRepository } from '../repositories/role.repository';
+import { UserRepository } from '../repositories/user.repository';
+import { AccountService } from '../services/account.service';
+import { TokenService } from '../services/token.service';
+
 export interface AuthUser {
   userId: number;
   sessionId: string;
@@ -36,4 +42,31 @@ export interface LoginResult {
 export interface SessionSource {
   ipAddress?: string | null;
   userAgent?: string | null;
+}
+
+export interface SessionRecord {
+  id: string;
+  userId: number;
+  isDemo: boolean;
+  expiresAt: Date;
+}
+
+export interface RegisterInput {
+  username: string;
+  password: string;
+  firstname: string;
+  lastname: string;
+}
+
+export interface RegisterResult {
+  id: number;
+  username: string;
+}
+
+export interface AuthServiceDeps {
+  users: UserRepository;
+  roles: RoleRepository;
+  personnel: PersonnelRepository;
+  tokens: TokenService;
+  account: AccountService;
 }

@@ -1,6 +1,8 @@
+import type { AgencyForm, AgencyUpdateForm, MasterListFilters } from "~/models/masterData";
+
 export default {
    //หน่วยงานที่ปฏิบัติงาน
-   async fetchMasterAgencyList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchMasterAgencyList(filters: MasterListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -18,7 +20,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async createAgency(data: { nameTh: string; amount: string }) {
+   async createAgency(data: AgencyForm) {
       const req = {
          nameTh: data.nameTh,
          amount: parseInt(data.amount),
@@ -31,7 +33,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateAgency(data: { id: number; nameTh: string; amount: string }) {
+   async updateAgency(data: AgencyUpdateForm) {
       const req = {
          nameTh: data.nameTh,
          amount: parseInt(data.amount),

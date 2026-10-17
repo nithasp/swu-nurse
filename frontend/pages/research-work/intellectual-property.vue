@@ -3,7 +3,7 @@
       <div class="flex justify-between items-center mb-5 flex-wrap gap-y-3">
          <div class="bg-white rounded-xl px-4 py-2 flex items-center gap-x-2">
             <img :src="HeadThinkingIcon" alt="Icon" />
-            <h1 class="text-xl">ทรัพย์สินทางปัญญา</h1>
+            <h1 class="text-xl">{{ $t("menu.intellectualProperty") }}</h1>
          </div>
          <div class="flex items-center gap-3 flex-wrap">
             <ButtonImport :items="dropdownItems" />
@@ -14,37 +14,37 @@
          <form class="flex items-end justify-between flex-wrap gap-y-3" @submit="reloadTable">
             <div class="flex items-center gap-3 flex-wrap">
                <div class="w-full sm:w-[280px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ค้นหา</p>
-                  <Input v-model="filters.keyword" placeholder="ค้นหา" class="flex flex-col w-full text-sm" heightClass="h-[38px]" />
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("common.search") }}</p>
+                  <Input v-model="filters.keyword" :placeholder="$t('common.search')" class="flex flex-col w-full text-sm" heightClass="h-[38px]" />
                </div>
                <div class="w-full sm:w-[164px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ปีปฏิทิน</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("year.calendar") }}</p>
                   <SelectMulti
                      :options="recordYearList"
                      v-model="filters.recordYear"
                      optionAttribute="name"
-                     searchablePlaceholder="ค้นหาปีปฏิทิน"
-                     labelDefalut="ทั้งหมด"
+                     :searchablePlaceholder="$t('researchWork.searchCalendarYear')"
+                     :labelDefalut="$t('common.all')"
                   />
                </div>
                <div class="w-full sm:w-[220px]">
-                  <p class="text-sm mb-1.5 text-gray-400">เจ้าของงานวิจัย</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("researchWork.researchOwner") }}</p>
                   <SelectMulti
                      :options="leaderList"
                      v-model="filters.leaderId"
                      optionAttribute="name"
-                     searchablePlaceholder="ค้นหาเจ้าของงานวิจัย"
-                     labelDefalut="ทั้งหมด"
+                     :searchablePlaceholder="$t('researchWork.searchResearchOwner')"
+                     :labelDefalut="$t('common.all')"
                   />
                </div>
                <div class="w-full sm:w-[220px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ประเภทสิ่งประดิษฐ์</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("researchWork.inventionType") }}</p>
                   <SelectMulti
                      :options="inventionTypeList"
                      v-model="filters.dataTypeId"
                      optionAttribute="name"
-                     searchablePlaceholder="ค้นหาประเภทสิ่งประดิษฐ์"
-                     labelDefalut="ทั้งหมด"
+                     :searchablePlaceholder="$t('researchWork.searchInventionType')"
+                     :labelDefalut="$t('common.all')"
                   />
                </div>
             </div>
@@ -58,7 +58,7 @@
          <div class="flex justify-between items-center mb-4 flex-wrap gap-3">
             <div class="flex gap-3 items-center">
                <SelectShowList :setShowList="setShowList" />
-               <p class="text-gray-400 text-sm">{{ formatCurrency(total) }} รายการ</p>
+               <p class="text-gray-400 text-sm">{{ $t("common.itemCount", { count: formatCurrency(total) }) }}</p>
             </div>
             <div class="flex items-center gap-3 flex-wrap">
                <ButtonExport />
@@ -88,17 +88,17 @@
                size: 'xs',
             }"
             :columns="[
-               { key: 'order', label: 'ลำดับ', class: 'min-w-[65px] text-center' },
-               { key: 'recordYear', label: 'ปีปฏิทิน', class: 'min-w-[65px]', sortable: true },
-               { key: 'leader', label: 'เจ้าของผลงาน', class: 'min-w-[200px]', sortable: true },
-               { key: 'member', label: 'ผู้ร่วมผลงาน', class: 'min-w-[200px]', sortable: true },
-               { key: 'name', label: 'ประเภทสิ่งประดิษฐ์', class: 'min-w-[200px]', sortable: true },
-               { key: 'dataType', label: 'ชื่อผลงาน', class: 'min-w-[300px]', sortable: true },
-               { key: 'actions', label: 'จัดการ', class: 'min-w-[40px]' },
+               { key: 'order', label: $t('common.order'), class: 'min-w-[65px] text-center' },
+               { key: 'recordYear', label: $t('year.calendar'), class: 'min-w-[65px]', sortable: true },
+               { key: 'leader', label: $t('researchWork.columns.workOwner'), class: 'min-w-[200px]', sortable: true },
+               { key: 'member', label: $t('researchWork.columns.coCreators'), class: 'min-w-[200px]', sortable: true },
+               { key: 'name', label: $t('researchWork.inventionType'), class: 'min-w-[200px]', sortable: true },
+               { key: 'dataType', label: $t('researchWork.columns.workTitle'), class: 'min-w-[300px]', sortable: true },
+               { key: 'actions', label: $t('common.actions'), class: 'min-w-[40px]' },
             ]"
             :loading="isLoading"
-            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: 'กำลังโหลด...' }"
-            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: 'ไม่มีข้อมูล' }"
+            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: $t('common.loading') }"
+            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: $t('common.noData') }"
             :progress="{ color: 'primary', animation: 'carousel' }"
             :rows="tableData"
          >
@@ -149,8 +149,8 @@
    <DialogConfirm
       :isOpen="isOpenDelete"
       :setDialog="setDialogDelete"
-      title="ลบข้อมูล"
-      desc="คุณต้องการลบข้อมูลนี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteRecord')"
+      :desc="$t('common.confirmDelete')"
       icon="danger"
       :btnAction="fnDelete"
    />
@@ -176,6 +176,7 @@ import useIntellectualPropertyAPI from "~/service/api/researches/intellectualPro
 const { fetchIntellectualPropertyList, deleteIntellectualProperty } = useIntellectualPropertyAPI;
 import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchLeaderList, fetchRecordYearList, fetchInventionTypeList } = useMasterDataAPI;
+const { t } = useI18n();
 
 const filters = ref({
    keyword: "",
@@ -298,7 +299,7 @@ const genMenuTable = (row) => {
    const result = [
       [
          {
-            label: "ดู",
+            label: t("common.view"),
             icon: "i-heroicons-eye",
             click: () => {
                intellectualPropertyId.value = row.id;
@@ -306,7 +307,7 @@ const genMenuTable = (row) => {
             },
          },
          {
-            label: "งานทะเบียน",
+            label: t("researchWork.ip.register"),
             icon: "i-heroicons-pencil-square",
             click: () => {
                intellectualPropertyId.value = row.id;
@@ -316,7 +317,7 @@ const genMenuTable = (row) => {
       ],
       [
          {
-            label: "ลบ",
+            label: t("common.delete"),
             icon: "i-heroicons-trash",
             click: () => {
                intellectualPropertyId.value = row.id;
@@ -350,22 +351,22 @@ const setLoadingPage = (status) => {
    isLoading.value = status;
 };
 
-const dropdownItems = [
+const dropdownItems = computed(() => [
    [
       {
          id: "download",
-         label: "ดาวน์โหลด Template",
+         label: t("common.downloadTemplate"),
          click: () => {
             console.log("ดาวน์โหลด Template");
          },
       },
       {
          id: "import",
-         label: "Import",
+         label: t("common.importFile"),
          click: () => {
             console.log("Import");
          },
       },
    ],
-];
+]);
 </script>

@@ -1,12 +1,12 @@
 <template>
    <form v-if="!isFormLoading">
       <div class="bg-white">
-         <h1 class="text-white text-xl px-5 py-1.5 bg-primary-500 rounded-t-lg">ข้อมูลส่วนตัว</h1>
+         <h1 class="text-white text-xl px-5 py-1.5 bg-primary-500 rounded-t-lg">{{ $t("personalWork.history.personalInfo") }}</h1>
          <div :class="[mode !== 'view' ? 'xl:gap-y-1' : 'xl:gap-y-3', 'grid grid-cols-[1fr] gap-3 p-3 bg-white md:grid-cols-[1fr_1fr] ']">
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>วันเกิด</span>
+                     <span>{{ $t("personalWork.history.birthDate") }}</span>
                      <span v-if="mode !== 'view'" class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -15,7 +15,7 @@
                   class="text-sm"
                   inputId="dateOfBirth"
                   v-model="form.personnelHistory.dateOfBirth"
-                  :placeholder="'วันเกิด'"
+                  :placeholder="$t('personalWork.history.birthDate')"
                   inputHeight="h-[38px]"
                   :requireInput="{ showMessage: validator.dateOfBirth?.showMessage, message: validator.dateOfBirth?.message }"
                   :disabled="mode === 'view'"
@@ -24,7 +24,7 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>หมู่เลือด</span>
+                     <span>{{ $t("personalWork.history.bloodGroup") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
@@ -38,7 +38,7 @@
                      <USelectMenu
                         v-model="form.personnelHistory.bloodTypeId"
                         :options="bloodTypeList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="nameTh"
                         :disabled="mode === 'view'"
@@ -61,7 +61,7 @@
                      <USelectMenu
                         v-model="form.personnelHistory.bloodTypeRhId"
                         :options="bloodTypeRhList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         :disabled="mode === 'view'"
@@ -86,7 +86,7 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex items-center xl:justify-self-end">
                   <p class="text-sm text-gray-700">
-                     <span>อายุ</span>
+                     <span>{{ $t("personalWork.history.age") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
@@ -101,7 +101,7 @@
                            disabled="true"
                         />
                      </div>
-                     <span class="ml-3.5 text-sm">ปี :</span>
+                     <span class="ml-3.5 text-sm">{{ $t("personalWork.units.years") }} :</span>
                   </div>
                   <div class="flex items-center">
                      <div class="w-14">
@@ -114,14 +114,14 @@
                            disabled="true"
                         />
                      </div>
-                     <span class="ml-3.5 text-sm">เดือน</span>
+                     <span class="ml-3.5 text-sm">{{ $t("personalWork.units.months") }}</span>
                   </div>
                </div>
             </div>
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>เชื้อชาติ</span>
+                     <span>{{ $t("personalWork.history.ethnicity") }}</span>
                      <span v-if="mode !== 'view'" class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -130,11 +130,11 @@
                   <USelectMenu
                      v-model="form.personnelHistory.ethnicityId"
                      :options="ethnicityList"
-                     placeholder="-- เลือก --"
+                     :placeholder="$t('common.selectPlaceholder')"
                      value-attribute="id"
                      option-attribute="name"
                      searchable
-                     searchable-placeholder="ค้นหาเชื้อชาติ"
+                     :searchable-placeholder="$t('personalWork.history.searchEthnicity')"
                      :search-attributes="['name']"
                      :disabled="mode === 'view'"
                      :ui="{
@@ -155,14 +155,14 @@
                   >
                   </USelectMenu>
                   <div class="flex items-center mt-2" v-if="validator.ethnicityId?.showMessage">
-                     <label class="text-error-500 text-sm">{{ validator.ethnicityId?.message }}</label>
+                     <label class="text-error-500 text-sm">{{ validator.ethnicityId?.message && $t(validator.ethnicityId.message) }}</label>
                   </div>
                </div>
             </div>
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>วันที่เกษียณราชการ</span>
+                     <span>{{ $t("personalWork.history.retirementDate") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
@@ -179,14 +179,14 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>สถานะทางการทหาร</span>
+                     <span>{{ $t("personalWork.history.militaryStatus") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
                <USelectMenu
                   v-model="form.personnelHistory.militaryServiceStatusId"
                   :options="militaryServiceStatusList"
-                  placeholder="-- เลือก --"
+                  :placeholder="$t('common.selectPlaceholder')"
                   value-attribute="id"
                   option-attribute="nameTh"
                   :disabled="mode === 'view'"
@@ -209,7 +209,7 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>สัญชาติ</span>
+                     <span>{{ $t("personalWork.history.nationality") }}</span>
                      <span v-if="mode !== 'view'" class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -218,11 +218,11 @@
                   <USelectMenu
                      v-model="form.personnelHistory.nationalityId"
                      :options="nationalityList"
-                     placeholder="-- เลือก --"
+                     :placeholder="$t('common.selectPlaceholder')"
                      value-attribute="id"
                      option-attribute="nameTh"
                      searchable
-                     searchable-placeholder="ค้นหาสัญชาติ"
+                     :searchable-placeholder="$t('personalWork.history.searchNationality')"
                      :search-attributes="['nameTh']"
                      :disabled="mode === 'view'"
                      :ui="{
@@ -243,20 +243,20 @@
                   >
                   </USelectMenu>
                   <div class="flex items-center mt-2" v-if="validator.nationalityId?.showMessage">
-                     <label class="text-error-500 text-sm">{{ validator.nationalityId?.message }}</label>
+                     <label class="text-error-500 text-sm">{{ validator.nationalityId?.message && $t(validator.nationalityId.message) }}</label>
                   </div>
                </div>
             </div>
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>โรคประจำตัว</span>
+                     <span>{{ $t("personalWork.history.chronicDisease") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
                <Input
                   v-model="form.personnelHistory.chronicDisease"
-                  placeholder="โรคประจำตัว"
+                  :placeholder="$t('personalWork.history.chronicDisease')"
                   :class="[validator.nationalityId?.showMessage ? 'md:-mt-[27px] xl:mt-0' : '', 'flex flex-col text-sm']"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -266,7 +266,7 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>ศาสนา</span>
+                     <span>{{ $t("personalWork.history.religion") }}</span>
                      <span v-if="mode !== 'view'" class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -275,11 +275,11 @@
                   <USelectMenu
                      v-model="form.personnelHistory.religionId"
                      :options="religionList"
-                     placeholder="-- เลือก --"
+                     :placeholder="$t('common.selectPlaceholder')"
                      value-attribute="id"
                      option-attribute="nameTh"
                      searchable
-                     searchable-placeholder="ค้นหาศาสนา"
+                     :searchable-placeholder="$t('personalWork.history.searchReligion')"
                      :search-attributes="['nameTh']"
                      :disabled="mode === 'view'"
                      :ui="{
@@ -300,21 +300,21 @@
                   >
                   </USelectMenu>
                   <div class="flex items-center mt-2" v-if="validator.religionId?.showMessage">
-                     <label class="text-error-500 text-sm">{{ validator.religionId?.message }}</label>
+                     <label class="text-error-500 text-sm">{{ validator.religionId?.message && $t(validator.religionId.message) }}</label>
                   </div>
                </div>
             </div>
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                     <span>เป็นบุตรคนที่</span>
+                     <span>{{ $t("personalWork.history.birthOrder") }}</span>
                      <span>:&nbsp;</span>
                   </div>
                </div>
                <Input
                   type="number"
                   v-model="form.personnelHistory.orderInSibling"
-                  placeholder="เป็นบุตรคนที่"
+                  :placeholder="$t('personalWork.history.birthOrder')"
                   :class="[validator.religionId?.showMessage ? 'md:-mt-[27px] xl:mt-0' : '', 'flex flex-col text-sm']"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -324,7 +324,7 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>สถานะทางครอบครัว</span>
+                     <span>{{ $t("personalWork.history.maritalStatus") }}</span>
                      <span v-if="mode !== 'view'" class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -333,7 +333,7 @@
                   <USelectMenu
                      v-model="form.personnelHistory.maritalStatusId"
                      :options="maritalStatusList"
-                     placeholder="-- เลือก --"
+                     :placeholder="$t('common.selectPlaceholder')"
                      value-attribute="id"
                      option-attribute="nameTh"
                      :disabled="mode === 'view'"
@@ -355,7 +355,7 @@
                   >
                   </USelectMenu>
                   <div class="flex items-center mt-2" v-if="validator.maritalStatusId?.showMessage">
-                     <label class="text-error-500 text-sm">{{ validator.maritalStatusId?.message }}</label>
+                     <label class="text-error-500 text-sm">{{ validator.maritalStatusId?.message && $t(validator.maritalStatusId.message) }}</label>
                   </div>
                </div>
             </div>
@@ -363,14 +363,14 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                     <span>จำนวนพี่น้องทั้งหมด&nbsp;(รวมตนเอง)</span>
+                     <span>{{ $t("personalWork.history.siblings") }}</span>
                      <span>:&nbsp;</span>
                   </div>
                </div>
                <Input
                   type="number"
                   v-model="form.personnelHistory.numberOfSibling"
-                  placeholder="จำนวนพี่น้องทั้งหมด (รวมตนเอง)"
+                  :placeholder="$t('personalWork.history.siblings')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -382,19 +382,19 @@
       </div>
 
       <div class="bg-white">
-         <h1 class="text-white text-xl px-5 py-1.5 bg-primary-500 rounded-t-lg">ที่อยู่ปัจจุบัน (ที่สามารถติดต่อได้สะดวก)</h1>
+         <h1 class="text-white text-xl px-5 py-1.5 bg-primary-500 rounded-t-lg">{{ $t("personalWork.history.currentAddressContact") }}</h1>
 
          <div :class="[mode !== 'view' ? 'xl:gap-y-1' : 'xl:gap-y-3', 'grid grid-cols-[1fr] gap-3 p-3 bg-white md:grid-cols-[1fr_1fr] ']">
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>เลขที่</span>
+                     <span>{{ $t("address.number") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
                <Input
                   v-model="form.currentAddress.houseNo"
-                  placeholder="เลขที่"
+                  :placeholder="$t('address.number')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -404,13 +404,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>หมู่ที่</span>
+                     <span>{{ $t("address.moo") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
                <Input
                   v-model="form.currentAddress.moo"
-                  placeholder="หมู่ที่"
+                  :placeholder="$t('address.moo')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -420,13 +420,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>หมู่บ้าน</span>
+                     <span>{{ $t("address.village") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
                <Input
                   v-model="form.currentAddress.village"
-                  placeholder="หมู่บ้าน"
+                  :placeholder="$t('address.village')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -436,13 +436,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>อาคาร</span>
+                     <span>{{ $t("address.building") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
                <Input
                   v-model="form.currentAddress.building"
-                  placeholder="อาคาร"
+                  :placeholder="$t('address.building')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -452,14 +452,14 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>ชั้นที่</span>
+                     <span>{{ $t("address.floor") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
                <Input
                   v-model="form.currentAddress.floor"
                   type="number"
-                  placeholder="ชั้นที่"
+                  :placeholder="$t('address.floor')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -469,13 +469,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>ห้อง</span>
+                     <span>{{ $t("address.room") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
                <Input
                   v-model="form.currentAddress.room"
-                  placeholder="ห้อง"
+                  :placeholder="$t('address.room')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -485,13 +485,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>ซอย</span>
+                     <span>{{ $t("address.soi") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
                <Input
                   v-model="form.currentAddress.soi"
-                  placeholder="ซอย"
+                  :placeholder="$t('address.soi')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -501,13 +501,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>ถนน</span>
+                     <span>{{ $t("address.road") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
                <Input
                   v-model="form.currentAddress.street"
-                  placeholder="ถนน"
+                  :placeholder="$t('address.road')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -517,7 +517,7 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>จังหวัด</span>
+                     <span>{{ $t("address.province") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
@@ -526,11 +526,11 @@
                   <USelectMenu
                      v-model="form.currentAddress.provinceId"
                      :options="provinceList"
-                     placeholder="-- เลือก --"
+                     :placeholder="$t('common.selectPlaceholder')"
                      value-attribute="id"
                      option-attribute="name"
                      searchable
-                     searchable-placeholder="จังหวัด"
+                     :searchable-placeholder="$t('address.province')"
                      :search-attributes="['name']"
                      :disabled="mode === 'view'"
                      :ui="{
@@ -554,13 +554,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>รหัสไปรษณีย์</span>
+                     <span>{{ $t("address.postcode") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
                <input
                   v-model="form.currentAddress.zipcode"
-                  placeholder="รหัสไปรษณีย์"
+                  :placeholder="$t('address.postcode')"
                   maxlength="5"
                   @keypress="allowOnlyNumbers"
                   @input="() => validateInput('currentAddress')"
@@ -571,7 +571,7 @@
             <div class="mb-4 xl:mb-6 grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>อำเภอ/เขต</span>
+                     <span>{{ $t("address.district") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
@@ -579,11 +579,11 @@
                   <USelectMenu
                      v-model="form.currentAddress.districtId"
                      :options="districtCurrentAddressList"
-                     placeholder="-- เลือก --"
+                     :placeholder="$t('common.selectPlaceholder')"
                      value-attribute="id"
                      option-attribute="name"
                      searchable
-                     searchable-placeholder="อำเภอ/เขต"
+                     :searchable-placeholder="$t('address.district')"
                      :search-attributes="['name']"
                      :disabled="mode === 'view'"
                      :ui="{
@@ -603,25 +603,25 @@
                   >
                   </USelectMenu>
                   <p class="text-xs absolute bottom-[-22px] right-0 text-[#F00] font-sarabun-bold whitespace-nowrap">
-                     *เลือกจังหวัด&nbsp;อำเภอและตำบล&nbsp;ตามลำดับ
+                     {{ $t("personalWork.history.selectAreaHint") }}
                   </p>
                </div>
             </div>
             <div class="mb-4 xl:mb-6 grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <p class="text-sm text-gray-700 mt-2">
-                     <span>ตำบล/แขวง</span>
+                     <span>{{ $t("address.subDistrict") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                </div>
                <USelectMenu
                   v-model="form.currentAddress.subDistrictId"
                   :options="subDistrictCurrentAddressList"
-                  placeholder="-- เลือก --"
+                  :placeholder="$t('common.selectPlaceholder')"
                   value-attribute="id"
                   option-attribute="name"
                   searchable
-                  searchable-placeholder="ตำบล/แขวง"
+                  :searchable-placeholder="$t('address.subDistrict')"
                   :search-attributes="['name']"
                   :disabled="mode === 'view'"
                   :ui="{
@@ -645,13 +645,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                     <span>โทรศัพท์สายตรง</span>
+                     <span>{{ $t("personalWork.history.directPhone") }}</span>
                      <span>:&nbsp;</span>
                   </div>
                </div>
                <Input
                   v-model="form.currentAddress.tel"
-                  placeholder="โทรศัพท์สายตรง"
+                  :placeholder="$t('personalWork.history.directPhone')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -662,13 +662,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                     <span>หมายเลข&nbsp;DID</span>
+                     <span>{{ $t("personalWork.history.did") }}</span>
                      <span>:&nbsp;</span>
                   </div>
                </div>
                <Input
                   v-model="form.currentAddress.didNumber"
-                  placeholder="หมายเลข DID"
+                  :placeholder="$t('personalWork.history.did')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -679,13 +679,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                     <span>โทรศัพท์มหาวิทยาลัย</span>
+                     <span>{{ $t("personalWork.history.universityPhone") }}</span>
                      <span>:&nbsp;</span>
                   </div>
                </div>
                <Input
                   v-model="form.currentAddress.universityTel"
-                  placeholder="โทรศัพท์มหาวิทยาลัย"
+                  :placeholder="$t('personalWork.history.universityPhone')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -695,23 +695,23 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                     <span>เบอร์ติดต่อภายใน</span>
+                     <span>{{ $t("personalWork.history.internalExt") }}</span>
                      <span>:&nbsp;</span>
                   </div>
                </div>
                <div class="grid grid-cols-[1.1fr_auto_1fr] gap-[9px] items-center">
                   <Input
                      v-model="form.currentAddress.internalUniversityTel"
-                     placeholder="เบอร์ติดต่อภายใน"
+                     :placeholder="$t('personalWork.history.internalExt')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
                      :disabled="mode === 'view'"
                   />
-                  <span class="text-sm">กดต่อ</span>
+                  <span class="text-sm">{{ $t("personalWork.history.ext") }}</span>
                   <Input
                      v-model="form.currentAddress.internalUniversityTelConnect"
-                     placeholder="กดต่อ"
+                     :placeholder="$t('personalWork.history.ext')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -722,13 +722,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                     <span>โทรศัพท์ที่ติดต่อได้</span>
+                     <span>{{ $t("personalWork.history.contactPhone") }}</span>
                      <span>:&nbsp;</span>
                   </div>
                </div>
                <Input
                   v-model="form.currentAddress.contactTel"
-                  placeholder="โทรศัพท์ที่ติดต่อได้"
+                  :placeholder="$t('personalWork.history.contactPhone')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -738,13 +738,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                     <span>โทรสาร</span>
+                     <span>{{ $t("address.fax") }}</span>
                      <span>:&nbsp;</span>
                   </div>
                </div>
                <Input
                   v-model="form.currentAddress.fax"
-                  placeholder="โทรสาร"
+                  :placeholder="$t('address.fax')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -755,13 +755,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                     <span>โทรศัพท์มือถือ</span>
+                     <span>{{ $t("personalWork.history.mobile") }}</span>
                      <span>:&nbsp;</span>
                   </div>
                </div>
                <Input
                   v-model="form.currentAddress.mobileNumber"
-                  placeholder="โทรศัพท์มือถือ"
+                  :placeholder="$t('personalWork.history.mobile')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -772,13 +772,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                     <span>เว็บไซต์ส่วนตัว</span>
+                     <span>{{ $t("personalWork.history.website") }}</span>
                      <span>:&nbsp;</span>
                   </div>
                </div>
                <Input
                   v-model="form.currentAddress.website"
-                  placeholder="เว็บไซต์ส่วนตัว"
+                  :placeholder="$t('personalWork.history.website')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -808,13 +808,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                     <span>อีเมล</span>
+                     <span>{{ $t("personalWork.history.email") }}</span>
                      <span>:&nbsp;</span>
                   </div>
                </div>
                <Input
                   v-model="form.currentAddress.primaryEmail"
-                  placeholder="อีเมล"
+                  :placeholder="$t('personalWork.history.email')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -827,13 +827,13 @@
             <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                <div class="flex xl:justify-self-end">
                   <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                     <span>อีเมลสำรอง</span>
+                     <span>{{ $t("personalWork.history.backupEmail") }}</span>
                      <span>:&nbsp;</span>
                   </div>
                </div>
                <Input
                   v-model="form.currentAddress.secondaryEmail"
-                  placeholder="อีเมล"
+                  :placeholder="$t('personalWork.history.email')"
                   class="flex flex-col text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -845,7 +845,7 @@
 
       <div id="emergency-contact-list" class="bg-white mb-1" v-for="(item, index) in emergencyContactList" :key="index" v-if="emergencyContactList.length">
          <div class="px-5 py-1.5 bg-primary-500 rounded-t-lg flex justify-between">
-            <h1 class="text-white text-xl">บุคคลที่สามารถติดต่อได้เมื่อมีเหตุฉุกเฉิน คนที่ {{ index + 1 }}</h1>
+            <h1 class="text-white text-xl">{{ $t("personalWork.history.emergencyContact", { n: index + 1 }) }}</h1>
             <img :src="ArrowIcon" alt="" :class="[item.isOpen ? 'rotate-180' : '', 'cursor-pointer transition duration-300']" @click="item.isOpen = !item.isOpen" />
          </div>
 
@@ -854,14 +854,14 @@
                class="p-3 md:relative md:pt-11 md:grid md:grid-cols-[1fr_1fr] md:gap-3 xl:grid-cols-[80px_164px_164px_164px_164px_164px] xl:items-center xl:p-[35px_26px]"
             >
                <div class="flex -mb-3 md:absolute md:left-3 md:top-[15px] xl:relative xl:top-[15px]">
-                  <p class="text-sm text-gray-700 whitespace-nowrap mb-5 xl:mb-[31px]">ภาษาไทย</p>
+                  <p class="text-sm text-gray-700 whitespace-nowrap mb-5 xl:mb-[31px]">{{ $t("personalWork.form.thai") }}</p>
                   <span v-if="mode !== 'view'" class="text-error-500 text-sm">*</span>
                </div>
                <div class="mb-4">
-                  <p class="text-sm text-[#344054] mb-1.5">คำนำหน้าชื่อ</p>
+                  <p class="text-sm text-[#344054] mb-1.5">{{ $t("common.prefix") }}</p>
                   <Input
                      v-model="item.prefix"
-                     placeholder="คำนำหน้าชื่อ"
+                     :placeholder="$t('common.prefix')"
                      class="flex flex-col w-full text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -869,10 +869,10 @@
                   />
                </div>
                <div class="mb-4">
-                  <p class="text-sm text-[#344054] mb-1.5">ชื่อ</p>
+                  <p class="text-sm text-[#344054] mb-1.5">{{ $t("personalWork.form.firstName") }}</p>
                   <Input
                      v-model="item.firstname"
-                     placeholder="ชื่อ"
+                     :placeholder="$t('personalWork.form.firstName')"
                      class="flex flex-col w-full text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -880,10 +880,10 @@
                   />
                </div>
                <div class="mb-4">
-                  <p class="text-sm text-[#344054] mb-1.5">ชื่อกลาง</p>
+                  <p class="text-sm text-[#344054] mb-1.5">{{ $t("personalWork.form.middleName") }}</p>
                   <Input
                      v-model="item.middlename"
-                     placeholder="ชื่อกลาง"
+                     :placeholder="$t('personalWork.form.middleName')"
                      class="flex flex-col w-full text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -891,10 +891,10 @@
                   />
                </div>
                <div class="mb-4">
-                  <p class="text-sm text-[#344054] mb-1.5">นามสกุล</p>
+                  <p class="text-sm text-[#344054] mb-1.5">{{ $t("personalWork.form.lastName") }}</p>
                   <Input
                      v-model="item.lastname"
-                     placeholder="นามสกุล"
+                     :placeholder="$t('personalWork.form.lastName')"
                      class="flex flex-col w-full text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -902,10 +902,10 @@
                   />
                </div>
                <div class="xl:mb-4">
-                  <p class="text-sm text-[#344054] mb-1.5">ความสัมพันธ์</p>
+                  <p class="text-sm text-[#344054] mb-1.5">{{ $t("personalWork.history.relationship") }}</p>
                   <Input
                      v-model="item.relationship"
-                     placeholder="ความสัมพันธ์"
+                     :placeholder="$t('personalWork.history.relationship')"
                      class="flex flex-col w-full text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -915,18 +915,18 @@
             </div>
 
             <div>
-               <h1 class="text-[#333333] text-xs font-sarabun-bold px-5 py-1.5 bg-primary-50 rounded-t-lg">ที่อยู่ที่ทำงาน</h1>
+               <h1 class="text-[#333333] text-xs font-sarabun-bold px-5 py-1.5 bg-primary-50 rounded-t-lg">{{ $t("personalWork.history.workAddress") }}</h1>
                <div :class="[mode !== 'view' ? 'xl:gap-y-1' : 'xl:gap-y-3', 'grid grid-cols-[1fr] gap-3 p-3 bg-white  md:grid-cols-[1fr_1fr]']">
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>เลขที่</span>
+                           <span>{{ $t("address.number") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.workplace.houseNo"
-                        placeholder="เลขที่"
+                        :placeholder="$t('address.number')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -936,13 +936,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>หมู่ที่</span>
+                           <span>{{ $t("address.moo") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.workplace.moo"
-                        placeholder="หมู่ที่"
+                        :placeholder="$t('address.moo')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -952,13 +952,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>คณะ&nbsp;/&nbsp;สาขา</span>
+                           <span>{{ $t("personalWork.history.facultyBranch") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.workplace.branch"
-                        placeholder="คณะ / สาขา"
+                        :placeholder="$t('personalWork.history.facultyBranch')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -968,13 +968,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>หมู่บ้าน</span>
+                           <span>{{ $t("address.village") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.workplace.village"
-                        placeholder="หมู่บ้าน"
+                        :placeholder="$t('address.village')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -984,13 +984,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>อาคาร</span>
+                           <span>{{ $t("address.building") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.workplace.building"
-                        placeholder="อาคาร"
+                        :placeholder="$t('address.building')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1000,14 +1000,14 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>ชั้นที่</span>
+                           <span>{{ $t("address.floor") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.workplace.floor"
                         type="number"
-                        placeholder="ชั้นที่"
+                        :placeholder="$t('address.floor')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1017,13 +1017,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>ห้อง</span>
+                           <span>{{ $t("address.room") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.workplace.room"
-                        placeholder="ห้อง"
+                        :placeholder="$t('address.room')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1033,13 +1033,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>ซอย</span>
+                           <span>{{ $t("address.soi") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.workplace.soi"
-                        placeholder="ซอย"
+                        :placeholder="$t('address.soi')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1049,13 +1049,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>ถนน</span>
+                           <span>{{ $t("address.road") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.workplace.street"
-                        placeholder="ถนน"
+                        :placeholder="$t('address.road')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1068,7 +1068,7 @@
                   <div class="mb-4 xl:mb-6 grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>จังหวัด</span>
+                           <span>{{ $t("address.province") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
@@ -1077,11 +1077,11 @@
                         <USelectMenu
                            v-model="item.workplace.provinceId"
                            :options="provinceList"
-                           placeholder="-- เลือก --"
+                           :placeholder="$t('common.selectPlaceholder')"
                            value-attribute="id"
                            option-attribute="name"
                            searchable
-                           searchable-placeholder="จังหวัด"
+                           :searchable-placeholder="$t('address.province')"
                            :search-attributes="['name']"
                            :disabled="mode === 'view'"
                            :ui="{
@@ -1117,13 +1117,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>รหัสไปรษณีย์</span>
+                           <span>{{ $t("address.postcode") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <input
                         v-model="item.workplace.zipcode"
-                        placeholder="รหัสไปรษณีย์"
+                        :placeholder="$t('address.postcode')"
                         maxlength="5"
                         @keypress="allowOnlyNumbers"
                         @input="() => validateInput('emergencyContactWorkplace')"
@@ -1135,7 +1135,7 @@
                   <div class="mb-4 xl:mb-6 grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>อำเภอ/เขต</span>
+                           <span>{{ $t("address.district") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
@@ -1144,11 +1144,11 @@
                         <USelectMenu
                            v-model="item.workplace.districtId"
                            :options="item.districtWorkplaceList"
-                           placeholder="-- เลือก --"
+                           :placeholder="$t('common.selectPlaceholder')"
                            value-attribute="id"
                            option-attribute="name"
                            searchable
-                           searchable-placeholder="อำเภอ/เขต"
+                           :searchable-placeholder="$t('address.district')"
                            :search-attributes="['name']"
                            :disabled="mode === 'view'"
                            :ui="{
@@ -1177,7 +1177,7 @@
                         >
                         </USelectMenu>
                         <p class="text-xs absolute bottom-[-22px] right-0 text-[#F00] font-sarabun-bold whitespace-nowrap">
-                           *เลือกจังหวัด&nbsp;อำเภอและตำบล&nbsp;ตามลำดับ
+                           {{ $t("personalWork.history.selectAreaHint") }}
                         </p>
                      </div>
                   </div>
@@ -1185,7 +1185,7 @@
                   <div class="mb-4 xl:mb-6 grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>ตำบล/แขวง</span>
+                           <span>{{ $t("address.subDistrict") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
@@ -1193,11 +1193,11 @@
                      <USelectMenu
                         v-model="item.workplace.subDistrictId"
                         :options="item.subDistrictWorkplaceList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         searchable
-                        searchable-placeholder="ตำบล/แขวง"
+                        :searchable-placeholder="$t('address.subDistrict')"
                         :search-attributes="['name']"
                         :disabled="mode === 'view'"
                         :ui="{
@@ -1226,13 +1226,13 @@
                   <div class="mb-4 xl:mb-6 grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                           <span>โทรศัพท์</span>
+                           <span>{{ $t("address.phone") }}</span>
                            <span>:&nbsp;</span>
                         </div>
                      </div>
                      <Input
                         v-model="item.workplace.tel"
-                        placeholder="โทรศัพท์"
+                        :placeholder="$t('address.phone')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1242,13 +1242,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                           <span>โทรสาร</span>
+                           <span>{{ $t("address.fax") }}</span>
                            <span>:&nbsp;</span>
                         </div>
                      </div>
                      <Input
                         v-model="item.workplace.fax"
-                        placeholder="โทรสาร"
+                        :placeholder="$t('address.fax')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1259,18 +1259,18 @@
             </div>
 
             <div>
-               <h1 class="text-[#333333] text-xs font-sarabun-bold px-5 py-1.5 bg-primary-50 rounded-t-lg">ที่อยู่ปัจจุบัน</h1>
+               <h1 class="text-[#333333] text-xs font-sarabun-bold px-5 py-1.5 bg-primary-50 rounded-t-lg">{{ $t("personalWork.history.currentAddress") }}</h1>
                <div :class="[mode !== 'view' ? 'xl:gap-y-1' : 'xl:gap-y-3', 'grid grid-cols-[1fr] gap-3 p-3 bg-white md:grid-cols-[1fr_1fr] ']">
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>เลขที่</span>
+                           <span>{{ $t("address.number") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.currentAddress.houseNo"
-                        placeholder="เลขที่"
+                        :placeholder="$t('address.number')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1280,13 +1280,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>หมู่ที่</span>
+                           <span>{{ $t("address.moo") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.currentAddress.moo"
-                        placeholder="หมู่ที่"
+                        :placeholder="$t('address.moo')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1296,13 +1296,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>หมู่บ้าน</span>
+                           <span>{{ $t("address.village") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.currentAddress.village"
-                        placeholder="หมู่บ้าน"
+                        :placeholder="$t('address.village')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1312,13 +1312,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>อาคาร</span>
+                           <span>{{ $t("address.building") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.currentAddress.building"
-                        placeholder="อาคาร"
+                        :placeholder="$t('address.building')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1328,14 +1328,14 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>ชั้นที่</span>
+                           <span>{{ $t("address.floor") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.currentAddress.floor"
                         type="number"
-                        placeholder="ชั้นที่"
+                        :placeholder="$t('address.floor')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1345,13 +1345,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>ห้อง</span>
+                           <span>{{ $t("address.room") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.currentAddress.room"
-                        placeholder="ห้อง"
+                        :placeholder="$t('address.room')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1361,13 +1361,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>ซอย</span>
+                           <span>{{ $t("address.soi") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.currentAddress.soi"
-                        placeholder="ซอย"
+                        :placeholder="$t('address.soi')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1377,13 +1377,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>ถนน</span>
+                           <span>{{ $t("address.road") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <Input
                         v-model="item.currentAddress.street"
-                        placeholder="ถนน"
+                        :placeholder="$t('address.road')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1393,7 +1393,7 @@
                   <div class="mb-4 xl:mb-6 grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>จังหวัด</span>
+                           <span>{{ $t("address.province") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
@@ -1401,11 +1401,11 @@
                      <USelectMenu
                         v-model="item.currentAddress.provinceId"
                         :options="provinceList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         searchable
-                        searchable-placeholder="จังหวัด"
+                        :searchable-placeholder="$t('address.province')"
                         :search-attributes="['name']"
                         :disabled="mode === 'view'"
                         :ui="{
@@ -1439,13 +1439,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>รหัสไปรษณีย์</span>
+                           <span>{{ $t("address.postcode") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <input
                         v-model="item.currentAddress.zipcode"
-                        placeholder="รหัสไปรษณีย์"
+                        :placeholder="$t('address.postcode')"
                         maxlength="5"
                         @keypress="allowOnlyNumbers"
                         @input="() => validateInput('emergencyContactCurrentAddress')"
@@ -1456,7 +1456,7 @@
                   <div class="mb-4 xl:mb-6 grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>อำเภอ/เขต</span>
+                           <span>{{ $t("address.district") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
@@ -1464,11 +1464,11 @@
                         <USelectMenu
                            v-model="item.currentAddress.districtId"
                            :options="item.districtCurrentAddressList"
-                           placeholder="-- เลือก --"
+                           :placeholder="$t('common.selectPlaceholder')"
                            value-attribute="id"
                            option-attribute="name"
                            searchable
-                           searchable-placeholder="อำเภอ/เขต"
+                           :searchable-placeholder="$t('address.district')"
                            :search-attributes="['name']"
                            :disabled="mode === 'view'"
                            :ui="{
@@ -1497,25 +1497,25 @@
                         >
                         </USelectMenu>
                         <p class="text-xs absolute bottom-[-22px] right-0 text-[#F00] font-sarabun-bold whitespace-nowrap">
-                           *เลือกจังหวัด&nbsp;อำเภอและตำบล&nbsp;ตามลำดับ
+                           {{ $t("personalWork.history.selectAreaHint") }}
                         </p>
                      </div>
                   </div>
                   <div class="mb-4 xl:mb-6 grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <p class="text-sm text-gray-700 mt-2">
-                           <span>ตำบล/แขวง</span>
+                           <span>{{ $t("address.subDistrict") }}</span>
                            <span>:&nbsp;</span>
                         </p>
                      </div>
                      <USelectMenu
                         v-model="item.currentAddress.subDistrictId"
                         :options="item.subDistrictCurrentAddressList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         searchable
-                        searchable-placeholder="ตำบล/แขวง"
+                        :searchable-placeholder="$t('address.subDistrict')"
                         :search-attributes="['name']"
                         :disabled="mode === 'view'"
                         :ui="{
@@ -1544,13 +1544,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                           <span>โทรศัพท์</span>
+                           <span>{{ $t("address.phone") }}</span>
                            <span>:&nbsp;</span>
                         </div>
                      </div>
                      <Input
                         v-model="item.currentAddress.tel"
-                        placeholder="โทรศัพท์"
+                        :placeholder="$t('address.phone')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1560,13 +1560,13 @@
                   <div class="grid grid-cols-[1fr] gap-2.5 xl:grid-cols-[207px_1fr] 2xl:grid-cols-[207px_0.7fr]">
                      <div class="flex xl:justify-self-end">
                         <div class="text-sm text-gray-700 mt-2 xl:text-right">
-                           <span>โทรสาร</span>
+                           <span>{{ $t("address.fax") }}</span>
                            <span>:&nbsp;</span>
                         </div>
                      </div>
                      <Input
                         v-model="item.currentAddress.fax"
-                        placeholder="โทรสาร"
+                        :placeholder="$t('address.fax')"
                         class="flex flex-col text-sm"
                         heightClass="h-[38px]"
                         placeholderColor="text-gray-100"
@@ -1582,12 +1582,12 @@
                      v-if="index > 0"
                   >
                      <img src="/assets/icons/fi-rs-cross-circle.svg" alt="cross-circle-icon" />
-                     <span>ลบรายการ</span>
+                     <span>{{ $t("personalWork.history.removeItem") }}</span>
                   </button>
 
                   <button class="flex items-center justify-center gap-1 px-6 py-2.5 rounded-md bg-[#F26522]" type="button" @click="addEmergencyContactTemp">
                      <img src="/assets/icons/fi-rs-add.svg" alt="add-icon" />
-                     <span class="text-white">เพิ่มรายการ</span>
+                     <span class="text-white">{{ $t("personalWork.history.addItem") }}</span>
                   </button>
                </div>
             </div>
@@ -1605,16 +1605,16 @@
    <DialogConfirm
       :isOpen="isOpenDialogConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="handleUpdatePersonnelDetail"
    />
    <DialogConfirm
       :isOpen="isOpenDialogDeleteEmergencyContactConfirm"
       :setDialog="setDialogDeleteEmergencyContact"
-      title="ลบข้อมูล"
-      desc="คุณต้องการลบบุคคลที่สามารถติดต่อนี้ใช่หรือไม่"
+      :title="$t('common.deleteRecord')"
+      :desc="$t('personalWork.history.deleteContactConfirm')"
       icon="warning"
       :btnAction="deleteEmergencyContactTemp"
    />
@@ -1634,6 +1634,7 @@ import SkeletonForm from "~/components/ui/skeleton/form";
 import ArrowIcon from "~/assets/icons/arrow-up.svg";
 
 const toast = useToast();
+const { t } = useI18n();
 const props = defineProps({
    personnelId: String,
    mode: String,
@@ -1705,23 +1706,23 @@ const form = ref({
 const validator = ref({
    dateOfBirth: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    ethnicityId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    nationalityId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    religionId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    maritalStatusId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
 });
 
@@ -2095,7 +2096,7 @@ const submitForm = () => {
    if (fail.length == 0) {
       setDialogConfirm(true);
    } else {
-      toast.add({ title: "กรุณากรอกข้อมูลให้ครบถ้วน", color: "red" });
+      toast.add({ title: t("validation.fillAllPlease"), color: "red" });
    }
 };
 const clearRequireOnChange = (options) => {

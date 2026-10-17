@@ -1,6 +1,8 @@
+import type { MasterForm, MasterListFilters, MasterUpdateForm } from "~/models/masterData";
+
 export default {
    //ระดับฐานข้อมูลวารสาร
-   async fetchMasterImpactFactorList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchMasterImpactFactorList(filters: MasterListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -18,7 +20,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async createImpactFactor(data: { nameTh: string }) {
+   async createImpactFactor(data: MasterForm) {
       const req = {
          nameTh: data.nameTh,
       };
@@ -30,7 +32,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateImpactFactor(data: { id: number; nameTh: string }) {
+   async updateImpactFactor(data: MasterUpdateForm) {
       const req = {
          nameTh: data.nameTh,
       };

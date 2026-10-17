@@ -3,25 +3,25 @@
       <div class="flex justify-between items-center mb-5 flex-wrap gap-y-3">
          <div class="bg-white rounded-xl px-4 py-2 flex items-center gap-x-2">
             <img :src="ReportIcon" alt="Icon" />
-            <h1 class="text-xl">งานโครงงานบริการวิชาการที่บูรณาการกับการเรียนการสอน/งานวิจัย</h1>
+            <h1 class="text-xl">{{ $t("reports.academic.title") }}</h1>
          </div>
       </div>
       <div class="bg-white rounded-lg p-4">
          <form class="flex items-end justify-between flex-wrap gap-y-3" @submit="reloadTable">
             <div class="flex items-center gap-3 flex-wrap">
                <div class="w-full sm:w-[280px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ปีการศึกษา</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("year.education") }}</p>
                   <SelectMulti
                      :options="educationYearList"
                      v-model="filters.educationYear"
                      optionAttribute="nameTh"
-                     searchablePlaceholder="ค้นหาปีการศึกษา"
-                     labelDefalut="ทั้งหมด"
+                     :searchablePlaceholder="$t('reports.academic.searchEducationYear')"
+                     :labelDefalut="$t('common.all')"
                   />
                </div>
                <div class="w-full sm:w-[280px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ชื่อโครงการ-เจ้าของโครงการ</p>
-                  <Input v-model="filters.keyword" placeholder="ชื่อโครงการ-เจ้าของโครงการ" class="flex flex-col w-full text-sm" heightClass="h-[38px]" />
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("reports.academic.projectOrOwner") }}</p>
+                  <Input v-model="filters.keyword" :placeholder="$t('reports.academic.projectOrOwner')" class="flex flex-col w-full text-sm" heightClass="h-[38px]" />
                </div>
             </div>
             <div class="flex gap-3">
@@ -34,7 +34,7 @@
          <div class="flex justify-between items-center mb-4 flex-wrap gap-3">
             <div class="flex gap-3 items-center">
                <SelectShowList :setShowList="setShowList" />
-               <p class="text-gray-400 text-sm">{{ formatCurrency(total) }} รายการ</p>
+               <p class="text-gray-400 text-sm">{{ $t("common.itemCount", { count: formatCurrency(total) }) }}</p>
             </div>
             <div class="flex items-center gap-3 flex-wrap">
                <ButtonExport />
@@ -64,17 +64,17 @@
                size: 'xs',
             }"
             :columns="[
-               { key: 'order', label: 'ลำดับ', class: 'min-w-[65px] text-center' },
-               { key: 'educationYear', label: 'ปีการศึกษา', class: 'min-w-[120px]', sortable: true },
-               { key: 'name', label: 'ชื่อโครงการ', class: 'min-w-[200px]', sortable: true },
-               { key: 'owner', label: 'เจ้าของโครงการ', class: 'min-w-[200px]', sortable: true },
-               { key: 'teachingIntegration', label: 'การบูรณาการการเรียนการสอน', class: 'min-w-[300px]', sortable: true },
-               { key: 'suggestion', label: 'การบูรณาการการทำนุบำรุงศิลปะวัฒนธรรม', class: 'min-w-[300px]', sortable: true },
-               { key: 'researchIntefration', label: 'การบูรณาการงานวิจัย', class: 'min-w-[200px]', sortable: true },
+               { key: 'order', label: $t('common.order'), class: 'min-w-[65px] text-center' },
+               { key: 'educationYear', label: $t('year.education'), class: 'min-w-[120px]', sortable: true },
+               { key: 'name', label: $t('reports.academic.projectName'), class: 'min-w-[200px]', sortable: true },
+               { key: 'owner', label: $t('reports.academic.projectOwner'), class: 'min-w-[200px]', sortable: true },
+               { key: 'teachingIntegration', label: $t('reports.academic.teachingIntegration'), class: 'min-w-[300px]', sortable: true },
+               { key: 'suggestion', label: $t('reports.academic.cultureIntegration'), class: 'min-w-[300px]', sortable: true },
+               { key: 'researchIntefration', label: $t('reports.academic.researchIntegration'), class: 'min-w-[200px]', sortable: true },
             ]"
             :loading="isLoading"
-            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: 'กำลังโหลด...' }"
-            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: 'ไม่มีข้อมูล' }"
+            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: $t('common.loading') }"
+            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: $t('common.noData') }"
             :progress="{ color: 'primary', animation: 'carousel' }"
             :rows="tableData"
          >

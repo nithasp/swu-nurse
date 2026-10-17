@@ -1,0 +1,26 @@
+{
+   "history": {
+      "title": "Usage History",
+      "roleName": "Role name",
+      "searchRoleName": "Search role names",
+      "module": "Menu accessed",
+      "searchModule": "Search menus",
+      "dateTimeRange": "Date and time of use",
+      "dateTime": "Date and time",
+      "username": "Login username",
+      "action": "Activity",
+      "actions": {
+         "LOGIN": "Log in",
+         "LOGIN_FAILED": "Failed login",
+         "LOGOUT": "Log out",
+         "REGISTER": "Sign up",
+         "VIEW": "View",
+         "CREATE": "Create",
+         "UPDATE": "Update",
+         "DELETE": "Delete",
+         "EXPORT": "Export",
+         "IMPORT": "Import",
+         "UPLOAD": "Upload"
+      }
+   }
+}

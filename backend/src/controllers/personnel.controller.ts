@@ -10,7 +10,7 @@ import {
 } from '../schemas/personnel.schema';
 import { fileService, personnelService, personnelSubServices } from '../services';
 import { SubResourceService } from '../services/personnelSub.service';
-import { Row } from '../types/database.types';
+import { Row, SqlCondition } from '../types/database.types';
 import { FileChange } from '../types/file.types';
 import { asyncHandler } from '../utils/asyncHandler';
 import { AppError } from '../utils/errors';
@@ -143,7 +143,7 @@ const fileChangesOf = (body: Row): FileChange[] | undefined => {
 // The eight personnel sub-lists share one handler set; each is bound to its service below.
 export function subResourceHandlers(
   service: SubResourceService,
-  extraListFilter?: (req: Request) => { sql: string; params: unknown[] } | undefined,
+  extraListFilter?: (req: Request) => SqlCondition | undefined,
 ) {
   return {
     list: asyncHandler(async (req: Request, res: Response) => {

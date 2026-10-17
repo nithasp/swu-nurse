@@ -3,7 +3,7 @@
     type="submit"
     color="primary"
     variant="solid"
-    label="เปลี่ยนรหัสผ่าน"
+    :label="$t('common.changePassword')"
     block
     class="rounded-lg w-full h-10 sm:w-[169px]"
   >

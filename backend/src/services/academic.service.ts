@@ -1,5 +1,6 @@
 import { withTransaction } from '../database';
-import { AcademicFilters, AcademicRepository } from '../repositories/academic.repository';
+import { AcademicRepository } from '../repositories/academic.repository';
+import { AcademicFilters, AcademicServiceDeps } from '../types/academic.types';
 import { Row } from '../types/database.types';
 import { FileChange } from '../types/file.types';
 import { Page, Paging } from '../types/pagination.types';
@@ -7,17 +8,10 @@ import { BUDDHIST_OFFSET, toDate } from '../utils/dates';
 import { notFound } from '../utils/errors';
 import { pageOf } from '../utils/paging';
 import { numberOr, textOrNull } from '../utils/rows';
-import { FileService } from './file.service';
-import { MasterService } from './master.service';
-
-interface Deps {
-  master: MasterService;
-  files: FileService;
-}
 
 const ENTITY = 'academic_service';
 
-export function createAcademicService(academic: AcademicRepository, { master, files }: Deps) {
+export function createAcademicService(academic: AcademicRepository, { master, files }: AcademicServiceDeps) {
   function listRow(row: Row): Row {
     const yearBe = numberOr(row.educationYearBe, 0);
     return {

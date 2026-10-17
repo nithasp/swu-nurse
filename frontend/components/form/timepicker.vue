@@ -30,7 +30,7 @@
          </svg>
       </div>
       <div class="flex items-center mt-2" v-if="requireInput?.showMessage">
-         <label class="text-error-500 text-sm">{{ requireInput.message }}</label>
+         <label class="text-error-500 text-sm">{{ requireInput.message && $t(requireInput.message) }}</label>
       </div>
    </div>
 </template>
@@ -58,6 +58,7 @@ const props = defineProps({
 const emit = defineEmits(["update:modelValue"]);
 let airDatepicker = null;
 let timeSelected = null;
+const { t } = useI18n();
 
 watch(
    () => props.modelValue,
@@ -98,7 +99,7 @@ onMounted(() => {
       },
       buttons: [
          {
-            content: "เลือก",
+            content: t("common.select"),
             onClick(dp) {
                if (timeSelected) {
                   emit("update:modelValue", genTextDate({ date: timeSelected, format: "HH:mm", isBuddhistYear: true }));

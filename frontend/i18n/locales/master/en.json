@@ -1,0 +1,100 @@
+{
+   "master": {
+      "sections": {
+         "personnel": "Personnel",
+         "education": "Education"
+      },
+      "selectMenu": "Choose an item from the menu on the left",
+      "updatedAt": "Last updated",
+      "prefix": {
+         "label": "Name titles",
+         "formName": "name title",
+         "thai": "Title (Thai)",
+         "english": "Title (English)",
+         "thaiColumn": "Title (Thai)",
+         "englishColumn": "Title (English)"
+      },
+      "personnelType": {
+         "heading": "Personnel type",
+         "label": "Personnel type",
+         "formName": "personnel type"
+      },
+      "personnelStatus": {
+         "label": "Personnel status",
+         "formName": "personnel status"
+      },
+      "workBranch": {
+         "label": "Section",
+         "formName": "section"
+      },
+      "agency": {
+         "label": "Department",
+         "formName": "department",
+         "positionCount": "Number of positions"
+      },
+      "position": {
+         "label": "Position",
+         "formName": "position"
+      },
+      "academicPosition": {
+         "label": "Academic position",
+         "formName": "academic position"
+      },
+      "contractType": {
+         "label": "Contract type",
+         "formName": "contract type"
+      },
+      "leaveType": {
+         "label": "Leave type",
+         "formName": "leave type",
+         "details": "Leave details",
+         "studyLeave": "Study leave",
+         "annualLeave": "Annual leave"
+      },
+      "trainingType": {
+         "label": "Training type",
+         "formName": "training type"
+      },
+      "educationLevel": {
+         "label": "Education level",
+         "list": "Education levels",
+         "field": "Education level",
+         "formName": "education level"
+      },
+      "educationCert": {
+         "label": "Qualification",
+         "list": "Qualifications",
+         "formName": "qualification"
+      },
+      "educationBranch": {
+         "label": "Field of study",
+         "list": "Fields of study",
+         "formName": "field of study"
+      },
+      "educationInstitution": {
+         "label": "Educational institution",
+         "list": "Educational institutions",
+         "formName": "educational institution"
+      },
+      "reportTopic": {
+         "label": "Further-study report topic",
+         "field": "Report topic",
+         "formName": "report topic"
+      },
+      "impactFactor": {
+         "label": "Journal database level",
+         "list": "Journal database levels",
+         "formName": "journal database level"
+      },
+      "textbookImpactFactor": {
+         "label": "Book database level",
+         "list": "Book database levels",
+         "formName": "book database level"
+      },
+      "inventionType": {
+         "label": "Invention type",
+         "list": "Invention types",
+         "formName": "invention type"
+      }
+   }
+}

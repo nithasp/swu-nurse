@@ -1,38 +1,18 @@
 import { TRAINING_PAYMENT_TYPES } from '../constants/masterTypes';
 import { withTransaction } from '../database';
-import { SubResourceRepository } from '../repositories/subResource.repository';
-import { UserRepository } from '../repositories/user.repository';
-import { Row } from '../types/database.types';
+import { Row, SqlCondition } from '../types/database.types';
 import { FileChange } from '../types/file.types';
-import { MasterItem } from '../types/master.types';
 import { Page, Paging } from '../types/pagination.types';
+import { SubResourceConfig, SubResourceNames, SubResourceServiceDeps } from '../types/subResource.types';
 import { notFound } from '../utils/errors';
 import { idOrNull, numberOr } from '../utils/rows';
-import { FileService } from './file.service';
-import { MasterService } from './master.service';
 
-type Names = Map<number, MasterItem>;
-
-export interface SubResourceConfig {
-  repo: SubResourceRepository;
-  label: string;
-  entityType: string | null;
-  listKey: string;
-  decorate: (row: Row, names: Names) => Row;
-}
-
-interface Deps {
-  users: UserRepository;
-  master: MasterService;
-  files: FileService;
-}
-
-const nameOf = (names: Names, id: unknown): string | null => {
+const nameOf = (names: SubResourceNames, id: unknown): string | null => {
   const key = idOrNull(id);
   return key ? (names.get(key)?.nameTh ?? null) : null;
 };
 
-export const composeAddress = (row: Row, names: Names): string => {
+export const composeAddress = (row: Row, names: SubResourceNames): string => {
   const parts: string[] = [];
   const push = (label: string, value: unknown) => {
     const text = String(value ?? '').trim();
@@ -53,7 +33,10 @@ export const composeAddress = (row: Row, names: Names): string => {
   return parts.join(' ');
 };
 
-export function createSubResourceService(config: SubResourceConfig, { users, master, files }: Deps) {
+export function createSubResourceService(
+  config: SubResourceConfig,
+  { users, master, files }: SubResourceServiceDeps,
+) {
   async function decorateAll(rows: Row[]): Promise<Row[]> {
     const names = await master.names();
     return rows.map((row) => ({ ...row, ...config.decorate(row, names) }));
@@ -71,11 +54,7 @@ export function createSubResourceService(config: SubResourceConfig, { users, mas
   return {
     listKey: config.listKey,
 
-    async list(
-      userId: number,
-      paging: Paging,
-      condition?: { sql: string; params: unknown[] },
-    ): Promise<Page<Row>> {
+    async list(userId: number, paging: Paging, condition?: SqlCondition): Promise<Page<Row>> {
       await requireUser(userId);
       const page = condition
         ? await config.repo.listWhere(
@@ -127,11 +106,11 @@ export function createSubResourceService(config: SubResourceConfig, { users, mas
 export type SubResourceService = ReturnType<typeof createSubResourceService>;
 
 export const decorators = {
-  address: (row: Row, names: Names): Row => ({
+  address: (row: Row, names: SubResourceNames): Row => ({
     addressType: nameOf(names, row.addressTypeId) ?? '-',
     address: composeAddress(row, names) || '-',
   }),
-  currency: (row: Row, names: Names): Row => ({
+  currency: (row: Row, names: SubResourceNames): Row => ({
     currencyNo: nameOf(names, row.currencyId) ?? row.currencyNumber ?? '-',
     currency: nameOf(names, row.currencyId),
     budgetType: nameOf(names, row.budgetTypeId),
@@ -141,7 +120,7 @@ export const decorators = {
     division: nameOf(names, row.divisionId) ?? '-',
     academicPosition: nameOf(names, row.academicPositionId),
   }),
-  education: (row: Row, names: Names): Row => ({
+  education: (row: Row, names: SubResourceNames): Row => ({
     educationYear: nameOf(names, row.educationYearId) ?? '-',
     educationLevel: nameOf(names, row.educationLevelId) ?? '-',
     educationCertification: nameOf(names, row.educationCertificationId) ?? '-',
@@ -150,7 +129,7 @@ export const decorators = {
     yearFinishEducation: nameOf(names, row.yearFinishEducationId),
     country: nameOf(names, row.countryId),
   }),
-  educationAdditional: (row: Row, names: Names): Row => ({
+  educationAdditional: (row: Row, names: SubResourceNames): Row => ({
     educationYear: nameOf(names, row.educationYearId) ?? '-',
     educationLevel: nameOf(names, row.educationLevelId) ?? '-',
     educationCertifiation: nameOf(names, row.educationCertificationId) ?? '-',
@@ -158,16 +137,16 @@ export const decorators = {
     educationInstitution: nameOf(names, row.educationInstitutionId) ?? '-',
     leaveType: nameOf(names, row.leaveTypeId),
   }),
-  educationAdditionalProgress: (row: Row, names: Names): Row => ({
+  educationAdditionalProgress: (row: Row, names: SubResourceNames): Row => ({
     reportTopic: nameOf(names, row.reportTopicId) ?? '-',
   }),
-  contract: (row: Row, names: Names): Row => ({
+  contract: (row: Row, names: SubResourceNames): Row => ({
     contractType: nameOf(names, row.contractTypeId),
   }),
-  leave: (row: Row, names: Names): Row => ({
+  leave: (row: Row, names: SubResourceNames): Row => ({
     leaveType: nameOf(names, row.leaveTypeId) ?? '-',
   }),
-  training: (row: Row, names: Names): Row => ({
+  training: (row: Row, names: SubResourceNames): Row => ({
     educationYear: nameOf(names, row.educationYearId) ?? '-',
     trainingType: nameOf(names, row.trainingTypeId),
     trainingPaymentTypeId: numberOr(row.trainingPaymentTypeId, 2),

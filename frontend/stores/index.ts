@@ -1,3 +1,5 @@
+import type { ProfileInput } from "~/models/profile";
+
 export const useProfileStore = defineStore("profile", () => {
    const profileUser = ref({
       firstname: "",
@@ -7,7 +9,7 @@ export const useProfileStore = defineStore("profile", () => {
       roleName: "",
       isDemo: false,
    });
-   const setProfile = (data: { firstname?: string; lastname?: string; email?: string; selectedRoleId?: number; roleName?: string; isDemo?: boolean }) => {
+   const setProfile = (data: ProfileInput) => {
       const { firstname, lastname, email, selectedRoleId, roleName, isDemo } = data || {};
       profileUser.value.firstname = firstname || "";
       profileUser.value.lastname = lastname || "";

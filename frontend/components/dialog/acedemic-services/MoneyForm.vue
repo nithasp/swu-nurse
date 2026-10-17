@@ -2,7 +2,7 @@
    <form v-if="!isFormLoading" class="grid grid-cols-1 tablet:grid-cols-none justify-center gap-y-3 tablet:gap-2">
       <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right mt-2">
-            <span>ระยะเวลาในการดำเนินงานโครงการ</span>
+            <span>{{ $t("academicServices.form.duration") }}</span>
             <span class="text-red-500">&nbsp;*</span>
             <span>&nbsp;:</span>
          </div>
@@ -10,7 +10,7 @@
             <Datepicker
                v-model="form.dateStart"
                inputId="dateStart"
-               placeholder="วัน/เดือน/ปี"
+               :placeholder="$t('common.datePlaceholder')"
                inputHeight="h-[38px]"
                class="w-full tablet:w-auto"
                :requireInput="{ showMessage: validator.dateStart?.showMessage, message: validator.dateStart?.message }"
@@ -21,7 +21,7 @@
             <Datepicker
                v-model="form.dateEnd"
                inputId="dateEnd"
-               placeholder="วัน/เดือน/ปี"
+               :placeholder="$t('common.datePlaceholder')"
                inputHeight="h-[38px]"
                class="w-full tablet:w-auto"
                :requireInput="{ showMessage: validator.dateEnd?.showMessage, message: validator.dateEnd?.message }"
@@ -34,7 +34,7 @@
 
       <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right mt-0">
-            <span>ปีงบประมาณ</span>
+            <span>{{ $t("year.budget") }}</span>
             <span>&nbsp;:</span>
          </div>
 
@@ -43,7 +43,7 @@
 
       <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right mt-0">
-            <span>ปีการศึกษา</span>
+            <span>{{ $t("year.education") }}</span>
             <span>&nbsp;:</span>
          </div>
          <Input class="flex flex-col tablet:w-[182px]" heightClass="h-[38px]" disabled :value="educationYear" />
@@ -52,7 +52,7 @@
       <div class="grid items-center tablet:items-start tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="flex items-center gap-1 tablet:justify-end">
             <div class="text-sm tablet:text-right mt-2">
-               <span>ครั้งที่</span>
+               <span>{{ $t("academicServices.form.round") }}</span>
                <span>&nbsp;:</span>
             </div>
             <ButtonAddIcon v-if="actionMode !== 'view'" class="mt-1 block tablet:hidden" @click="addRound" />
@@ -64,7 +64,7 @@
                type="number"
                class="flex flex-col tablet:w-[182px]"
                heightClass="h-[38px]"
-               placeholder="ครั้งที่"
+               :placeholder="$t('academicServices.form.round')"
                :requireInput="{ showMessage: validatorRound.no?.showMessage, message: validatorRound.no?.message }"
                @change="(event) => clearRequireOnChange(validatorRound, { value: event.target.value, key: 'no' })"
                :disabled="actionMode === 'view'"
@@ -73,7 +73,7 @@
                <Datepicker
                   v-model="form.roundTemp.dateStart"
                   inputId="roundDateStart"
-                  placeholder="วัน/เดือน/ปี"
+                  :placeholder="$t('common.datePlaceholder')"
                   inputHeight="h-[38px]"
                   class="w-full m-[8px_0] tablet:w-[143px] tablet:m-0"
                   :requireInput="{ showMessage: validatorRound.dateStart?.showMessage, message: validatorRound.dateStart?.message }"
@@ -83,7 +83,7 @@
                <Datepicker
                   v-model="form.roundTemp.dateEnd"
                   inputId="roundDateEnd"
-                  placeholder="วัน/เดือน/ปี"
+                  :placeholder="$t('common.datePlaceholder')"
                   inputHeight="h-[38px]"
                   class="w-full tablet:w-[143px]"
                   :requireInput="{ showMessage: validatorRound.dateEnd?.showMessage, message: validatorRound.dateEnd?.message }"
@@ -105,8 +105,8 @@
                type="number"
                class="flex flex-col tablet:w-[182px]"
                heightClass="h-[38px]"
-               placeholder="ครั้งที่"
-               :requireInput="{ showMessage: !round.no, message: 'กรอกข้อมูลไม่ครบถ้วน' }"
+               :placeholder="$t('academicServices.form.round')"
+               :requireInput="{ showMessage: !round.no, message: 'validation.incomplete' }"
                :disabled="actionMode === 'view'"
             />
 
@@ -114,21 +114,21 @@
                <Datepicker
                   v-model="round.dateStart"
                   :inputId="`roundTempDateStart-${index}`"
-                  placeholder="วัน/เดือน/ปี"
+                  :placeholder="$t('common.datePlaceholder')"
                   inputHeight="h-[38px]"
                   class="w-full tablet:w-[143px] m-[8px_0] tablet:m-0"
-                  :requireInput="{ showMessage: !round.dateStart, message: 'กรอกข้อมูลไม่ครบถ้วน' }"
+                  :requireInput="{ showMessage: !round.dateStart, message: 'validation.incomplete' }"
                   :disabled="actionMode === 'view'"
                />
                <span class="mx-2 mt-2 hidden tablet:block">-</span>
                <Datepicker
                   v-model="round.dateEnd"
                   :inputId="`roundTempDateEnd-${index}`"
-                  placeholder="วัน/เดือน/ปี"
+                  :placeholder="$t('common.datePlaceholder')"
                   inputHeight="h-[38px]"
                   class="w-full tablet:w-[143px]"
                   :minDate="round.dateStart"
-                  :requireInput="{ showMessage: !round.dateEnd, message: 'กรอกข้อมูลไม่ครบถ้วน' }"
+                  :requireInput="{ showMessage: !round.dateEnd, message: 'validation.incomplete' }"
                   :disabled="actionMode === 'view'"
                />
             </div>
@@ -138,13 +138,13 @@
 
       <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right mt-3">
-            <span>ชื่อโครงการ</span>
+            <span>{{ $t("academicServices.projectName") }}</span>
             <span class="text-red-500" v-if="actionMode !== 'view'">&nbsp;*</span>
             <span>&nbsp;:</span>
          </div>
          <Textarea
             v-model="form.name"
-            placeholder="รายละเอียด"
+            :placeholder="$t('common.details')"
             rows="3"
             class="tablet:w-[428px]"
             :requireInput="{ showMessage: validator.name?.showMessage, message: validator.name?.message }"
@@ -156,7 +156,7 @@
       <div class="grid items-center tablet:items-start tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1 mb-0 tablet:mb-0">
          <div class="flex items-center gap-2 tablet:justify-end">
             <div class="text-sm tablet:text-right mt-2">
-               <span>กลุ่มเป้าหมาย</span>
+               <span>{{ $t("academicServices.form.targetGroup") }}</span>
                <span>&nbsp;:</span>
             </div>
             <ButtonAddIcon v-if="actionMode !== 'view'" class="mt-1 block tablet:hidden" @click="addTarget('add')" />
@@ -167,12 +167,12 @@
                v-model="form.targetsTemp.name"
                class="flex flex-col tablet:w-[180px]"
                heightClass="h-[38px]"
-               placeholder="กลุ่มเป้าหมาย"
+               :placeholder="$t('academicServices.form.targetGroup')"
                :disabled="actionMode === 'view'"
             />
             <div class="flex mt-1 tablet:mt-2">
                <div>
-                  <span class="text-sm">จำนวนผู้เข้าร่วม&nbsp;(คน)</span>
+                  <span class="text-sm">{{ $t("academicServices.form.participants") }}</span>
                   <span>&nbsp;:</span>
                </div>
             </div>
@@ -182,7 +182,7 @@
                type="number"
                class="flex flex-col w-full tablet:w-[161px]"
                heightClass="h-[38px]"
-               placeholder="จำนวน"
+               :placeholder="$t('academicServices.form.amount')"
                :disabled="actionMode === 'view'"
             />
             <ButtonAddIcon v-if="actionMode !== 'view'" class="mt-1 hidden tablet:block" @click="addTarget('add')" />
@@ -203,12 +203,12 @@
                v-model="target.name"
                class="flex flex-col tablet:w-[180px]"
                heightClass="h-[38px]"
-               placeholder="กลุ่มเป้าหมาย"
+               :placeholder="$t('academicServices.form.targetGroup')"
                :disabled="actionMode === 'view'"
             />
             <div class="flex">
                <div class="mt-2">
-                  <span class="text-sm">จำนวนผู้เข้าร่วม&nbsp;(คน)</span>
+                  <span class="text-sm">{{ $t("academicServices.form.participants") }}</span>
                   <span>&nbsp;:</span>
                </div>
             </div>
@@ -217,8 +217,8 @@
                type="number"
                class="flex flex-col w-full tablet:w-[161px]"
                heightClass="h-[38px]"
-               placeholder="จำนวน"
-               :requireInput="{ showMessage: !target.count, message: 'กรอกข้อมูลไม่ครบถ้วน' }"
+               :placeholder="$t('academicServices.form.amount')"
+               :requireInput="{ showMessage: !target.count, message: 'validation.incomplete' }"
                :disabled="actionMode === 'view'"
             />
             <ButtonMinusIcon v-if="actionMode !== 'view'" class="mt-1 hidden tablet:block" @click="setDialogDeleteTarget(true, index)" />
@@ -227,14 +227,14 @@
 
       <div class="grid gap-x-3 gap-y-1 mt-4 tablet:grid-cols-[220px_1fr] tablet:mt-0">
          <div class="text-sm tablet:text-right tablet:mt-2">
-            <span>สถานที่จัดโครงการ</span>
+            <span>{{ $t("academicServices.form.venue") }}</span>
             <span class="text-red-500" v-if="actionMode !== 'view'">&nbsp;*</span>
             <span>&nbsp;:</span>
          </div>
          <div>
             <Input
                v-model="form.location"
-               placeholder="สถานที่จัดโครงการ"
+               :placeholder="$t('academicServices.form.venue')"
                class="flex flex-col tablet:w-[428px]"
                heightClass="h-[38px]"
                :requireInput="{ showMessage: validator.location?.showMessage, message: validator.location?.message }"
@@ -246,11 +246,11 @@
                   <USelectMenu
                      v-model="form.provinceId"
                      :options="provinceCurrentAddressList"
-                     placeholder="จังหวัด"
+                     :placeholder="$t('address.province')"
                      value-attribute="id"
                      option-attribute="name"
                      searchable
-                     searchable-placeholder="จังหวัด"
+                     :searchable-placeholder="$t('address.province')"
                      :search-attributes="['name']"
                      :disabled="actionMode === 'view'"
                      :ui="{
@@ -278,7 +278,7 @@
                   >
                   </USelectMenu>
                   <div class="flex items-center mt-2" v-if="validator.provinceId?.showMessage">
-                     <label class="text-error-500 text-sm">{{ validator.provinceId?.message }}</label>
+                     <label class="text-error-500 text-sm">{{ validator.provinceId?.message && $t(validator.provinceId.message) }}</label>
                   </div>
                </div>
 
@@ -286,11 +286,11 @@
                   <USelectMenu
                      v-model="form.districtId"
                      :options="districtCurrentAddressList"
-                     placeholder="อำเภอ/เขต"
+                     :placeholder="$t('address.district')"
                      value-attribute="id"
                      option-attribute="name"
                      searchable
-                     searchable-placeholder="อำเภอ/เขต"
+                     :searchable-placeholder="$t('address.district')"
                      :search-attributes="['name']"
                      :disabled="actionMode === 'view'"
                      :ui="{
@@ -317,7 +317,7 @@
                   >
                   </USelectMenu>
                   <div class="flex items-center mt-2" v-if="validator.districtId?.showMessage">
-                     <label class="text-error-500 text-sm">{{ validator.districtId?.message }}</label>
+                     <label class="text-error-500 text-sm">{{ validator.districtId?.message && $t(validator.districtId.message) }}</label>
                   </div>
                </div>
 
@@ -325,11 +325,11 @@
                   <USelectMenu
                      v-model="form.subDistrictId"
                      :options="subDistrictCurrentAddressList"
-                     placeholder="ตำบล/แขวง"
+                     :placeholder="$t('address.subDistrict')"
                      value-attribute="id"
                      option-attribute="name"
                      searchable
-                     searchable-placeholder="ตำบล/แขวง"
+                     :searchable-placeholder="$t('address.subDistrict')"
                      :search-attributes="['name']"
                      :disabled="actionMode === 'view'"
                      :ui="{
@@ -356,7 +356,7 @@
                   >
                   </USelectMenu>
                   <div class="flex items-center mt-2" v-if="validator.subDistrictId?.showMessage">
-                     <label class="text-error-500 text-sm">{{ validator.subDistrictId?.message }}</label>
+                     <label class="text-error-500 text-sm">{{ validator.subDistrictId?.message && $t(validator.subDistrictId.message) }}</label>
                   </div>
                </div>
             </div>
@@ -365,7 +365,7 @@
 
       <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right mt-2">
-            <span>หัวหน้าโครงการ</span>
+            <span>{{ $t("academicServices.form.projectLeader") }}</span>
             <span class="text-red-500" v-if="actionMode !== 'view'">&nbsp;*</span>
             <span>&nbsp;:</span>
          </div>
@@ -375,8 +375,8 @@
             :options="personnelShortList"
             attributeValue="id"
             attributeOption="fullname"
-            placeholder="หัวหน้าโครงการ"
-            searchablePlaceholder="ค้นหาแหล่งทุน"
+            :placeholder="$t('academicServices.form.projectLeader')"
+            :searchablePlaceholder="$t('academicServices.form.searchFunding')"
             :requireInput="{ showMessage: validator.ownerId?.showMessage, message: validator.ownerId?.message }"
             :disabled="actionMode === 'view'"
          />
@@ -384,7 +384,7 @@
 
       <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right">
-            <span>งบประมาณที่ได้รับ</span>
+            <span>{{ $t("academicServices.form.budgetReceived") }}</span>
             <span>&nbsp;:</span>
          </div>
          <input
@@ -397,7 +397,7 @@
                   ['e', 'E', '+', '-'].includes(evt.key) && evt.preventDefault();
                }
             "
-            placeholder="งบประมาณที่ได้รับ"
+            :placeholder="$t('academicServices.form.budgetReceived')"
             :disabled="actionMode === 'view'"
             class="leading-[3] placeholder:text-gray-100 placeholder:h-full placeholder:text-sm rounded-lg px-[14px] w-full border border-gray-100 focus:outline-none focus:border-primary-50 disabled:bg-gray-100 disabled:opacity-75 disabled:cursor-not-allowed text-sm flex flex-col h-[38px] tablet:w-[428px]"
          />
@@ -405,7 +405,7 @@
 
       <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right">
-            <span>งบประมาณที่ใช้ไป</span>
+            <span>{{ $t("academicServices.form.budgetSpent") }}</span>
             <span>&nbsp;:</span>
          </div>
          <input
@@ -418,7 +418,7 @@
                   ['e', 'E', '+', '-'].includes(evt.key) && evt.preventDefault();
                }
             "
-            placeholder="งบประมาณที่ใช้ไป"
+            :placeholder="$t('academicServices.form.budgetSpent')"
             :disabled="actionMode === 'view'"
             class="leading-[3] placeholder:text-gray-100 placeholder:h-full placeholder:text-sm rounded-lg px-[14px] w-full border border-gray-100 focus:outline-none focus:border-primary-50 disabled:bg-gray-100 disabled:opacity-75 disabled:cursor-not-allowed text-sm flex flex-col h-[38px] tablet:w-[428px]"
          />
@@ -426,73 +426,73 @@
 
       <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right tablet:mt-2">
-            <span>หลักการและเหตุผล</span>
+            <span>{{ $t("academicServices.form.rationale") }}</span>
             <span>&nbsp;:</span>
          </div>
-         <Textarea v-model="form.reason" placeholder="รายละเอียด" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
+         <Textarea v-model="form.reason" :placeholder="$t('common.details')" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
       </div>
 
       <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right tablet:mt-2">
-            <span>วัตถุประสงค์โครงการ</span>
+            <span>{{ $t("academicServices.form.objectives") }}</span>
             <span>&nbsp;:</span>
          </div>
-         <Textarea v-model="form.objective" placeholder="รายละเอียด" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
+         <Textarea v-model="form.objective" :placeholder="$t('common.details')" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
       </div>
 
       <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right tablet:mt-3">
-            <span>ประโยชน์ที่ได้รับ</span>
+            <span>{{ $t("academicServices.form.benefits") }}</span>
             <span>&nbsp;:</span>
          </div>
-         <Textarea v-model="form.benefit" placeholder="รายละเอียด" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
+         <Textarea v-model="form.benefit" :placeholder="$t('common.details')" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
       </div>
 
       <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right tablet:mt-3">
-            <span>แนวทางในการปรับปรุง</span>
+            <span>{{ $t("academicServices.form.improvements") }}</span>
             <span>&nbsp;:</span>
          </div>
-         <Textarea v-model="form.suggestion" placeholder="รายละเอียด" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
+         <Textarea v-model="form.suggestion" :placeholder="$t('common.details')" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
       </div>
 
       <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right tablet:mt-3">
-            <span>ความพึงพอใจ</span>
+            <span>{{ $t("academicServices.form.satisfaction") }}</span>
             <span>&nbsp;:</span>
          </div>
-         <Textarea v-model="form.satisfaction" placeholder="รายละเอียด" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
+         <Textarea v-model="form.satisfaction" :placeholder="$t('common.details')" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
       </div>
 
       <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right tablet:mt-3">
-            <span>การบูรณาการเรียนการสอน</span>
+            <span>{{ $t("academicServices.form.teachingIntegration") }}</span>
             <span>&nbsp;:</span>
          </div>
-         <Textarea v-model="form.teachingIntegration" placeholder="รายละเอียด" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
+         <Textarea v-model="form.teachingIntegration" :placeholder="$t('common.details')" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
       </div>
 
       <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right tablet:mt-3">
-            <span>การบูรณาการทำนุบำรุงศิลปวัฒนธรรม</span>
+            <span>{{ $t("academicServices.form.cultureIntegration") }}</span>
             <span>&nbsp;:</span>
          </div>
-         <Textarea v-model="form.cultureIntegration" placeholder="รายละเอียด" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
+         <Textarea v-model="form.cultureIntegration" :placeholder="$t('common.details')" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
       </div>
 
       <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
          <div class="text-sm tablet:text-right tablet:mt-3">
-            <span>การบูรณาการงานวิจัย</span>
+            <span>{{ $t("academicServices.form.researchIntegration") }}</span>
             <span>&nbsp;:</span>
          </div>
-         <Textarea v-model="form.researchIntegration" placeholder="รายละเอียด" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
+         <Textarea v-model="form.researchIntegration" :placeholder="$t('common.details')" rows="3" class="text-sm tablet:w-[428px]" :disabled="actionMode === 'view'" />
       </div>
 
       <div
          v-if="(props.actionMode === 'create' || props.actionMode === 'edit') && form.summaryFiles.length < 3"
          class="grid grid-cols-1 gap-2 tablet:grid-cols-[224px_1fr]"
       >
-         <p class="text-sm text-[#333] tablet:text-right tablet:mt-2.5">สรุปผลโครงการ&nbsp;:</p>
+         <p class="text-sm text-[#333] tablet:text-right tablet:mt-2.5">{{ $t("academicServices.form.summary") }} :</p>
          <div class="tablet:whitespace-nowrap">
             <ButtonChooseFile :action="selectFile" />
             <input type="file" accept=".xlsx, .docx, .pdf" id="input_file_money_form" multiple class="hidden" @change="changeFile" />
@@ -507,7 +507,7 @@
          :class="[props.actionMode === 'view' && form.summaryFiles.length === 0 ? 'hidden' : 'grid', 'grid-cols-1 gap-2 tablet:grid-cols-[224px_1fr]']"
       >
          <div>
-            <p v-if="props.actionMode === 'view' || form.summaryFiles.length === 3" class="text-sm md:mt-2 md:text-right">สรุปผลโครงการ&nbsp;:</p>
+            <p v-if="props.actionMode === 'view' || form.summaryFiles.length === 3" class="text-sm md:mt-2 md:text-right">{{ $t("academicServices.form.summary") }} :</p>
          </div>
          <div class="space-y-2">
             <div
@@ -538,32 +538,32 @@
    <DialogConfirm
       :isOpen="isOpenConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="handleAcademicServices"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteRound"
       :setDialog="setDialogDeleteTrainingRound"
-      title="ลบข้อมูล"
-      desc="คุณต้องการลบข้อมูลนี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteRecord')"
+      :desc="$t('common.confirmDelete')"
       icon="danger"
       :btnAction="deleteTrainingAlumni"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteTarget"
       :setDialog="setDialogDeleteTarget"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="deleteTarget"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteFile"
       :setDialog="setDialogDeleteFile"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="fnDeleteFile"
    />
@@ -595,6 +595,7 @@ import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchProvinceList, fetchDistrictList, fetchSubdistrictList } = useMasterDataAPI;
 
 const toast = useToast();
+const { t } = useI18n();
 const props = defineProps({
    isOpen: Boolean,
    setDialogAcademicServicesForm: Function,
@@ -642,61 +643,61 @@ const form = ref({
 const validator = ref({
    budgetSourceId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    dateStart: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    dateEnd: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    name: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    targets: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    location: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    subDistrictId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    districtId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    provinceId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    ownerId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
 });
 const validatorRound = ref({
    no: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
       type: "object",
       parentKey: "roundTemp",
    },
    dateStart: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
       type: "object",
       parentKey: "roundTemp",
    },
    dateEnd: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
       type: "object",
       parentKey: "roundTemp",
    },
@@ -704,13 +705,13 @@ const validatorRound = ref({
 // const validatorTargets = ref({
 //    name: {
 //       showMessage: false,
-//       message: "กรอกข้อมูลไม่ครบถ้วน",
+//       message: "validation.incomplete",
 //       type: "object",
 //       parentKey: "targetsTemp",
 //    },
 //    count: {
 //       showMessage: false,
-//       message: "กรอกข้อมูลไม่ครบถ้วน",
+//       message: "validation.incomplete",
 //       type: "object",
 //       parentKey: "targetsTemp",
 //    },
@@ -755,61 +756,61 @@ const resetForm = () => {
    validator.value = {
       budgetSourceId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       dateStart: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       dateEnd: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       name: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       targets: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       location: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       provinceId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       districtId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       subDistrictId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       ownerId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
    };
    validatorRound.value = {
       no: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
          type: "object",
          parentKey: "roundTemp",
       },
       dateStart: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
          type: "object",
          parentKey: "roundTemp",
       },
       dateEnd: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
          type: "object",
          parentKey: "roundTemp",
       },
@@ -817,13 +818,13 @@ const resetForm = () => {
    // validatorTargets.value = {
    //    name: {
    //       showMessage: false,
-   //       message: "กรอกข้อมูลไม่ครบถ้วน",
+   //       message: "validation.incomplete",
    //       type: "object",
    //       parentKey: "targetsTemp",
    //    },
    //    count: {
    //       showMessage: false,
-   //       message: "กรอกข้อมูลไม่ครบถ้วน",
+   //       message: "validation.incomplete",
    //       type: "object",
    //       parentKey: "targetsTemp",
    //    },
@@ -1125,7 +1126,7 @@ const submitForm = () => {
          setDialogConfirm(true);
          messageError.value = "";
       } else {
-         messageError.value = "กรุณากรอกข้อมูลให้ครบถ้วน";
+         messageError.value = t("validation.fillAllPlease");
       }
    }, 100);
 };
@@ -1248,7 +1249,7 @@ const changeFile = async (e) => {
       for (let i = 0; i < e.target.files.length; i++) {
          if (form.value.summaryFiles.length === 3) {
             isLoading.value = false;
-            toast.add({ title: "อัปโหลดได้ 3 ไฟล์เท่านั้น ไฟล์ที่เกินมาจะไม่ถูกอัปโหลด", color: "red" });
+            toast.add({ title: t("message.maxThreeFiles"), color: "red" });
             return;
          }
          const res = await uploadFile(e.target.files[i]);

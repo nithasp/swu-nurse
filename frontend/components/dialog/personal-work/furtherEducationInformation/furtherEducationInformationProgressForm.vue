@@ -13,10 +13,10 @@
             <div class="text-primary-500 text-xl">
                {{
                   openDialogMode === "edit"
-                     ? "แก้ไขรายงานความก้าวหน้าการลาศึกษาต่อ"
+                     ? $t("personalWork.progress.editTitle")
                      : openDialogMode === "create"
-                     ? "เพิ่มรายงานความก้าวหน้าการลาศึกษาต่อ"
-                     : "รายงานความก้าวหน้าการลาศึกษาต่อ"
+                     ? $t("personalWork.progress.createTitle")
+                     : $t("personalWork.columns.progressReport")
                }}
             </div>
          </div>
@@ -25,7 +25,7 @@
             <div class="grid grid-cols-1 justify-center gap-y-2">
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>วันที่รายงาน</span>
+                     <span>{{ $t("personalWork.columns.reportDate") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -33,7 +33,7 @@
                      class="text-sm sm:max-w-[260px]"
                      inputId="dateReported"
                      v-model="form.dateReported"
-                     :placeholder="'วัน/เดือน/ปี'"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      :requireInput="{ showMessage: validator.dateReported?.showMessage, message: validator.dateReported?.message }"
                      :disabled="openDialogMode === 'view'"
@@ -42,14 +42,14 @@
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]"></div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>ปีที่ศึกษาต่อ</span>
+                     <span>{{ $t("personalWork.columns.studyYear") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
                   <Input
                      type="number"
                      v-model="form.educationYearLevel"
-                     placeholder="ปีที่ศึกษาต่อ"
+                     :placeholder="$t('personalWork.columns.studyYear')"
                      class="flex flex-col text-sm sm:max-w-[260px]"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -62,7 +62,7 @@
 
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>หัวข้อรายงาน</span>
+                     <span>{{ $t("personalWork.columns.reportTopic") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -71,11 +71,11 @@
                      <USelectMenu
                         v-model="form.reportTopicId"
                         :options="reportTopicList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         searchable
-                        searchable-placeholder="หัวข้อรายงาน"
+                        :searchable-placeholder="$t('personalWork.columns.reportTopic')"
                         :search-attributes="['name']"
                         :disabled="openDialogMode === 'view'"
                         :ui="{
@@ -96,7 +96,7 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.reportTopicId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.reportTopicId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.reportTopicId?.message && $t(validator.reportTopicId.message) }}</label>
                      </div>
                   </div>
                </div>
@@ -104,13 +104,13 @@
 
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right h-full sm:pt-[13px]">
-                     <span>รายละเอียด</span>
+                     <span>{{ $t("common.details") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                   <Textarea
                      v-model="form.detail"
                      class="text-sm sm:max-w-[260px]"
-                     placeholder="รายละเอียด"
+                     :placeholder="$t('common.details')"
                      :requireInput="{ required: true }"
                      rows="3"
                      :disabled="openDialogMode === 'view'"
@@ -121,7 +121,7 @@
                   v-if="(openDialogMode === 'create' || openDialogMode === 'edit') && form.files.length < 3"
                   class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]"
                >
-                  <p class="text-sm text-[#333] sm:text-right sm:mt-2.5">แนบไฟล์ :</p>
+                  <p class="text-sm text-[#333] sm:text-right sm:mt-2.5">{{ $t("personalWork.attachFiles") }} :</p>
                   <div class="md:whitespace-nowrap">
                      <ButtonChooseFile :action="selectFile" />
                      <input
@@ -139,7 +139,7 @@
                   class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]"
                ></div>
                <div :class="[openDialogMode === 'view' && form.files.length === 0 ? 'hidden' : 'grid', 'grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]']">
-                  <div><p v-if="openDialogMode === 'view' || form.files.length === 3" class="text-sm text-[#333] sm:text-right sm:mt-2.5">แนบไฟล์ :</p></div>
+                  <div><p v-if="openDialogMode === 'view' || form.files.length === 3" class="text-sm text-[#333] sm:text-right sm:mt-2.5">{{ $t("personalWork.attachFiles") }} :</p></div>
                   <div class="space-y-2">
                      <div
                         v-for="(file, index) in form?.files"
@@ -169,16 +169,16 @@
    <DialogConfirm
       :isOpen="isOpenDialogConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="handlePersonnelEducationAdditionalProgress"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteFile"
       :setDialog="setDialogDeleteFile"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="fnDeleteFile"
    />
@@ -200,6 +200,7 @@ import DialogConfirm from "~/components/dialog/confirm";
 import SkeletonForm from "~/components/ui/skeleton/form";
 
 import usePersonnelEducationAdditionalProgressAPI from "~/service/api/personnelEducationAdditionalProgress";
+const { t } = useI18n();
 const { fetchPersonnelEducationAdditionalProgressById, addPersonnelEducationAdditionalProgress, updatePersonnelEducationAdditionalProgress } =
    usePersonnelEducationAdditionalProgressAPI;
 
@@ -230,19 +231,19 @@ const form = ref({
 const validator = ref({
    dateReported: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    educationYearLevel: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    // educationYearId: {
    //    showMessage: false,
-   //    message: "จำเป็นต้องเลือก",
+   //    message: "validation.selectRequired",
    // },
    reportTopicId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
 });
 const resetForm = () => {
@@ -259,19 +260,19 @@ const resetForm = () => {
    validator.value = {
       dateReported: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       educationYearLevel: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       // educationYearId: {
       //    showMessage: false,
-      //    message: "จำเป็นต้องเลือก",
+      //    message: "validation.selectRequired",
       // },
       reportTopicId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
    };
    educationAdditionalIdDefault.value = props?.educationAdditionalIdDefault;
@@ -413,7 +414,7 @@ const changeFile = async (e) => {
       for (let i = 0; i < e.target.files.length; i++) {
          if (form.value.files.length >= 3) {
             isLoading.value = false;
-            toast.add({ title: "อัปโหลดได้ 3 ไฟล์เท่านั้น ไฟล์ที่เกินมาจะไม่ถูกอัปโหลด", color: "red" });
+            toast.add({ title: t("message.maxThreeFiles"), color: "red" });
             return;
          }
          const res = await uploadFile(e.target.files[i]);

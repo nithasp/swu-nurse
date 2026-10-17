@@ -1,0 +1,90 @@
+{
+   "researchWork": {
+      "research": {
+         "title": "งานวิจัย (ภายใน / ภายนอก)",
+         "formName": "งานวิจัย (ภายใน/ภายนอก)",
+         "exportName": "งานวิจัย"
+      },
+      "articles": {
+         "formName": "บทความวิจัย/วิชาการ",
+         "exportName": "บทความวิจัย-วิชาการ",
+         "title": "บทความวิจัย/วิชาการ"
+      },
+      "books": {
+         "formName": "หนังสือ/ตำรา",
+         "exportName": "หนังสือ-ตำรา"
+      },
+      "ip": {
+         "formName": "ทรัพย์สินทางปัญญา",
+         "register": "งานทะเบียน"
+      },
+      "searchCalendarYear": "ค้นหาปีปฏิทิน",
+      "researchOwner": "เจ้าของงานวิจัย",
+      "searchResearchOwner": "ค้นหาเจ้าของงานวิจัย",
+      "journalDatabaseLevel": "ระดับฐานข้อมูลวารสาร",
+      "searchJournalDatabaseLevel": "ค้นหาระดับฐานข้อมูลวารสาร",
+      "articleOwner": "เจ้าของบทความ",
+      "searchArticleOwner": "ค้นหาเจ้าของบทความ",
+      "articleType": "ประเภทบทความ",
+      "searchArticleType": "ค้นหาประเภทบทความ",
+      "bookAuthor": "ผู้แต่งหนังสือ/ตำรา",
+      "searchBookAuthor": "ค้นหาผู้แต่งหนังสือ/ตำรา",
+      "inventionType": "ประเภทสิ่งประดิษฐ์",
+      "searchInventionType": "ค้นหาประเภทสิ่งประดิษฐ์",
+      "columns": {
+         "researchOwnerName": "ชื่อเจ้าของงานวิจัย",
+         "coResearchers": "ผู้ร่วมวิจัย",
+         "fullPaperTitle": "ชื่อบทความวิจัยฉบับสมบูรณ์",
+         "articleOwnerName": "ชื่อเจ้าของบทความ",
+         "coAuthors": "ผู้ร่วมแต่ง",
+         "articleTitle": "ชื่อบทความ",
+         "bookCoAuthors": "ผู้ร่วมแต่งหนังสือ/ตำรา",
+         "bookTitle": "ชื่อหนังสือ/ตำรา",
+         "workOwner": "เจ้าของผลงาน",
+         "coCreators": "ผู้ร่วมผลงาน",
+         "workTitle": "ชื่อผลงาน"
+      },
+      "form": {
+         "researchStartDate": "วันที่เริ่มงานวิจัย",
+         "leaderInfo": "ข้อมูลหัวหน้าโครงการวิจัย",
+         "personnelSource": "บุคลากรภายใน/นอก",
+         "searchLeader": "ค้นหาหัวหน้าโครงการวิจัย",
+         "name": "ชื่อ",
+         "memberInfo": "ข้อมูลผู้ร่วมโครงการวิจัย",
+         "searchMember": "ค้นหาผู้ร่วมโครงการวิจัย",
+         "researchName": "ชื่องานวิจัย",
+         "contractNumber": "เลขที่สัญญา",
+         "contractPeriod": "ระยะเวลาสัญญา",
+         "funding": "แหล่งทุน",
+         "searchFunding": "ค้นหาแหล่งทุน",
+         "funder": "ผู้ให้ทุน",
+         "budgetReceived": "งบประมาณที่ได้รับ",
+         "ethicsCertificate": "หนังสือรับรองของจริยธรรมในมนุษย์",
+         "certificate": "หนังสือรับรอง",
+         "abstract": "บทคัดย่อ",
+         "publisher": "แหล่งตีพิมพ์",
+         "journalImpactFactor": "ระดับฐานข้อมูลวารสารระดับชาติ และนานาชาติ ( Impact factor )",
+         "searchImpactFactor": "ค้นหา Impact factor",
+         "journalWeight": "ค่าน้ำหนักของวารสาร",
+         "reward": "เงินรางวัล / ค่าตีพิมพ์",
+         "articlePublishDate": "วันที่ตีพิมพ์บทความ",
+         "authorInfo": "ข้อมูลผู้แต่งบทความ",
+         "coAuthorInfo": "ข้อมูลผู้ร่วมแต่งบทความ",
+         "article": "บทความ",
+         "bookPublishDate": "วันที่ตีพิมพ์หนังสือ/ตำรา",
+         "bookAuthorInfo": "ข้อมูลผู้แต่งหนังสือ/ตำรา",
+         "bookCoAuthorInfo": "ข้อมูลผู้ร่วมแต่งหนังสือ/ตำรา",
+         "publication": "ISBN/โรงพิมพ์/ปีที่พิมพ์/ครั้งที่/จำนวน",
+         "bookImpactFactor": "ระดับฐานข้อมูลหนังสือ/ตำราระดับชาติ และนานาชาติ (Impact Factor)",
+         "expertInfo": "ข้อมูลผู้ทรงคุณวุฒิ",
+         "fundingSource": "แหล่งเงินทุน",
+         "bookFile": "หนังสือ/ตำรา",
+         "protectionDate": "วันที่ได้รับการคุ้มครอง",
+         "ownerName": "ชื่อเจ้าของผลงาน",
+         "coCreatorNames": "ชื่อผู้ร่วมผลงาน",
+         "applicationNumber": "เลขที่คำขอ",
+         "protectionPeriod": "ระยะเวลาคุ้มครอง",
+         "attachments": "เอกสารแนบประกอบ"
+      }
+   }
+}

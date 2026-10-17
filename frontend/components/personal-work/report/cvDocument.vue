@@ -1,6 +1,6 @@
 <template>
    <div class="bg-primary-500 rounded-t-lg h-[38px] px-4 flex items-center">
-      <h2 class="text-white text-xl">เอกสาร CV</h2>
+      <h2 class="text-white text-xl">{{ $t("personalWork.tabs.cv") }}</h2>
    </div>
    <div class="bg-white px-[26px] py-8">
       <div class="border-dashed border-2 border-primary-50 rounded-[20px] p-4">
@@ -19,7 +19,7 @@
                color="gray"
                variant="solid"
                size="xl"
-               label="ดาวน์โหลด"
+               :label="$t('personalWork.cv.download')"
                block
                class="rounded-lg w-[125px] bg-gray-200 hover:opacity-85 text-sm"
                @click="openNewTab(fileUpload.url)"
@@ -29,19 +29,19 @@
             <input v-bind="getInputProps()" type="file" accept=".pdf, .docx" id="input_file_cv" />
             <img :src="FolderImage" alt="Folder" class="h-[72px] m-auto" />
             <div>
-               <p class="font-sarabun-bold" v-if="isDragActive">วางไฟล์ ..</p>
-               <p v-else class="font-sarabun-bold">ลาก และ วางไฟล์ของคุณที่นี่</p>
-               <p>รองรับไฟล์ : .PDF, .DOCX</p>
+               <p class="font-sarabun-bold" v-if="isDragActive">{{ $t("personalWork.cv.dropFile") }}</p>
+               <p v-else class="font-sarabun-bold">{{ $t("personalWork.cv.dragDrop") }}</p>
+               <p>{{ $t("personalWork.cv.supported") }}</p>
             </div>
-            <UButton color="primary" variant="solid" label="เลือกไฟล์" block class="rounded-lg h-[37px] w-[125px] m-auto" />
+            <UButton color="primary" variant="solid" :label="$t('common.chooseFile')" block class="rounded-lg h-[37px] w-[125px] m-auto" />
          </div>
       </div>
    </div>
    <DialogConfirm
       :isOpen="isOpenDelete"
       :setDialog="setDialogDelete"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="fnDelete"
    />

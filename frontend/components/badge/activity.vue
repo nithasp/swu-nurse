@@ -16,7 +16,7 @@
          ]"
       ></div>
       <label :class="[action == 'add' ? 'text-blue-700' : '', action == 'edit' ? 'text-warning-700' : '', action == 'delete' ? 'text-pink-700' : '', 'text-xs']">{{
-         action == "add" ? $t("add") : action == "edit" ? $t("edit") : $t("delete")
+         action == "add" ? $t("common.add") : action == "edit" ? $t("common.edit") : $t("common.delete")
       }}</label>
    </div>
 </template>

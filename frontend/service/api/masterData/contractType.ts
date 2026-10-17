@@ -1,6 +1,8 @@
+import type { MasterForm, MasterListFilters, MasterUpdateForm } from "~/models/masterData";
+
 export default {
    //ประเภทสัญญา
-   async fetchMasterContractTypeList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchMasterContractTypeList(filters: MasterListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -18,7 +20,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async createContractType(data: { nameTh: string }) {
+   async createContractType(data: MasterForm) {
       const req = {
          nameTh: data.nameTh,
       };
@@ -30,7 +32,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateContractType(data: { id: number; nameTh: string }) {
+   async updateContractType(data: MasterUpdateForm) {
       const req = {
          nameTh: data.nameTh,
       };

@@ -1,5 +1,8 @@
+import type { Paging } from "~/models/common";
+import type { LeaveForm, LeaveUpdateForm } from "~/models/personnel/leave";
+
 export default {
-   async fetchPersonnelLeaveList(personnelId: string, filters: { offset: number; max: number }) {
+   async fetchPersonnelLeaveList(personnelId: string, filters: Paging) {
       const { offset, max } = filters;
       const options = {
          method: "GET",
@@ -14,19 +17,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async addPersonnelLeave(
-      personnelId: string,
-      data: {
-         leaveTypeId: number;
-         leaveRangeType: string;
-         remark: string;
-         dateLeaveStart: string;
-         dateLeaveEnd: string;
-         timeLeaveStart: string;
-         timeLeaveEnd: string;
-         files: any[];
-      }
-   ) {
+   async addPersonnelLeave(personnelId: string, data: LeaveForm) {
       const start =
          data.leaveRangeType == "1"
             ? genTextDate({
@@ -75,21 +66,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updatePersonnelLeave(
-      personnelId: string,
-      data: {
-         id: number;
-         leaveTypeId: number;
-         leaveRangeType: string;
-         remark: string;
-         dateLeaveStart: string;
-         dateLeaveEnd: string;
-         timeLeaveStart: string;
-         timeLeaveEnd: string;
-         files: any[];
-         filesDelete: any[];
-      }
-   ) {
+   async updatePersonnelLeave(personnelId: string, data: LeaveUpdateForm) {
       const start =
          data.leaveRangeType == "1"
             ? genTextDate({

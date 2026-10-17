@@ -2,43 +2,43 @@
    <div class="flex justify-between items-center mb-5 flex-wrap gap-y-3">
       <div class="bg-white rounded-xl px-4 py-2 flex items-center gap-x-2">
          <img :src="ReportIcon" alt="Icon" />
-         <h1 class="text-xl">รายการลา</h1>
+         <h1 class="text-xl">{{ $t("reports.leaveRecords") }}</h1>
       </div>
    </div>
    <div class="bg-white rounded-lg p-4">
       <form class="flex items-end justify-between flex-wrap gap-y-3" @submit="reloadTable">
          <div class="flex items-center gap-3 flex-wrap">
             <div class="w-full sm:w-[280px]">
-               <p class="text-sm mb-1.5 text-gray-400">ค้นหา</p>
-               <Input v-model="filters.keyword" placeholder="ค้นหา" class="flex flex-col w-full text-sm" heightClass="h-[38px]" />
+               <p class="text-sm mb-1.5 text-gray-400">{{ $t("common.search") }}</p>
+               <Input v-model="filters.keyword" :placeholder="$t('common.search')" class="flex flex-col w-full text-sm" heightClass="h-[38px]" />
             </div>
             <div class="w-full sm:w-[165px]">
-               <p class="text-sm mb-1.5 text-gray-400">หน่วยงานทั้งหมด</p>
+               <p class="text-sm mb-1.5 text-gray-400">{{ $t("reports.allDepartments") }}</p>
                <SelectMulti
                   :options="agencyList"
                   v-model="filters.agencies"
                   optionAttribute="name"
-                  searchablePlaceholder="ค้นหาหน่วยงานทั้งหมด"
-                  labelDefalut="ทั้งหมด"
+                  :searchablePlaceholder="$t('reports.searchAllDepartments')"
+                  :labelDefalut="$t('common.all')"
                />
             </div>
             <div class="w-full sm:w-[165px]">
-               <p class="text-sm mb-1.5 text-gray-400">ประเภทการลา</p>
+               <p class="text-sm mb-1.5 text-gray-400">{{ $t("reports.leaveType") }}</p>
                <SelectMulti
                   :options="leaveTypeList"
                   v-model="filters.leaveType"
                   optionAttribute="name"
-                  searchablePlaceholder="ค้นหาประเภทการลา"
-                  labelDefalut="ทั้งหมด"
+                  :searchablePlaceholder="$t('reports.searchLeaveType')"
+                  :labelDefalut="$t('common.all')"
                />
             </div>
             <div class="w-full sm:w-[165px]">
-               <p class="text-sm mb-1.5 text-gray-400">ลาช่วงวันที่</p>
-               <Datepicker inputId="dateA" v-model="filters.dateStart" placeholder="วัน/เดือน/ปี" inputHeight="h-[38px]" class="w-full tablet:w-auto" />
+               <p class="text-sm mb-1.5 text-gray-400">{{ $t("reports.leaveDateRange") }}</p>
+               <Datepicker inputId="dateA" v-model="filters.dateStart" :placeholder="$t('common.datePlaceholder')" inputHeight="h-[38px]" class="w-full tablet:w-auto" />
             </div>
             <div class="w-full sm:w-[165px]">
-               <p class="text-sm mb-1.5 text-gray-400">ถึง</p>
-               <Datepicker inputId="dateB" v-model="filters.dateEnd" placeholder="วัน/เดือน/ปี" inputHeight="h-[38px]" class="w-full tablet:w-auto" />
+               <p class="text-sm mb-1.5 text-gray-400">{{ $t("common.to") }}</p>
+               <Datepicker inputId="dateB" v-model="filters.dateEnd" :placeholder="$t('common.datePlaceholder')" inputHeight="h-[38px]" class="w-full tablet:w-auto" />
             </div>
          </div>
          <div class="flex gap-3">
@@ -52,7 +52,7 @@
          <div class="flex justify-between items-center mb-4 flex-wrap gap-3">
             <div class="flex gap-3 items-center">
                <SelectShowList :setShowList="setShowList" />
-               <p class="text-gray-400 text-sm">{{ formatCurrency(total) }} รายการ</p>
+               <p class="text-gray-400 text-sm">{{ $t("common.itemCount", { count: formatCurrency(total) }) }}</p>
             </div>
             <div class="flex items-center gap-3 flex-wrap">
                <ButtonExport />
@@ -82,24 +82,24 @@
                size: 'xs',
             }"
             :columns="[
-               { key: 'order', label: 'ลำดับ', class: 'min-w-[65px] text-center' },
-               { key: 'nameTh', label: 'ชื่อ-นามสกุล (ไทย)', class: 'min-w-[180px]' },
-               { key: 'nameEn', label: 'ชื่อ-นามสกุล (อังกฤษ)', class: 'min-w-[180px]' },
-               { key: 'workStartDate', label: 'วันที่เริ่มงาน', class: 'min-w-[120px]' },
-               { key: 'start', label: 'วันที่ลา', class: 'min-w-[180px]' },
-               { key: 'amount', label: 'จำนวนวัน/ชั่วโมงลา', class: 'min-w-[150px]' },
-               { key: 'leaveType', label: 'ประเภทการลา', class: 'min-w-[150px]' },
-               { key: 'agency', label: 'หน่วยงาน', class: 'min-w-[200px]' },
+               { key: 'order', label: $t('common.order'), class: 'min-w-[65px] text-center' },
+               { key: 'nameTh', label: $t('common.fullNameThai'), class: 'min-w-[180px]' },
+               { key: 'nameEn', label: $t('common.fullNameEnglish'), class: 'min-w-[180px]' },
+               { key: 'workStartDate', label: $t('reports.workStartDate'), class: 'min-w-[120px]' },
+               { key: 'start', label: $t('reports.leaveDate'), class: 'min-w-[180px]' },
+               { key: 'amount', label: $t('reports.leaveAmount'), class: 'min-w-[150px]' },
+               { key: 'leaveType', label: $t('reports.leaveType'), class: 'min-w-[150px]' },
+               { key: 'agency', label: $t('reports.department'), class: 'min-w-[200px]' },
             ]"
             :loading="isLoading"
-            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: 'กำลังโหลด...' }"
-            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: 'ไม่มีข้อมูล' }"
+            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: $t('common.loading') }"
+            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: $t('common.noData') }"
             :progress="{ color: 'primary', animation: 'carousel' }"
             :rows="tableData"
          >
             <template #trainingStatistics-header="{ row }">
                <div class="text-center">
-                  <p class="text-xs font-sarabun-bold mb-1">สถิติการฝึกอบรม</p>
+                  <p class="text-xs font-sarabun-bold mb-1">{{ $t("reports.trainingStats") }}</p>
                   <div class="flex justify-around">
                      <p class="text-xs font-sarabun-bold" v-for="val in summary" :key="val.year">{{ val.year }}</p>
                   </div>
@@ -239,6 +239,8 @@ const clearPage = () => {
 };
 
 const summary = ref([]);
+useLocaleRefresh(() => getListTable());
+
 const getListTable = async () => {
    const res = await fetchPersonnelLeaveReport(filters.value);
    console.log(res);

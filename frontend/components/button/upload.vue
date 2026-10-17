@@ -2,7 +2,7 @@
   <UButton
     color="white"
     variant="solid"
-    label="เลือกไฟล์"
+    :label="$t('common.chooseFile')"
     block
     class="rounded-lg w-full h-10 border border-gray-100 text-base sm:w-[140px] "
     @click="action"

@@ -1,6 +1,8 @@
+import type { MasterForm, MasterListFilters, MasterUpdateForm } from "~/models/masterData";
+
 export default {
    //หัวข้อรายงานการศึกษาต่อ
-   async fetchMasterReportTopicList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchMasterReportTopicList(filters: MasterListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -18,7 +20,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async createReportTopic(data: { nameTh: string }) {
+   async createReportTopic(data: MasterForm) {
       const req = {
          nameTh: data.nameTh,
       };
@@ -30,7 +32,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateReportTopic(data: { id: number; nameTh: string }) {
+   async updateReportTopic(data: MasterUpdateForm) {
       const req = {
          nameTh: data.nameTh,
       };

@@ -1,5 +1,7 @@
 import { Response } from 'express';
+import { prefersEnglish, translateData, translateMessage } from '../i18n';
 import { ErrorCode } from '../types/error.types';
+import { Envelope } from '../types/response.types';
 
 export const SUCCESS_CODE = 20000;
 
@@ -20,22 +22,20 @@ const ERROR_CODES: Record<ErrorCode, number> = {
   internal_error: 50000,
 };
 
-export interface Envelope<T> {
-  code: number;
-  message: string;
-  responseObject: T;
-}
-
 export function envelope<T>(responseObject: T, message = 'สำเร็จ'): Envelope<T> {
   return { code: SUCCESS_CODE, message, responseObject };
 }
 
 export function sendSuccess<T>(res: Response, responseObject: T, message = 'สำเร็จ', statusCode = 200): void {
-  res.status(statusCode).json(envelope(responseObject, message));
+  const body = prefersEnglish(res.req)
+    ? envelope(translateData(responseObject), translateMessage(message))
+    : envelope(responseObject, message);
+  res.status(statusCode).json(body);
 }
 
 export function sendError(res: Response, statusCode: number, message: string, code: ErrorCode): void {
-  res.status(statusCode).json({ code: ERROR_CODES[code], message, responseObject: null, error: code });
+  const text = prefersEnglish(res.req) ? translateMessage(message) : message;
+  res.status(statusCode).json({ code: ERROR_CODES[code], message: text, responseObject: null, error: code });
 }
 
 export const numericCode = (code: ErrorCode): number => ERROR_CODES[code];

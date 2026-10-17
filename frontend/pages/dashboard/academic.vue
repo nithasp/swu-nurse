@@ -5,7 +5,7 @@
             v-for="tab in tabs"
             :key="`${tab.id}_tab_dashboard`"
             variant="solid"
-            :label="tab.label"
+            :label="$t(tab.label)"
             block
             :class="[page == tab.id ? 'bg-primary-500' : 'bg-gray-100 hover:bg-gray-100 hover:opacity-75 text-[#333]', 'rounded-xl h-12 w-max min-w-[220px] px-8']"
             @click="page = tab.id"
@@ -33,9 +33,9 @@ const { fetchBudgetYearList, fetchEducationYearList, fetchRecordYearList } = use
 const page = ref(1);
 
 const tabs = ref([
-   { id: 1, label: "จำนวน/ร้อยละ การเปรียบเทียบงานบริการวิชาการของอาจารย์แต่ละปี" },
-   { id: 2, label: "การจัดสรรงบประมาณ" },
-   { id: 3, label: "โครงการที่ให้บริการวิชาการแต่ละปี" },
+   { id: 1, label: "dashboard.academic.tabs.comparisonByYear" },
+   { id: 2, label: "dashboard.academic.tabs.budgetAllocation" },
+   { id: 3, label: "dashboard.academic.tabs.yearServiceProjects" },
 ]);
 
 onMounted(() => {

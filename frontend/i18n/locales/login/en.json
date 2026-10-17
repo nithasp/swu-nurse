@@ -1,0 +1,35 @@
+{
+   "login": {
+      "welcomeTo": "Welcome to",
+      "systemName": "Management and Decision Support System \n Faculty of Nursing, Srinakharinwirot University",
+      "username": "Username",
+      "usernamePlaceholder": "Enter your username",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "submit": "Log in",
+      "demo": "Explore the demo without logging in",
+      "noAccount": "Don't have an account?",
+      "register": "Sign up",
+      "demoUnavailable": "The demo is unavailable right now",
+      "firstLogin": {
+         "title": "Please change your password for your first login",
+         "newPassword": "New password",
+         "confirmNewPassword": "Confirm new password"
+      },
+      "registerForm": {
+         "email": "Email",
+         "emailPlaceholder": "Email (used as your username)",
+         "firstname": "First name",
+         "lastname": "Last name",
+         "password": "Password",
+         "passwordPlaceholder": "Password (at least 8 characters)",
+         "confirmPassword": "Confirm password",
+         "failed": "Unable to sign up"
+      },
+      "role": {
+         "title": "Please choose a user role",
+         "label": "User role",
+         "searchPlaceholder": "Search user roles"
+      }
+   }
+}

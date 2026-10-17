@@ -1,4 +1,4 @@
-import { SheetColumn } from '../services/excel.service';
+import { SheetColumn } from '../types/excel.types';
 
 // Column headers of the Excel templates. The same headers are read back by the import routes.
 export const PERSONNEL_TEMPLATE: SheetColumn[] = [

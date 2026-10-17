@@ -5,7 +5,7 @@
             v-for="tab in tabs"
             :key="`${tab.id}_tab_dashboard`"
             variant="solid"
-            :label="tab.label"
+            :label="$t(tab.label)"
             block
             :class="[page == tab.id ? 'bg-primary-500' : 'bg-gray-100 hover:bg-gray-100 hover:opacity-75 text-[#333]', 'rounded-xl h-12 w-max min-w-[220px] px-8']"
             @click="page = tab.id"
@@ -50,10 +50,10 @@ const { fetchBudgetYearList, fetchEducationYearList, fetchRecordYearList } = use
 const page = ref(1);
 
 const tabs = ref([
-   { id: 1, label: "จำนวน/ร้อยละของงานวิจัย" },
-   { id: 2, label: "เปรียบเทียบจำนวนงานวิจัยของอาจารย์แต่ละปี" },
-   { id: 3, label: "เปรียบเทียบจำนวนงานวิจัยในแต่ละสาขาวิชา" },
-   { id: 4, label: "จำนวนทุนที่ได้รับการสนับสนุนจากภายใน/ภายนอกหน่วยงาน" },
+   { id: 1, label: "dashboard.research.tabs.percent" },
+   { id: 2, label: "dashboard.research.tabs.comparisonByYear" },
+   { id: 3, label: "dashboard.research.tabs.comparisonByField" },
+   { id: 4, label: "dashboard.research.tabs.fundingSupport" },
 ]);
 
 const filtersPersonnel = ref({

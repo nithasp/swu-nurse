@@ -1,5 +1,12 @@
+import type {
+   DashboardAcademicBudgetSourceFilters,
+   DashboardAcademicOwnerFilters,
+   DashboardAcademicYearFilters,
+   DashboardPersonnelFilters,
+} from "~/models/dashboard/academic";
+
 export default {
-   async fetchDashboardPersonnelList(filters: { agencyIds: number }) {
+   async fetchDashboardPersonnelList(filters: DashboardPersonnelFilters) {
       const { agencyIds } = filters;
 
       const options = {
@@ -13,7 +20,7 @@ export default {
 
       return await fetchApi(options);
    },
-   async fetchDashboardAcademicOwnerSummary(filters: { ownerIds: any[]; yearType: string; year: string; yearPrevCount: string }) {
+   async fetchDashboardAcademicOwnerSummary(filters: DashboardAcademicOwnerFilters) {
       const { ownerIds, yearType, year, yearPrevCount } = filters;
       const options = {
          method: "GET",
@@ -25,7 +32,7 @@ export default {
       }
       return await fetchApi(options);
    },
-   async fetchDashboardAcademicBudgetsourceSummary(filters: { year: string; yearPrevCount: string }) {
+   async fetchDashboardAcademicBudgetsourceSummary(filters: DashboardAcademicBudgetSourceFilters) {
       const { year, yearPrevCount } = filters;
       const options = {
          method: "GET",
@@ -33,7 +40,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async fetchDashboardAcademicBudgetsourceAmountSummary(filters: { yearType: string; year: string; yearPrevCount: string }) {
+   async fetchDashboardAcademicBudgetsourceAmountSummary(filters: DashboardAcademicYearFilters) {
       const { yearType, year, yearPrevCount } = filters;
       const options = {
          method: "GET",

@@ -16,12 +16,31 @@ const props = defineProps({
    titleShow: Boolean,
    agencyName: String
 });
+const { t } = useI18n();
 
 watch(
    () => props.labels,
    (newValue) => {
+      if (!chart) return;
       chart.data.labels = newValue;
       chart.update();
+   }
+);
+
+watch(
+   () => props.datasets,
+   (newValue) => {
+      if (!chart) return;
+      chart.data.datasets = newValue;
+      chart.update();
+   }
+);
+
+// axis titles are painted by the plugins below, so a language switch needs an explicit redraw
+watch(
+   () => [props.labelX, props.labelY],
+   () => {
+      chart?.update("none");
    }
 );
 
@@ -78,7 +97,7 @@ onMounted(() => {
    };
 
    let delayed;
-   const chart = new Chart(ctx, {
+   chart = new Chart(ctx, {
       type: "bar",
       data: {
          labels: props.labels,
@@ -216,15 +235,15 @@ const getTooltipDetail = (context, tableBody) => {
       case "personal-1": {
          const dataTooltips = [
             {
-               title: "จำนวน :",
+               title: t("chart.count"),
                value: dataset.amount,
             },
             {
-               title: "ตำแหน่งว่าง :",
+               title: t("chart.vacancies"),
                value: dataset.free,
             },
             {
-               title: "คิดเป็นร้อยละ :",
+               title: t("chart.percentage"),
                value: dataset.percent,
             },
          ];
@@ -263,11 +282,11 @@ const getTooltipDetail = (context, tableBody) => {
                title: dataset.label,
             },
             {
-               title: "จำนวน :",
+               title: t("chart.count"),
                value: dataset.amount,
             },
             {
-               title: "คิดเป็นร้อยละ :",
+               title: t("chart.percentage"),
                value: dataset.percent,
             },
          ];
@@ -318,7 +337,7 @@ const getTooltipDetail = (context, tableBody) => {
                },
                {
                   title: "",
-                  value: `${formattedValue} โครงการ`,
+                  value: t("chart.projects", { count: formattedValue }),
                },
             ];
             for (let i = 0; i < dataTooltips.length; i++) {
@@ -352,11 +371,11 @@ const getTooltipDetail = (context, tableBody) => {
       case "academic-budget-allocation": {
          const dataTooltips = [
             {
-               title: `${dataset.label} ปี ${label}`
+               title: t("chart.labelYear", { label: dataset.label, year: label })
             },
             {
                title: "",
-               value: `${formattedValue} บาท`,
+               value: t("chart.baht", { amount: formattedValue }),
             },
          ];
          for (let i = 0; i < dataTooltips.length; i++) {
@@ -397,11 +416,11 @@ const getTooltipDetail = (context, tableBody) => {
       case "academic-year-service-projects": {
          const dataTooltips = [
             {
-               title: `${dataset.label} ปี ${label}`
+               title: t("chart.labelYear", { label: dataset.label, year: label })
             },
             {
                title: "",
-               value: `${formattedValue} โครงการ`,
+               value: t("chart.projects", { count: formattedValue }),
             },
          ];
          for (let i = 0; i < dataTooltips.length; i++) {
@@ -444,7 +463,7 @@ const getTooltipDetail = (context, tableBody) => {
       case "research-percent": {
          const dataTooltips = [
             {
-               title: "จำนวนงานวิจัย:",
+               title: t("chart.researchCount"),
                value: `${formattedValue}`,
             },
             {
@@ -492,7 +511,7 @@ const getTooltipDetail = (context, tableBody) => {
                   value: ""
                },
                {
-                  title: "จำนวนผลงาน:",
+                  title: t("chart.worksCount"),
                   value: `${formattedValue}`,
                },
             ];
@@ -535,7 +554,7 @@ const getTooltipDetail = (context, tableBody) => {
                },
                {
                   title: "",
-                  value: `${formattedValue} โครงการ`,
+                  value: t("chart.projects", { count: formattedValue }),
                },
             ];
             for (let i = 0; i < dataTooltips.length; i++) {
@@ -580,7 +599,7 @@ const getTooltipDetail = (context, tableBody) => {
                value: label
             },
             {
-               title: "จำนวนทุน:",
+               title: t("chart.grantsCount"),
                value: `${formattedValue}`,
             },
 

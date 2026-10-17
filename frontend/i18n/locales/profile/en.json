@@ -1,0 +1,11 @@
+{
+   "profile": {
+      "editTitle": "Edit profile",
+      "firstNameThai": "First name (Thai)",
+      "lastNameThai": "Last name (Thai)",
+      "loginName": "Login username",
+      "accessLevel": "Access level",
+      "searchAccessLevel": "Search access levels",
+      "staff": "Staff {n}"
+   }
+}

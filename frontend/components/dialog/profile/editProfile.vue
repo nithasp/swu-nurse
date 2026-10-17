@@ -8,13 +8,13 @@
       }"
    >
       <div class="p-6">
-         <p class="text-primary-500 text-xl">แก้ไขโปรไฟล์</p>
+         <p class="text-primary-500 text-xl">{{ $t("profile.editTitle") }}</p>
          <div class="h-[1px] bg-primary-500 mt-2 mb-8"></div>
          <form class="grid grid-cols-1 sm:grid-cols-none justify-center gap-y-3 sm:gap-2" @submit="submitForm">
             <div class="grid items-center sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right">ชื่อ (ภาษาไทย)<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right">{{ $t("profile.firstNameThai") }}<span class="text-red-500"> *</span> :</p>
                <Input
-                  placeholder="ชื่อ (ภาษาไทย)"
+                  :placeholder="$t('profile.firstNameThai')"
                   class="flex flex-col sm:w-[260px]"
                   v-model="form.firstname"
                   heightClass="h-[38px]"
@@ -22,9 +22,9 @@
                />
             </div>
             <div class="grid items-center sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right">นามสกุล (ภาษาไทย)<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right">{{ $t("profile.lastNameThai") }}<span class="text-red-500"> *</span> :</p>
                <Input
-                  placeholder="นามสกุล (ภาษาไทย)"
+                  :placeholder="$t('profile.lastNameThai')"
                   class="flex flex-col sm:w-[260px]"
                   v-model="form.lastname"
                   heightClass="h-[38px]"
@@ -32,18 +32,18 @@
                />
             </div>
             <div class="grid items-center sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right">ชื่อล็อคอินเข้าใช้งาน :</p>
-               <Input placeholder="ชื่อล็อคอินเข้าใช้งาน" class="flex flex-col sm:w-[260px]" heightClass="h-[38px]" disabled :value="store.profileUser.email" />
+               <p class="text-sm sm:text-right">{{ $t("profile.loginName") }} :</p>
+               <Input :placeholder="$t('profile.loginName')" class="flex flex-col sm:w-[260px]" heightClass="h-[38px]" disabled :value="store.profileUser.email" />
             </div>
 
             <div class="grid items-center sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right">ระดับการเข้าใช้งาน :</p>
+               <p class="text-sm sm:text-right">{{ $t("profile.accessLevel") }} :</p>
                <USelectMenu
                   v-model="form.role"
                   :options="options"
-                  placeholder="ระดับการเข้าใช้งาน"
+                  :placeholder="$t('profile.accessLevel')"
                   searchable
-                  searchable-placeholder="ค้นหาระดับการเข้าใช้งาน"
+                  :searchable-placeholder="$t('profile.searchAccessLevel')"
                   option-attribute="name"
                   by="id"
                   :search-attributes="['name']"
@@ -79,6 +79,7 @@ import ButtonSave from "~/components/button/save";
 import ButtonCancel from "~/components/button/cancel";
 import { useProfileStore } from "@/stores/index";
 const store = useProfileStore();
+const { t } = useI18n();
 
 const props = defineProps({
    isOpen: Boolean,
@@ -101,12 +102,7 @@ watch(
    }
 );
 
-const options = [
-   { id: 1, name: "เจ้าหน้าที่ 1" },
-   { id: 2, name: "เจ้าหน้าที่ 2" },
-   { id: 3, name: "เจ้าหน้าที่ 3" },
-   { id: 4, name: "เจ้าหน้าที่ 4" },
-];
+const options = computed(() => [1, 2, 3, 4].map((n) => ({ id: n, name: t("profile.staff", { n }) })));
 
 const isLoading = ref(false);
 const submitForm = async (e) => {

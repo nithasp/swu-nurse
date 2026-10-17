@@ -1,5 +1,8 @@
+import type { WorkMember } from "~/models/common";
+import type { ResearchForm, ResearchListFilters, ResearchUpdateForm } from "~/models/researches/research";
+
 export default {
-   async fetchResearchList(filters: { keyword: string; offset: number; max: number; recordYear: any[]; leaderId: any[]; dataTypeId: any[] }) {
+   async fetchResearchList(filters: ResearchListFilters) {
       const { keyword, offset, max, recordYear, leaderId, dataTypeId } = filters;
       const options = {
          method: "GET",
@@ -30,24 +33,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async addResearch(data: {
-      datePublish: string;
-      leader: Leader;
-      members: Member[];
-      name: string;
-      contractNumber: string;
-      dateContractStart: string;
-      dateContractEnd: string;
-      fundingId: string;
-      budgetSponser: string;
-      budgetAmount: string;
-      humanEthicsCertificate: string;
-      files: any[];
-      publisher: string;
-      impactFactorId: string;
-      weight: string;
-      cost: string;
-   }) {
+   async addResearch(data: ResearchForm) {
       const req = {
          datePublish: genTextDate({ date: data.datePublish, format: "YYYY-MM-DD", oldFormat: "DD-MM-YYYY", isBuddhistYear: true }),
          leader: {
@@ -56,7 +42,7 @@ export default {
             personnelType: data.leader.personnelType,
             name: data.leader.leaderName,
          },
-         members: [] as Member[],
+         members: [] as WorkMember[],
          name: data.name,
          contractNumber: data.contractNumber,
          dateContractStart: genTextDate({ date: data.dateContractStart, format: "YYYY-MM-DD", oldFormat: "DD-MM-YYYY", isBuddhistYear: true }),
@@ -97,26 +83,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateResearch(data: {
-      id: number;
-      datePublish: string;
-      leader: Leader;
-      members: Member[];
-      name: string;
-      contractNumber: string;
-      dateContractStart: string;
-      dateContractEnd: string;
-      fundingId: string;
-      budgetSponser: string;
-      budgetAmount: string;
-      humanEthicsCertificate: string;
-      files: any[];
-      filesDelete: any[];
-      publisher: string;
-      impactFactorId: string;
-      weight: string;
-      cost: string;
-   }) {
+   async updateResearch(data: ResearchUpdateForm) {
       const req = {
          datePublish: genTextDate({ date: data.datePublish, format: "YYYY-MM-DD", oldFormat: "DD-MM-YYYY", isBuddhistYear: true }),
          leader: {
@@ -125,7 +92,7 @@ export default {
             personnelType: data.leader.personnelType,
             name: data.leader.leaderName,
          },
-         members: [] as Member[],
+         members: [] as WorkMember[],
          name: data.name,
          contractNumber: data.contractNumber,
          dateContractStart: genTextDate({ date: data.dateContractStart, format: "YYYY-MM-DD", oldFormat: "DD-MM-YYYY", isBuddhistYear: true }),
@@ -182,17 +149,3 @@ export default {
       return await fetchApi(options);
    },
 };
-
-interface Leader {
-   personnelType?: number;
-   prefix: number;
-   userId: number;
-   leaderName?: string;
-}
-
-interface Member {
-   personnelType?: number;
-   positionId: number;
-   userId: number;
-   name?: string;
-}

@@ -1,0 +1,11 @@
+{
+   "profile": {
+      "editTitle": "แก้ไขโปรไฟล์",
+      "firstNameThai": "ชื่อ (ภาษาไทย)",
+      "lastNameThai": "นามสกุล (ภาษาไทย)",
+      "loginName": "ชื่อล็อคอินเข้าใช้งาน",
+      "accessLevel": "ระดับการเข้าใช้งาน",
+      "searchAccessLevel": "ค้นหาระดับการเข้าใช้งาน",
+      "staff": "เจ้าหน้าที่ {n}"
+   }
+}

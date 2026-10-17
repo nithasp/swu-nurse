@@ -1,20 +1,12 @@
 import { PARENT_OF, PERMISSION_TREE } from '../constants/permissions';
-import { RoleRepository } from '../repositories/role.repository';
-import { UserRepository } from '../repositories/user.repository';
+import { AccountServiceDeps } from '../types/account.types';
 import { Profile, RoleOption } from '../types/auth.types';
 import { PermissionModule } from '../types/role.types';
 import { UserRecord } from '../types/user.types';
 import { AppError, notFound } from '../utils/errors';
 import { hashPassword } from './password.service';
-import { TokenService } from './token.service';
 
-interface Deps {
-  users: UserRepository;
-  roles: RoleRepository;
-  tokens: TokenService;
-}
-
-export function createAccountService({ users, roles, tokens }: Deps) {
+export function createAccountService({ users, roles, tokens }: AccountServiceDeps) {
   async function requireUser(userId: number): Promise<UserRecord> {
     const user = await users.findById(userId);
     if (!user) throw notFound('ผู้ใช้งาน');

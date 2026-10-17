@@ -1,5 +1,12 @@
+import type {
+   DashboardResearchAgencyFilters,
+   DashboardResearchLeaderFilters,
+   DashboardResearchPercentFilters,
+   DashboardResearchYearFilters,
+} from "~/models/dashboard/research";
+
 export default {
-   async fetchDashboardResearchesPercent(filters: { yearType: string; year: number; numberOfYears: string }) {
+   async fetchDashboardResearchesPercent(filters: DashboardResearchPercentFilters) {
       const { yearType, year, numberOfYears } = filters;
       const options = {
          method: "GET",
@@ -7,7 +14,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async fetchDashboardYear(filters: { researches: any[]; agency: string; leader: any[]; yearType: string; year: number; numberOfYear: string }) {
+   async fetchDashboardYear(filters: DashboardResearchLeaderFilters) {
       const { researches, agency, leader, yearType, year, numberOfYear } = filters;
       const options = {
          method: "GET",
@@ -23,7 +30,7 @@ export default {
       }
       return await fetchApi(options);
    },
-   async fetchDashboardAgency(filters: { researches: any[]; yearType: string; year: number; numberOfYear: string }) {
+   async fetchDashboardAgency(filters: DashboardResearchAgencyFilters) {
       const { researches, yearType, year, numberOfYear } = filters;
       const options = {
          method: "GET",
@@ -35,7 +42,7 @@ export default {
       }
       return await fetchApi(options);
    },
-   async fetchDashboardFunding(filters: { yearType: string; year: number; numberOfYear: string }) {
+   async fetchDashboardFunding(filters: DashboardResearchYearFilters) {
       const { yearType, year, numberOfYear } = filters;
       const options = {
          method: "GET",

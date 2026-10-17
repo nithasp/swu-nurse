@@ -1,5 +1,7 @@
+import type { FirstPasswordForm, FirstRoleForm, LoginForm, RegisterForm } from "~/models/auth";
+
 export default {
-   async login(data: { username: string; password: string }) {
+   async login(data: LoginForm) {
       const req = {
          username: data.username,
          password: data.password,
@@ -21,7 +23,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async register(data: { username: string; password: string; confirmPassword: string; firstname: string; lastname: string }) {
+   async register(data: RegisterForm) {
       const options = {
          method: "POST",
          url: `/auth/register`,
@@ -52,7 +54,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async changePasswordFirst(data: { password: string; confirmPassword: string; tokenTemp: string }) {
+   async changePasswordFirst(data: FirstPasswordForm) {
       const req = {
          password: data.password,
          confirmPassword: data.confirmPassword,
@@ -65,7 +67,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateRoleFirst(data: { roleId: number; tokenTemp: string }) {
+   async updateRoleFirst(data: FirstRoleForm) {
       const options = {
          method: "PUT",
          url: `/account/role?roleId=${data.roleId}`,

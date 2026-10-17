@@ -10,13 +10,13 @@
       <div class="p-6">
          <div class="flex items-center justify-between flex-col sm:flex-row">
             <div class="text-primary-500 text-xl">
-               {{ openDialogMode === "edit" ? "แก้ไขข้อมูล" : openDialogMode === "create" ? "เพิ่มที่อยู่" : "ที่อยู่" }}
+               {{ openDialogMode === "edit" ? $t("personalWork.address.editTitle") : openDialogMode === "create" ? $t("personalWork.address.createTitle") : $t("personalWork.tabs.address") }}
             </div>
             <div
                class="text-primary-500 text-sm border border-solid rounded-md border-[#F26522] px-6 py-2.5 mt-2 cursor-pointer sm:mt-0"
                @click="getPersonnelHistoryDetail"
             >
-               คัดลอกมาจากที่อยู่ที่สามารถติดต่อได้
+               {{ $t("personalWork.address.copyFromContact") }}
             </div>
          </div>
          <div class="h-[1px] bg-primary-500 mt-3 mb-8"></div>
@@ -24,7 +24,7 @@
             <div class="grid grid-cols-1 justify-center gap-y-2 sm:grid-cols-2">
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>ประเภทที่อยู่</span>
+                     <span>{{ $t("personalWork.columns.addressType") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -33,7 +33,7 @@
                      <USelectMenu
                         v-model="form.addressTypeId"
                         :options="addressTypeList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         :disabled="openDialogMode === 'view'"
@@ -55,20 +55,20 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.addressTypeId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.addressTypeId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.addressTypeId?.message && $t(validator.addressTypeId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>สถานะ</span>
+                     <span>{{ $t("personalWork.columns.status") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <USelectMenu
                      v-model="form.enabled"
                      :options="usageStatus"
-                     placeholder="-- เลือก --"
+                     :placeholder="$t('common.selectPlaceholder')"
                      value-attribute="id"
                      option-attribute="name"
                      :disabled="openDialogMode === 'view'"
@@ -99,14 +99,14 @@
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>บ้านเลขที่</span>
+                     <span>{{ $t("address.houseNumber") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <Input
                      v-model="form.houseNo"
-                     placeholder="บ้านเลขที่"
+                     :placeholder="$t('address.houseNumber')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -117,14 +117,14 @@
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>หมู่ที่</span>
+                     <span>{{ $t("address.moo") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <Input
                      v-model="form.moo"
                      type="number"
-                     placeholder="หมู่ที่"
+                     :placeholder="$t('address.moo')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -133,13 +133,13 @@
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>หมู่บ้าน</span>
+                     <span>{{ $t("address.village") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <Input
                      v-model="form.village"
-                     placeholder="หมู่บ้าน"
+                     :placeholder="$t('address.village')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -148,13 +148,13 @@
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>อาคาร</span>
+                     <span>{{ $t("address.building") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <Input
                      v-model="form.building"
-                     placeholder="อาคาร"
+                     :placeholder="$t('address.building')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -163,14 +163,14 @@
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>ชั้นที่</span>
+                     <span>{{ $t("address.floor") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <Input
                      v-model="form.floor"
                      type="number"
-                     placeholder="ชั้นที่"
+                     :placeholder="$t('address.floor')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -179,13 +179,13 @@
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>เลขที่ห้อง</span>
+                     <span>{{ $t("address.roomNumber") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <Input
                      v-model="form.room"
-                     placeholder="เลขที่ห้อง"
+                     :placeholder="$t('address.roomNumber')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -194,13 +194,13 @@
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>ซอย</span>
+                     <span>{{ $t("address.soi") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <Input
                      v-model="form.soi"
-                     placeholder="ซอย"
+                     :placeholder="$t('address.soi')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -209,13 +209,13 @@
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>ถนน</span>
+                     <span>{{ $t("address.road") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <Input
                      v-model="form.street"
-                     placeholder="ถนน"
+                     :placeholder="$t('address.road')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -225,18 +225,18 @@
 
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>จังหวัด</span>
+                     <span>{{ $t("address.province") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <USelectMenu
                      v-model="form.provinceId"
                      :options="provinceCurrentAddressList"
-                     placeholder="-- เลือก --"
+                     :placeholder="$t('common.selectPlaceholder')"
                      value-attribute="id"
                      option-attribute="name"
                      searchable
-                     searchable-placeholder="จังหวัด"
+                     :searchable-placeholder="$t('address.province')"
                      :search-attributes="['name']"
                      :disabled="openDialogMode === 'view'"
                      :ui="{
@@ -259,12 +259,12 @@
 
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>รหัสไปรษณีย์</span>
+                     <span>{{ $t("address.postcode") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                   <input
                      v-model="form.zipcode"
-                     placeholder="รหัสไปรษณีย์"
+                     :placeholder="$t('address.postcode')"
                      maxlength="5"
                      @keypress="allowOnlyNumbers"
                      @input="validateInput"
@@ -275,18 +275,18 @@
 
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>อำเภอ/เขต</span>
+                     <span>{{ $t("address.district") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <USelectMenu
                      v-model="form.districtId"
                      :options="districtCurrentAddressList"
-                     placeholder="-- เลือก --"
+                     :placeholder="$t('common.selectPlaceholder')"
                      value-attribute="id"
                      option-attribute="name"
                      searchable
-                     searchable-placeholder="อำเภอ/เขต"
+                     :searchable-placeholder="$t('address.district')"
                      :search-attributes="['name']"
                      :disabled="openDialogMode === 'view'"
                      :ui="{
@@ -309,18 +309,18 @@
 
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>ตำบล/แขวง</span>
+                     <span>{{ $t("address.subDistrict") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <USelectMenu
                      v-model="form.subDistrictId"
                      :options="subDistrictCurrentAddressList"
-                     placeholder="-- เลือก --"
+                     :placeholder="$t('common.selectPlaceholder')"
                      value-attribute="id"
                      option-attribute="name"
                      searchable
-                     searchable-placeholder="ตำบล/แขวง"
+                     :searchable-placeholder="$t('address.subDistrict')"
                      :search-attributes="['name']"
                      :disabled="openDialogMode === 'view'"
                      :ui="{
@@ -347,14 +347,14 @@
 
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>โทรศัพท์</span>
+                     <span>{{ $t("address.phone") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <Input
                      v-model="form.tel"
                      type="number"
-                     placeholder="เลขที่"
+                     :placeholder="$t('address.number')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -363,14 +363,14 @@
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[105px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>โทรสาร</span>
+                     <span>{{ $t("address.fax") }}</span>
                      <span>:&nbsp;</span>
                   </p>
 
                   <Input
                      v-model="form.fax"
                      type="number"
-                     placeholder="โทรสาร"
+                     :placeholder="$t('address.fax')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -390,8 +390,8 @@
    <DialogConfirm
       :isOpen="isOpenDialogConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="handlePersonnelAddress"
    />
@@ -409,6 +409,7 @@ import ButtonCancel from "~/components/button/cancel";
 import DialogConfirm from "~/components/dialog/confirm";
 
 import SkeletonForm from "~/components/ui/skeleton/form";
+const { t } = useI18n();
 
 const props = defineProps({
    isOpen: Boolean,
@@ -449,11 +450,11 @@ const form = ref({
 const validator = ref({
    addressTypeId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    houseNo: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
 });
 const resetForm = () => {
@@ -481,17 +482,17 @@ const resetForm = () => {
    validator.value = {
       addressTypeId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       houseNo: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
    };
 };
-const usageStatus = ref([
-   { id: 1, status: true, name: "ใช้งาน " },
-   { id: 2, status: false, name: "ไม่ใช้งาน " },
+const usageStatus = computed(() => [
+   { id: 1, status: true, name: t("common.active") },
+   { id: 2, status: false, name: t("common.inactive") },
 ]);
 const enabledStatus = ref(0);
 

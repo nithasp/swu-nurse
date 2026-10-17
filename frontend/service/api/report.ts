@@ -1,14 +1,8 @@
+import type { ChangePasswordBody, PersonnelBody, PersonnelListFilters, PersonnelShortFilters, PersonnelUpdateBody } from "~/models/report";
+
 const toast = useToast();
 export default {
-   async fetchPersonnelList(filters: {
-      keyword: string;
-      offset: number;
-      max: number;
-      agencyIds: number;
-      personnelStatusIds: number;
-      dateStartedAtSwuA: string;
-      dateStartedAtSwuB: string;
-   }) {
+   async fetchPersonnelList(filters: PersonnelListFilters) {
       const { keyword, offset, max, agencyIds, personnelStatusIds, dateStartedAtSwuA, dateStartedAtSwuB } = filters;
 
       const options = {
@@ -55,7 +49,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async fetchPersonnelShort(filters: { keyword: string; offset: number; max: number }) {
+   async fetchPersonnelShort(filters: PersonnelShortFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -66,42 +60,7 @@ export default {
       }
       return await fetchApi(options);
    },
-   async addPersonnel(body: {
-      username: string;
-      password: string;
-      enabled: boolean | number;
-      roles: number[];
-      info: {
-         prefixId: number;
-         internalPrefixId: number;
-         firstname: string;
-         middlename: string;
-         lastname: string;
-         firstnameEn: string;
-         middlenameEn: string;
-         lastnameEn: string;
-         gender: string;
-         citizenId: string;
-         dateStarted: string;
-         dateStartedGov: string;
-         personnelStatusIds: number;
-         professtionalLicenseNo: string;
-         dateOfRetirement: string;
-         passportNo: string;
-         dateStartedAtSwu: string;
-         personnelTypeId: number;
-         dateReportToWork: string;
-         nursingMembershipNo: string;
-         dateNursingMembershipExpired: string;
-         reasonForRetirement: string;
-         detailForRetirement: string;
-         imageId: number;
-
-         nursingAssociationNo: string;
-         nursingAssociationExpireType: number;
-         dateNursingAssociationExpired: string;
-      };
-   }) {
+   async addPersonnel(body: PersonnelBody) {
       body = {
          ...body,
          enabled: body.enabled === 1 ? true : false,
@@ -161,45 +120,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updatePersonnel(
-      id: string,
-      body: {
-         username: string;
-         password?: string;
-         enabled: boolean | number;
-         roles: number[];
-         info: {
-            prefixId: number;
-            internalPrefixId: number;
-            firstname: string;
-            middlename: string;
-            lastname: string;
-            firstnameEn: string;
-            middlenameEn: string;
-            lastnameEn: string;
-            gender: string;
-            citizenId: string;
-            dateStarted: string;
-            dateStartedGov: string;
-            personnelStatusIds: number;
-            professtionalLicenseNo: string;
-            dateOfRetirement: string;
-            passportNo: string;
-            dateStartedAtSwu: string;
-            personnelTypeId: number;
-            dateReportToWork: string;
-            nursingMembershipNo: string;
-            dateNursingMembershipExpired: string;
-            reasonForRetirement: string;
-            detailForRetirement: string;
-            imageId: number;
-
-            nursingAssociationNo: string;
-            nursingAssociationExpireType: number;
-            dateNursingAssociationExpired: string;
-         };
-      }
-   ) {
+   async updatePersonnel(id: string, body: PersonnelUpdateBody) {
       body = {
          ...body,
          enabled: body.enabled === 1 ? true : false,
@@ -268,13 +189,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async changePersonnelPassword(
-      id: string,
-      body: {
-         password: string;
-         confirmPassword: string;
-      }
-   ) {
+   async changePersonnelPassword(id: string, body: ChangePasswordBody) {
       const options = {
          method: "POST",
          url: `/personnel/${id}/changePassword`,
@@ -284,15 +199,17 @@ export default {
    },
    async uploadPersonnelImage(file: any) {
       const token = useCookie("swuNurseAccessToken");
+      const { $i18n } = useNuxtApp();
       const headers = {
          Authorization: `Bearer ${token.value}`,
+         "Accept-Language": $i18n.locale.value,
       };
 
       const types = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
       if (types.includes(file.type)) {
          const size = file.size / 1024 / 1000;
          if (size > 20) {
-            toast.add({ title: "ไฟล์ต้องมีขนาดไม่เกิน 20MB", color: "red" });
+            toast.add({ title: $i18n.t("message.maxFileSize"), color: "red" });
             return;
          }
          const formData = new FormData();
@@ -312,11 +229,11 @@ export default {
                toast.add({ title: res?.message, color: "red" });
             }
          } catch (error) {
-            toast.add({ title: "An unexpected error occurred", color: "red" });
+            toast.add({ title: $i18n.t("message.unexpectedError"), color: "red" });
             return null;
          }
       } else {
-         toast.add({ title: "Invalid file type", color: "red" });
+         toast.add({ title: $i18n.t("message.invalidFileType"), color: "red" });
       }
    },
 

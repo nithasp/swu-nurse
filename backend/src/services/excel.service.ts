@@ -1,12 +1,7 @@
 import ExcelJS from 'exceljs';
 import { Row } from '../types/database.types';
+import { RichTextRun, SheetColumn } from '../types/excel.types';
 import { BUDDHIST_OFFSET, thaiDate } from '../utils/dates';
-
-export interface SheetColumn {
-  header: string;
-  key: string;
-  width?: number;
-}
 
 export async function buildWorkbook(sheetName: string, columns: SheetColumn[], rows: Row[]): Promise<Buffer> {
   const workbook = new ExcelJS.Workbook();
@@ -57,7 +52,7 @@ function cellText(value: ExcelJS.CellValue): string | number | Date {
   if (value instanceof Date) return value;
   if (typeof value === 'object') {
     const obj = value as unknown as Record<string, unknown>;
-    if (Array.isArray(obj.richText)) return (obj.richText as { text: string }[]).map((r) => r.text).join('');
+    if (Array.isArray(obj.richText)) return (obj.richText as RichTextRun[]).map((r) => r.text).join('');
     if ('result' in obj) return cellText(obj.result as ExcelJS.CellValue);
     if (typeof obj.text === 'string') return obj.text;
     if (typeof obj.hyperlink === 'string') return obj.hyperlink;

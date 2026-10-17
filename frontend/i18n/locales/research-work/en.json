@@ -1,0 +1,90 @@
+{
+   "researchWork": {
+      "research": {
+         "title": "Research (Internal / External)",
+         "formName": "research (internal/external)",
+         "exportName": "research"
+      },
+      "articles": {
+         "formName": "research/academic article",
+         "exportName": "research-academic-articles",
+         "title": "Research/Academic Articles"
+      },
+      "books": {
+         "formName": "book/textbook",
+         "exportName": "books-textbooks"
+      },
+      "ip": {
+         "formName": "intellectual property",
+         "register": "Registration"
+      },
+      "searchCalendarYear": "Search calendar years",
+      "researchOwner": "Research owner",
+      "searchResearchOwner": "Search research owners",
+      "journalDatabaseLevel": "Journal database level",
+      "searchJournalDatabaseLevel": "Search journal database levels",
+      "articleOwner": "Article owner",
+      "searchArticleOwner": "Search article owners",
+      "articleType": "Article type",
+      "searchArticleType": "Search article types",
+      "bookAuthor": "Book/textbook author",
+      "searchBookAuthor": "Search book/textbook authors",
+      "inventionType": "Invention type",
+      "searchInventionType": "Search invention types",
+      "columns": {
+         "researchOwnerName": "Research owner",
+         "coResearchers": "Co-researchers",
+         "fullPaperTitle": "Full research paper title",
+         "articleOwnerName": "Article owner",
+         "coAuthors": "Co-authors",
+         "articleTitle": "Article title",
+         "bookCoAuthors": "Book/textbook co-authors",
+         "bookTitle": "Book/textbook title",
+         "workOwner": "Work owner",
+         "coCreators": "Co-creators",
+         "workTitle": "Work title"
+      },
+      "form": {
+         "researchStartDate": "Research start date",
+         "leaderInfo": "Principal investigator",
+         "personnelSource": "Internal/external staff",
+         "searchLeader": "Search principal investigators",
+         "name": "Name",
+         "memberInfo": "Co-researchers",
+         "searchMember": "Search co-researchers",
+         "researchName": "Research title",
+         "contractNumber": "Contract number",
+         "contractPeriod": "Contract period",
+         "funding": "Funding source",
+         "searchFunding": "Search funding sources",
+         "funder": "Funder",
+         "budgetReceived": "Budget received",
+         "ethicsCertificate": "Human research ethics certificate",
+         "certificate": "Certificate",
+         "abstract": "Abstract",
+         "publisher": "Publication venue",
+         "journalImpactFactor": "National/international journal database level (Impact factor)",
+         "searchImpactFactor": "Search impact factors",
+         "journalWeight": "Journal weight",
+         "reward": "Reward / publication fee",
+         "articlePublishDate": "Article publication date",
+         "authorInfo": "Article author",
+         "coAuthorInfo": "Article co-authors",
+         "article": "Article",
+         "bookPublishDate": "Book/textbook publication date",
+         "bookAuthorInfo": "Book/textbook author",
+         "bookCoAuthorInfo": "Book/textbook co-authors",
+         "publication": "ISBN/printer/year/edition/copies",
+         "bookImpactFactor": "National/international book database level (Impact Factor)",
+         "expertInfo": "Peer reviewers",
+         "fundingSource": "Funding source",
+         "bookFile": "Book/textbook",
+         "protectionDate": "Protection start date",
+         "ownerName": "Work owner",
+         "coCreatorNames": "Co-creators",
+         "applicationNumber": "Application number",
+         "protectionPeriod": "Protection period",
+         "attachments": "Supporting documents"
+      }
+   }
+}

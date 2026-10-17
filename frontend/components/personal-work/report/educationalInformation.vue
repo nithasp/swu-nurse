@@ -1,6 +1,6 @@
 <template>
    <div class="bg-primary-500 rounded-t-lg h-[38px] px-4 flex items-center justify-between">
-      <h2 class="text-white text-xl">ข้อมูลการศึกษา</h2>
+      <h2 class="text-white text-xl">{{ $t("personalWork.tabs.education") }}</h2>
       <ButtonAddWhite v-if="mode === 'edit'" @click="btnOpenForm('create')" />
    </div>
    <div class="bg-white px-[26px] py-8">
@@ -27,39 +27,39 @@
             size: 'xs',
          }"
          :columns="[
-            { key: 'educationYear', label: 'ปีการศึกษา', class: 'min-w-[120px]', sortable: true },
+            { key: 'educationYear', label: $t('year.education'), class: 'min-w-[120px]', sortable: true },
             {
                key: 'educationLevel',
-               label: 'ระดับการศึกษา',
+               label: $t('personalWork.columns.educationLevel'),
                class: 'min-w-[150px]',
                sortable: true,
             },
             {
                key: 'educationCertification',
-               label: 'วุฒิการศึกษา',
+               label: $t('personalWork.columns.qualification'),
                class: 'min-w-[100px]',
             },
             {
                key: 'educationalBranch',
-               label: 'สาขาวิชาที่สำเร็จ',
+               label: $t('personalWork.columns.fieldGraduated'),
                class: 'min-w-[100px]',
             },
             {
                key: 'educationInstitution',
-               label: 'สถาบันการศึกษา',
+               label: $t('personalWork.columns.institution'),
                class: 'min-w-[100px]',
             },
-            { key: 'dateCreated', label: 'วันที่เพิ่มข้อมูล', class: 'min-w-[120px]' },
+            { key: 'dateCreated', label: $t('personalWork.columns.createdAt'), class: 'min-w-[120px]' },
             { key: 'actions', label: 'Action', class: 'min-w-10' },
          ]"
          :loading="isLoading"
          :loading-state="{
             icon: 'i-heroicons-arrow-path-20-solid',
-            label: 'กำลังโหลด...',
+            label: $t('common.loading'),
          }"
          :empty-state="{
             icon: 'i-heroicons-circle-stack-20-solid',
-            label: 'ไม่มีข้อมูล',
+            label: $t('common.noData'),
          }"
          :progress="{ color: 'primary', animation: 'carousel' }"
          :rows="personnels"
@@ -75,8 +75,8 @@
    <DialogConfirm
       :isOpen="isDialogConfirmOpen"
       :setDialog="setDialogConfirm"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="handleDeletePersonnelEducation"
    />
@@ -100,6 +100,7 @@ import usePersonnelEducationAPI from "~/service/api/personnelEducation";
 const { fetchPersonnelEducationList, deletePersonnelEducation } = usePersonnelEducationAPI;
 
 const toast = useToast();
+const { t } = useI18n();
 const props = defineProps({
    personnelId: String,
    mode: String,
@@ -126,7 +127,7 @@ const genMenuTable = (row) => {
       result = [
          [
             {
-               label: "ดู",
+               label: t("common.view"),
                icon: "i-heroicons-eye",
                click: () => {
                   userEducationId.value = row.id;
@@ -139,7 +140,7 @@ const genMenuTable = (row) => {
       result = [
          [
             {
-               label: "แก้ไข",
+               label: t("common.edit"),
                icon: "i-heroicons-pencil-square",
                click: () => {
                   userEducationId.value = row.id;
@@ -149,7 +150,7 @@ const genMenuTable = (row) => {
          ],
          [
             {
-               label: "ลบ",
+               label: t("common.delete"),
                icon: "i-heroicons-trash",
                click: () => {
                   userEducationId.value = row.id;

@@ -1,5 +1,5 @@
 <template>
-   <UButton color="primary" variant="outline" label="นำออกข้อมูล" block class="rounded-lg h-10 w-[140px]">
+   <UButton color="primary" variant="outline" :label="$t('common.export')" block class="rounded-lg h-10 w-[140px]">
       <template #leading>
          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path

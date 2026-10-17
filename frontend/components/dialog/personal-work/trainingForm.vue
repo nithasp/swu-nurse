@@ -9,11 +9,11 @@
       :initialFocus="removeAutoFocus"
    >
       <div class="p-6">
-         <p class="text-primary-500 text-xl">{{ actionMode == "edit" ? "แก้ไข" : actionMode == "create" ? "เพิ่ม" : "" }}ข้อมูลการฝึกอบรม</p>
+         <p class="text-primary-500 text-xl first-letter:uppercase">{{ $t(actionMode == "edit" ? "common.formTitle.edit" : actionMode == "create" ? "common.formTitle.create" : "common.formTitle.view", { name: $t("personalWork.training.formName") }) }}</p>
          <div class="h-[1px] bg-primary-500 mt-2 mb-8"></div>
          <form v-if="!loadingForm" class="grid grid-cols-1 tablet:grid-cols-none justify-center gap-y-3 tablet:gap-2">
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">ปีการศึกษา<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("year.education") }}<span class="text-red-500"> *</span> :</p>
                <div class="tablet:w-[310px]">
                   <Select
                      v-model="form.educationYearId"
@@ -27,12 +27,12 @@
                </div>
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">วันที่ได้รับการอบรม<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.columns.trainingDate") }}<span class="text-red-500"> *</span> :</p>
                <div class="flex items-center tablet:items-start tablet:w-[310px] flex-col tablet:flex-row gap-y-2">
                   <Datepicker
                      inputId="dateTrainingStart"
                      v-model="form.dateTrainingStart"
-                     placeholder="วัน/เดือน/ปี"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      class="w-full tablet:w-auto"
                      :requireInput="{ showMessage: validator.dateTrainingStart?.showMessage, message: validator.dateTrainingStart?.message }"
@@ -42,7 +42,7 @@
                   <Datepicker
                      inputId="dateTrainingEnd"
                      v-model="form.dateTrainingEnd"
-                     placeholder="วัน/เดือน/ปี"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      class="w-full tablet:w-auto"
                      :requireInput="{ showMessage: validator.dateTrainingEnd?.showMessage, message: validator.dateTrainingEnd?.message }"
@@ -52,9 +52,9 @@
                </div>
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">เวลาอบรม<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.training.hours") }}<span class="text-red-500"> *</span> :</p>
                <Input
-                  placeholder="เวลาอบรม"
+                  :placeholder="$t('personalWork.training.hours')"
                   class="flex flex-col tablet:w-[310px]"
                   v-model="form.duration"
                   heightClass="h-[38px]"
@@ -64,9 +64,9 @@
                />
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">หลักสูตรการอบรม<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.columns.trainingCourse") }}<span class="text-red-500"> *</span> :</p>
                <Input
-                  placeholder="หลักสูตรการอบรม"
+                  :placeholder="$t('personalWork.columns.trainingCourse')"
                   class="flex flex-col tablet:w-[310px]"
                   v-model="form.course"
                   heightClass="h-[38px]"
@@ -76,7 +76,7 @@
                />
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">ค่าใช้จ่ายในการอบรม<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.training.expenses") }}<span class="text-red-500"> *</span> :</p>
                <div class="tablet:w-[310px]">
                   <Select
                      v-model="form.trainingPaymentTypeId"
@@ -89,11 +89,11 @@
                </div>
             </div>
             <div v-if="form.trainingPaymentTypeId === 1" class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">จำนวนเงิน (บาท) :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.training.amount") }} :</p>
                <div class="tablet:w-[310px]">
                   <Input
                      v-model="form.trainingPayment"
-                     placeholder="จำนวนเงิน (บาท)"
+                     :placeholder="$t('personalWork.training.amount')"
                      class="flex flex-col tablet:w-[310px]"
                      heightClass="h-[38px]"
                      type="number"
@@ -103,7 +103,7 @@
                </div>
             </div>
             <div v-if="actionMode != 'view' && form.files.length < 3" class="grid tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right tablet:mt-2.5">แนบไฟล์ :</p>
+               <p class="text-sm tablet:text-right tablet:mt-2.5">{{ $t("personalWork.attachFiles") }} :</p>
                <div>
                   <ButtonChooseFile :action="selectFile" />
                   <input type="file" accept=".xlsx, .docx, .pdf" id="input_file_training" multiple class="hidden" @change="changeFile" />
@@ -111,7 +111,7 @@
             </div>
             <div class="grid tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
                <div>
-                  <p v-if="actionMode == 'view' || form.files.length == 3" class="text-sm tablet:text-right tablet:mt-2">แนบไฟล์ :</p>
+                  <p v-if="actionMode == 'view' || form.files.length == 3" class="text-sm tablet:text-right tablet:mt-2">{{ $t("personalWork.attachFiles") }} :</p>
                </div>
                <div class="space-y-2">
                   <div
@@ -125,7 +125,7 @@
                </div>
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">ปีงบประมาณ<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("year.budget") }}<span class="text-red-500"> *</span> :</p>
                <div class="tablet:w-[310px]">
                   <Select
                      v-model="form.budgetYearId"
@@ -138,9 +138,9 @@
                </div>
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">หัวข้อการเข้าร่วมอบรมกลุ่ม<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.training.groupTopic") }}<span class="text-red-500"> *</span> :</p>
                <Input
-                  placeholder="หัวข้อการเข้าร่วมอบรมกลุ่ม"
+                  :placeholder="$t('personalWork.training.groupTopic')"
                   class="flex flex-col tablet:w-[310px]"
                   v-model="form.subject"
                   heightClass="h-[38px]"
@@ -150,7 +150,7 @@
                />
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">ประเภทการฝึกอบรม<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.training.type") }}<span class="text-red-500"> *</span> :</p>
                <div class="tablet:w-[310px]">
                   <Select
                      v-model="form.trainingTypeId"
@@ -163,9 +163,9 @@
                </div>
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">สถาบัน<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.columns.institute") }}<span class="text-red-500"> *</span> :</p>
                <Input
-                  placeholder="สถาบัน"
+                  :placeholder="$t('personalWork.columns.institute')"
                   class="flex flex-col tablet:w-[310px]"
                   v-model="form.institution"
                   heightClass="h-[38px]"
@@ -175,30 +175,30 @@
                />
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">สถานที่ :</p>
-               <Input placeholder="สถานที่" class="flex flex-col tablet:w-[310px]" v-model="form.location" heightClass="h-[38px]" :disabled="actionMode == 'view'" />
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.training.venue") }} :</p>
+               <Input :placeholder="$t('personalWork.training.venue')" class="flex flex-col tablet:w-[310px]" v-model="form.location" heightClass="h-[38px]" :disabled="actionMode == 'view'" />
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">วิทยากร :</p>
-               <Input placeholder="วิทยากร" class="flex flex-col tablet:w-[310px]" v-model="form.lecturer" heightClass="h-[38px]" :disabled="actionMode == 'view'" />
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.training.speaker") }} :</p>
+               <Input :placeholder="$t('personalWork.training.speaker')" class="flex flex-col tablet:w-[310px]" v-model="form.lecturer" heightClass="h-[38px]" :disabled="actionMode == 'view'" />
             </div>
             <div class="my-2">
-               <p class="text-sm mb-3">ความสอดคล้องหรือการตอบสนองวิสัยทัศน์/พันธกิจ/ บทบาทหน้าที่<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm mb-3">{{ $t("personalWork.training.alignment") }}<span class="text-red-500"> *</span> :</p>
                <div
                   class="grid grid-cols-1 sm:grid-cols-[repeat(2,150px)] md:grid-cols-[repeat(3,150px)] tablet:grid-cols-[repeat(4,150px)] gap-x-3 gap-y-3 tablet:gap-y-3.5"
                >
-                  <Checkbox label="วิสัยทัศน์" v-model="form.matchGuideline.vision" :disabled="actionMode == 'view'" />
-                  <Checkbox label="การพยาบาล" v-model="form.matchGuideline.nurse" :disabled="actionMode == 'view'" />
-                  <Checkbox label="การเรียนการสอน" v-model="form.matchGuideline.teaching" :disabled="actionMode == 'view'" />
-                  <Checkbox label="วิจัย" v-model="form.matchGuideline.research" :disabled="actionMode == 'view'" />
-                  <Checkbox label="บริการวิชาการ" v-model="form.matchGuideline.academic" :disabled="actionMode == 'view'" />
-                  <Checkbox label="งานประจำ" v-model="form.matchGuideline.profession" :disabled="actionMode == 'view'" />
-                  <Checkbox label="การบริหาร" v-model="form.matchGuideline.management" :disabled="actionMode == 'view'" />
+                  <Checkbox :label="$t('personalWork.training.vision')" v-model="form.matchGuideline.vision" :disabled="actionMode == 'view'" />
+                  <Checkbox :label="$t('personalWork.training.nursing')" v-model="form.matchGuideline.nurse" :disabled="actionMode == 'view'" />
+                  <Checkbox :label="$t('personalWork.training.teaching')" v-model="form.matchGuideline.teaching" :disabled="actionMode == 'view'" />
+                  <Checkbox :label="$t('personalWork.training.research')" v-model="form.matchGuideline.research" :disabled="actionMode == 'view'" />
+                  <Checkbox :label="$t('personalWork.training.academicService')" v-model="form.matchGuideline.academic" :disabled="actionMode == 'view'" />
+                  <Checkbox :label="$t('personalWork.training.routine')" v-model="form.matchGuideline.profession" :disabled="actionMode == 'view'" />
+                  <Checkbox :label="$t('personalWork.training.administration')" v-model="form.matchGuideline.management" :disabled="actionMode == 'view'" />
                   <div class="grid grid-cols-[75px_200px]">
-                     <Checkbox label="อื่นๆ" v-model="form.matchGuideline.other" :disabled="actionMode == 'view'" @change="form.matchGuideline.otherRemark = ''" />
+                     <Checkbox :label="$t('personalWork.training.other')" v-model="form.matchGuideline.other" :disabled="actionMode == 'view'" @change="form.matchGuideline.otherRemark = ''" />
                      <Input
                         v-if="form.matchGuideline.other"
-                        placeholder="อื่นๆ"
+                        :placeholder="$t('personalWork.training.other')"
                         v-model="form.matchGuideline.otherRemark"
                         heightClass="h-[38px]"
                         :disabled="actionMode == 'view'"
@@ -208,10 +208,10 @@
                </div>
             </div>
             <div class="flex items-center mt-0.5 mb-2" v-if="validatorCheckbox.matchGuideline?.showMessage">
-               <label class="text-error-500 text-sm">{{ validatorCheckbox.matchGuideline?.message }}</label>
+               <label class="text-error-500 text-sm">{{ validatorCheckbox.matchGuideline?.message && $t(validatorCheckbox.matchGuideline.message) }}</label>
             </div>
             <div>
-               <p class="text-sm mb-1 tablet:mb-3">วัตถุประสงค์ของการฝึกอบรม (สัมมนา) ดูงาน ภายนอก<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm mb-1 tablet:mb-3">{{ $t("personalWork.training.objective") }}<span class="text-red-500"> *</span> :</p>
                <div class="tablet:w-[550px]">
                   <Textarea
                      v-model="form.objective"
@@ -223,7 +223,7 @@
                </div>
             </div>
             <div>
-               <p class="text-sm mb-1 tablet:mb-3">หัวข้อรายละเอียดในการอบรม/สัมมนา กิจกรรมในการดูงาน<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm mb-1 tablet:mb-3">{{ $t("personalWork.training.topics") }}<span class="text-red-500"> *</span> :</p>
                <div class="tablet:w-[550px]">
                   <Textarea
                      v-model="form.detail"
@@ -235,7 +235,7 @@
                </div>
             </div>
             <div>
-               <p class="text-sm mb-1 tablet:mb-3">สรุปเนื้อหาความรู้ที่ได้รับจากการอบรม/สัมมนาครั้งนี้<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm mb-1 tablet:mb-3">{{ $t("personalWork.training.summary") }}<span class="text-red-500"> *</span> :</p>
                <div class="tablet:w-[550px]">
                   <Textarea
                      v-model="form.summary"
@@ -247,7 +247,7 @@
                </div>
             </div>
             <div>
-               <p class="text-sm mb-1 tablet:mb-3">การนำความรู้ที่ได้รับจากการอบรม/สัมมนาครั้งนี้ไปใช้ในการปฏิบัติงาน<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm mb-1 tablet:mb-3">{{ $t("personalWork.training.application") }}<span class="text-red-500"> *</span> :</p>
                <div class="tablet:w-[550px]">
                   <Textarea
                      v-model="form.apply"
@@ -260,7 +260,7 @@
             </div>
             <div>
                <p class="text-sm mb-1 tablet:mb-3">
-                  ประเมินผลความสำเร็จของการนำความรู้ที่ได้รับจากการอบรม/สัมมนาครั้งนี้ไปใช้<span class="text-red-500"> *</span> :
+                  {{ $t("personalWork.training.evaluation") }}<span class="text-red-500"> *</span> :
                </p>
                <div class="tablet:w-[550px]">
                   <Textarea
@@ -274,7 +274,7 @@
             </div>
             <div>
                <p class="text-sm mb-1 tablet:mb-3">
-                  แนวทางการปรับปรุงแก้ไขจากผลการประเมินความสำเร็จของการนำความรู้ที่ได้รับจากการอบรม/สัมมนาครั้งนี้ไปใช้<span class="text-red-500"> *</span> :
+                  {{ $t("personalWork.training.improvement") }}<span class="text-red-500"> *</span> :
                </p>
                <div class="tablet:w-[550px]">
                   <Textarea
@@ -298,16 +298,16 @@
    <DialogConfirm
       :isOpen="isOpenConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="fnSave"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteFile"
       :setDialog="setDialogDeleteFile"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="fnDeleteFile"
    />
@@ -328,6 +328,7 @@ import usePersonnelTrainingAPI from "~/service/api/personnel/training";
 const { fetchPersonnelTraining, addPersonnelTraining, updatePersonnelTraining } = usePersonnelTrainingAPI;
 import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchEducationYearList, fetchTrainingPaymentTypeList, fetchBudgetYearList, fetchTrainingTypeList } = useMasterDataAPI;
+const { t } = useI18n();
 
 const props = defineProps({
    isOpen: Boolean,
@@ -387,74 +388,74 @@ const resetForm = () => {
    validator.value = {
       educationYearId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       dateTrainingStart: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       dateTrainingEnd: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       duration: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       course: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       trainingPaymentTypeId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       budgetYearId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       subject: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       trainingTypeId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       institution: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       objective: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       detail: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       summary: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       apply: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       evaluation: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       suggestion: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
    };
    validatorCheckbox.value = {
       matchGuideline: {
          type: "checkbox",
          childKey: ["vision", "nurse", "teaching", "research", "academic", "profession", "management", "other"],
-         message: "จำเป็นต้องเลือกอย่างน้อย 1 รายการ",
+         message: "validation.selectAtLeastOne",
          showMessage: false,
       },
    };
@@ -555,7 +556,7 @@ const changeFile = async (e) => {
 
       if (alertMaxFile) {
          const toast = useToast();
-         toast.add({ title: "อัปโหลดได้ 3 ไฟล์เท่านั้น ไฟล์ที่เกินมาจะไม่ถูกอัปโหลด", color: "red" });
+         toast.add({ title: t("message.maxThreeFiles"), color: "red" });
       }
    }
 };
@@ -569,7 +570,7 @@ const submitForm = async () => {
          setDialogConfirm(true);
          messageError.value = "";
       } else {
-         messageError.value = "โปรดกรอกข้อมูลให้ครบถ้วน";
+         messageError.value = t("validation.fillAll");
       }
    }, 100);
 };
@@ -589,7 +590,7 @@ const validatorFormCheckbox = (form, validator) => {
             if (found) {
                validator.otherRemark = {
                   showMessage: false,
-                  message: "กรอกข้อมูลไม่ครบถ้วน",
+                  message: "validation.incomplete",
                };
                if (!form[key].otherRemark) {
                   validator.otherRemark.showMessage = true;

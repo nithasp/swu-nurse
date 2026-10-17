@@ -1,0 +1,100 @@
+{
+   "master": {
+      "sections": {
+         "personnel": "งานบุคคล",
+         "education": "ข้อมูลการศึกษา"
+      },
+      "selectMenu": "โปรดเลือกเมนูด้านซ้าย",
+      "updatedAt": "วันที่แก้ไขข้อมูล",
+      "prefix": {
+         "label": "คำนำหน้าชื่อ",
+         "formName": "คำนำหน้าชื่อ",
+         "thai": "คำนำหน้าชื่อ(ไทย)",
+         "english": "คำนำหน้าชื่อ(อังกฤษ)",
+         "thaiColumn": "คำนำหน้าชื่อ (ไทย)",
+         "englishColumn": "คำนำหน้าชื่อ (อังกฤษ)"
+      },
+      "personnelType": {
+         "heading": "ประเภทบุคคลากร",
+         "label": "ประเภทบุคลากร",
+         "formName": "ประเภทบุคลากร"
+      },
+      "personnelStatus": {
+         "label": "สถานภาพบุคลากร",
+         "formName": "สถานภาพบุคลากร"
+      },
+      "workBranch": {
+         "label": "งาน",
+         "formName": "งาน"
+      },
+      "agency": {
+         "label": "หน่วยงานที่ปฏิบัติงาน",
+         "formName": "หน่วยงานที่ปฏิบัติงาน",
+         "positionCount": "จำนวนตำแหน่งงาน"
+      },
+      "position": {
+         "label": "ตำแหน่งงาน",
+         "formName": "ตำแหน่งงาน"
+      },
+      "academicPosition": {
+         "label": "ตำแหน่งทางวิชาการ",
+         "formName": "ตำแหน่งทางวิชาการ"
+      },
+      "contractType": {
+         "label": "ประเภทสัญญา",
+         "formName": "ประเภทสัญญา"
+      },
+      "leaveType": {
+         "label": "ประเภทการลา",
+         "formName": "ประเภทการลา",
+         "details": "รายละเอียดการลา",
+         "studyLeave": "ลาศึกษาต่อ",
+         "annualLeave": "ลาประจำปี"
+      },
+      "trainingType": {
+         "label": "ประเภทการฝึกอบรม",
+         "formName": "ประเภทการฝึกอบรม"
+      },
+      "educationLevel": {
+         "label": "ระดับการศึกษา",
+         "list": "รายการระดับการศึกษา",
+         "field": "ข้อมูลระดับการศึกษา",
+         "formName": "ข้อมูลระดับการศึกษา"
+      },
+      "educationCert": {
+         "label": "วุฒิการศึกษา",
+         "list": "รายการวุฒิการศึกษา",
+         "formName": "วุฒิการศึกษา"
+      },
+      "educationBranch": {
+         "label": "สาขาวิชา",
+         "list": "รายการสาขาวิชา",
+         "formName": "สาขาวิชา"
+      },
+      "educationInstitution": {
+         "label": "สถาบันการศึกษา",
+         "list": "รายการสถาบันการศึกษา",
+         "formName": "สถาบันการศึกษา"
+      },
+      "reportTopic": {
+         "label": "หัวข้อรายงานการศึกษาต่อ",
+         "field": "หัวข้อรายงาน",
+         "formName": "หัวข้อรายงาน"
+      },
+      "impactFactor": {
+         "label": "ระดับฐานข้อมูลวารสาร",
+         "list": "รายการระดับฐานข้อมูลวารสาร",
+         "formName": "ระดับฐานข้อมูลวารสาร"
+      },
+      "textbookImpactFactor": {
+         "label": "ระดับฐานข้อมูลหนังสือ/ตำรา",
+         "list": "รายการระดับฐานข้อมูลหนังสือ/ตำรา",
+         "formName": "ระดับฐานข้อมูลหนังสือ/ตำรา"
+      },
+      "inventionType": {
+         "label": "ประเภทสิ่งประดิษฐ์",
+         "list": "รายการประเภทสิ่งประดิษฐ์",
+         "formName": "ประเภทสิ่งประดิษฐ์"
+      }
+   }
+}

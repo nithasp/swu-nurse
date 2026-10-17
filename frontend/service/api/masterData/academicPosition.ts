@@ -1,6 +1,8 @@
+import type { MasterForm, MasterListFilters, MasterUpdateForm } from "~/models/masterData";
+
 export default {
    //ตำแหน่งทางวิชาการ
-   async fetchMasterAcademicPositionList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchMasterAcademicPositionList(filters: MasterListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -18,7 +20,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async createAcademicPosition(data: { nameTh: string }) {
+   async createAcademicPosition(data: MasterForm) {
       const req = {
          nameTh: data.nameTh,
       };
@@ -30,7 +32,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateAcademicPosition(data: { id: number; nameTh: string }) {
+   async updateAcademicPosition(data: MasterUpdateForm) {
       const req = {
          nameTh: data.nameTh,
       };

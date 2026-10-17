@@ -8,14 +8,14 @@
       }"
    >
       <div class="p-6">
-         <p class="text-primary-500 text-xl">เปลี่ยนรหัสผ่าน</p>
+         <p class="text-primary-500 text-xl">{{ $t("common.changePassword") }}</p>
          <div class="h-[1px] bg-primary-500 mt-2 mb-8"></div>
          <form class="grid grid-cols-1 sm:grid-cols-none justify-center gap-y-3 sm:gap-2">
             <div class="grid sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="pt-2 text-sm sm:text-right">รหัสผ่านใหม่<span class="text-red-500"> *</span> :</p>
+               <p class="pt-2 text-sm sm:text-right">{{ $t("common.newPassword") }}<span class="text-red-500"> *</span> :</p>
                <Input
                   type="password"
-                  placeholder="รหัสผ่านใหม่"
+                  :placeholder="$t('common.newPassword')"
                   class="text-sm flex flex-col sm:w-[260px]"
                   v-model="form.password"
                   heightClass="h-[38px]"
@@ -24,17 +24,17 @@
                />
             </div>
             <div class="grid sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="pt-2 text-sm sm:text-right">ยืนยันรหัสผ่านใหม่<span class="text-red-500"> *</span> :</p>
+               <p class="pt-2 text-sm sm:text-right">{{ $t("common.confirmNewPassword") }}<span class="text-red-500"> *</span> :</p>
                <Input
                   type="password"
-                  placeholder="ยืนยันรหัสผ่านใหม่"
+                  :placeholder="$t('common.confirmNewPassword')"
                   class="text-sm flex flex-col sm:w-[260px]"
                   v-model="form.confirmPassword"
                   heightClass="h-[38px]"
                   :requireInput="{
                      showMessage: form.confirmPassword && form.password !== form.confirmPassword ? true : validator.confirmPassword?.showMessage,
                      message:
-                        form.confirmPassword && form.password !== form.confirmPassword ? 'รหัสผ่านไม่ตรงกัน' : validator.confirmPassword?.message,
+                        form.confirmPassword && form.password !== form.confirmPassword ? $t('validation.passwordMismatch') : validator.confirmPassword?.message,
                   }"
                   @change="(event) => clearRequireOnChange({ value: event.target.value, key: 'confirmPassword' })"
                />
@@ -76,11 +76,11 @@ const form = ref({
 const validator = ref({
    password: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    confirmPassword: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
 });
 const resetForm = () => {
@@ -91,11 +91,11 @@ const resetForm = () => {
    validator.value = {
       password: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       confirmPassword: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
    };
    messageError.value = "";
@@ -149,11 +149,11 @@ const clearRequireOnChange = (options) => {
       if (options.key === "password") {
          if (form.value.password && !regexPassword.test(form.value.password)) {
             validator.value.password.showMessage = true;
-            validator.value.password.message = "รหัสผ่านต้องอยู่ระหว่าง 8-20 ตัว";
+            validator.value.password.message = "validation.passwordLength";
          }
          if (!form.value.password) {
             validator.value.password.showMessage = true;
-            validator.value.password.message = "กรอกข้อมูลไม่ครบถ้วน";
+            validator.value.password.message = "validation.incomplete";
          }
       }
    }

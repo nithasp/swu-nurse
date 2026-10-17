@@ -1,25 +1,11 @@
 import pool from '../database';
 import { Queryable, Row } from '../types/database.types';
-import { Paging } from '../types/pagination.types';
+import { Page, Paging } from '../types/pagination.types';
+import { LeaveReportFilters, TrainingReportFilters } from '../types/report.types';
 import { limitClause } from '../utils/paging';
 import { camelRows } from '../utils/rows';
 import { likePattern } from '../utils/text';
 import { LATEST_CURRENCY_JOIN } from './personnel.repository';
-
-export interface LeaveReportFilters {
-  keyword?: string | undefined;
-  agencyIds?: number[] | undefined;
-  leaveTypeIds?: number[] | undefined;
-  dateStart?: Date | undefined;
-  dateEnd?: Date | undefined;
-}
-
-export interface TrainingReportFilters {
-  agencyIds?: number[] | undefined;
-  trainingTypeIds?: number[] | undefined;
-  yearSql: string;
-  years: number[];
-}
 
 const LEAVE_JOINS = `
   JOIN users u ON u.id = l.user_id AND u.deleted_at IS NULL
@@ -46,11 +32,7 @@ function leaveWhere(filters: LeaveReportFilters, params: unknown[]): string {
 }
 
 export class ReportRepository {
-  async leaves(
-    filters: LeaveReportFilters,
-    paging: Paging,
-    db: Queryable = pool,
-  ): Promise<{ items: Row[]; total: number }> {
+  async leaves(filters: LeaveReportFilters, paging: Paging, db: Queryable = pool): Promise<Page<Row>> {
     const params: unknown[] = [];
     const where = leaveWhere(filters, params);
     const listParams = [...params];
@@ -70,11 +52,7 @@ export class ReportRepository {
   }
 
   // One row per person with at least one training in the year range, plus a count per year.
-  async trainings(
-    filters: TrainingReportFilters,
-    paging: Paging,
-    db: Queryable = pool,
-  ): Promise<{ items: Row[]; total: number }> {
+  async trainings(filters: TrainingReportFilters, paging: Paging, db: Queryable = pool): Promise<Page<Row>> {
     const params: unknown[] = [filters.years];
     const conditions = ['t.date_training_start IS NOT NULL', `${filters.yearSql} = ANY($1::int[])`];
     if (filters.agencyIds?.length)

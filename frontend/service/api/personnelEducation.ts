@@ -1,5 +1,8 @@
+import type { Paging } from "~/models/common";
+import type { PersonnelEducationBody, PersonnelEducationUpdateBody } from "~/models/personnelEducation";
+
 export default {
-   async fetchPersonnelEducationList(personnelId: string, filters: { offset: number; max: number }) {
+   async fetchPersonnelEducationList(personnelId: string, filters: Paging) {
       const { offset, max } = filters;
       const options = {
          method: "GET",
@@ -14,32 +17,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async addPersonnelEducation(
-      personnelId: string,
-      body: {
-         educationYearId: number;
-         educationLevelId: number;
-         educationInstitutionId: number;
-         educationCertificationId: number;
-         educationalBranchId: number;
-         dateStartEducation: string;
-         course: string;
-         yearFinishEducationId: number;
-         dateFinishEducation: string;
-         govCertify: boolean;
-         evaluate: boolean;
-         remark: string;
-         countryId: number;
-         avgGrade: number | string;
-         files: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-            filename?: string;
-            link?: string;
-         }[];
-      }
-   ) {
+   async addPersonnelEducation(personnelId: string, body: PersonnelEducationBody) {
       body = {
          ...body,
          avgGrade: body.avgGrade ? Number(body.avgGrade) : 0,
@@ -53,38 +31,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updatePersonnelEducation(
-      personnelId: string,
-      userEducationId: string,
-      body: {
-         educationYearId: number;
-         educationLevelId: number;
-         educationInstitutionId: number;
-         educationCertificationId: number;
-         educationalBranchId: number;
-         dateStartEducation: string;
-         course: string;
-         yearFinishEducationId: number;
-         dateFinishEducation: string;
-         govCertify: boolean;
-         evaluate: boolean;
-         remark: string;
-         countryId: number;
-         avgGrade: number | string;
-         files: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-            filename?: string;
-            link?: string;
-         }[];
-         filesDelete: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-         }[];
-      }
-   ) {
+   async updatePersonnelEducation(personnelId: string, userEducationId: string, body: PersonnelEducationUpdateBody) {
       body = {
          ...body,
          avgGrade: body.avgGrade ? Number(body.avgGrade) : 0,

@@ -1,0 +1,38 @@
+{
+   "reports": {
+      "trainingData": "Training",
+      "leave": "Leave",
+      "leaveRecords": "Leave records",
+      "allDepartments": "All departments",
+      "searchAllDepartments": "Search departments",
+      "leaveType": "Leave type",
+      "searchLeaveType": "Search leave types",
+      "leaveDateRange": "Leave dates from",
+      "workStartDate": "Start date",
+      "leaveDate": "Leave date",
+      "leaveAmount": "Leave days/hours",
+      "department": "Department",
+      "trainingStats": "Training statistics",
+      "workDepartment": "Department",
+      "searchWorkDepartment": "Search departments",
+      "trainingType": "Training type",
+      "searchTrainingType": "Search training types",
+      "prefix": "Title",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "position": "Position",
+      "academicPosition": "Academic position",
+      "qualification": "Qualification",
+      "trainingStartDate": "Start date",
+      "academic": {
+         "title": "Academic service projects integrated with teaching/research",
+         "searchEducationYear": "Search academic years",
+         "projectOrOwner": "Project name or owner",
+         "projectName": "Project name",
+         "projectOwner": "Project owner",
+         "teachingIntegration": "Integration with teaching",
+         "cultureIntegration": "Integration with arts and culture",
+         "researchIntegration": "Integration with research"
+      }
+   }
+}

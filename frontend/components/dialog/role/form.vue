@@ -9,11 +9,11 @@
       :initialFocus="removeAutoFocus"
    >
       <div class="p-6">
-         <p class="text-primary-500 text-xl">{{ actionMode == "edit" ? "แก้ไข" : actionMode == "create" ? "เพิ่ม" : "" }}สิทธิ์ผู้ใช้งาน</p>
+         <p class="text-primary-500 text-xl first-letter:uppercase">{{ $t(actionMode == "edit" ? "common.formTitle.edit" : actionMode == "create" ? "common.formTitle.create" : "common.formTitle.view", { name: $t("role.formName") }) }}</p>
          <div class="h-[1px] bg-primary-500 mt-2 mb-8"></div>
          <form class="grid grid-cols-1 sm:grid-cols-none justify-center gap-y-3 sm:gap-2">
             <div class="grid sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right mt-2">สถานะใช้งาน<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right mt-2">{{ $t("role.status") }}<span class="text-red-500"> *</span> :</p>
                <Select
                   class="w-[260px]"
                   v-model="form.enabled"
@@ -26,9 +26,9 @@
                />
             </div>
             <div class="grid sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right mt-2">ชื่อสิทธิ์ผู้ใช้งาน<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right mt-2">{{ $t("role.name") }}<span class="text-red-500"> *</span> :</p>
                <Input
-                  placeholder="ชื่อสิทธิ์ผู้ใช้งาน"
+                  :placeholder="$t('role.name')"
                   class="flex flex-col sm:w-[260px]"
                   v-model="form.name"
                   heightClass="h-[38px]"
@@ -38,14 +38,14 @@
                />
             </div>
             <div class="grid sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right mt-2">สิทธิ์การเข้าใช้งาน<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right mt-2">{{ $t("role.permission") }}<span class="text-red-500"> *</span> :</p>
                <SelectMulti
                   class="w-[260px]"
                   :options="permissionList"
                   v-model="form.permissionIds"
                   optionAttribute="name"
-                  searchablePlaceholder="ค้นหาสิทธิ์การเข้าใช้งาน"
-                  labelDefalut="-- เลือก --"
+                  :searchablePlaceholder="$t('role.searchPermission')"
+                  :labelDefalut="$t('common.selectPlaceholder')"
                   :labelDefalutIsPlaceholder="true"
                   :requireInput="{ showMessage: validator.permissionIds?.showMessage, message: validator.permissionIds?.message }"
                   :disabled="actionMode == 'view'"
@@ -65,8 +65,8 @@
    <DialogConfirm
       :isOpen="isOpenConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="fnSave"
    />
@@ -82,6 +82,7 @@ import SelectMulti from "~/components/form/selectMulti";
 import Select from "~/components/form/select";
 import useRoleAPI from "~/service/api/role";
 const { fetchRole, addRole, updateRole } = useRoleAPI;
+const { t } = useI18n();
 
 const props = defineProps({
    isOpen: Boolean,
@@ -110,30 +111,30 @@ const resetForm = () => {
    validator.value = {
       name: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       enabled: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       permissionIds: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
          type: "array",
       },
    };
 };
 
-const status = [
+const status = computed(() => [
    {
       value: "1",
-      name: "ใช้งาน",
+      name: t("common.active"),
    },
    {
       value: "0",
-      name: "ไม่ใช้งาน",
+      name: t("common.inactive"),
    },
-];
+]);
 
 const removeAutoFocus = ref(null);
 

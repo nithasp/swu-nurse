@@ -2,7 +2,7 @@
    <header class="md:flex md:justify-between md:items-center">
       <div class="flex items-center gap-2 pl-4 pr-6 py-2.5 rounded-xl bg-[#ffffffbf]">
          <img :src="academicIcon" alt="personal-work-report-icon1" class="w-8 h-8" />
-         <h1 class="text-xl text-[#333]">งานบริการวิชาการ</h1>
+         <h1 class="text-xl text-[#333]">{{ $t("academicServices.title") }}</h1>
       </div>
       <div class="mt-4 md:mt-0 flex items-center gap-3">
          <ButtonImport :items="dropdownItems" />
@@ -14,15 +14,15 @@
    <div class="mt-5 mb-[14px] px-4 py-5 rounded-lg bg-white flex justify-between items-center flex-wrap">
       <div class="w-full xl:flex xl:w-10/12 xl:gap-3.5">
          <div class="xl:max-w-[280px] xl:w-full">
-            <p class="text-sm text-[#344054] mb-1.5">ค้นหา</p>
-            <Input v-model="filtersAcademicServices.keyword" placeholder="ค้นหา" class="flex flex-col w-full text-sm"
+            <p class="text-sm text-[#344054] mb-1.5">{{ $t("common.search") }}</p>
+            <Input v-model="filtersAcademicServices.keyword" :placeholder="$t('common.search')" class="flex flex-col w-full text-sm"
                heightClass="h-[38px]" placeholderColor="text-gray-100" @keyup="handleSearchPress" />
          </div>
          <div class="flex gap-3.5 mt-3.5 xl:max-w-[164px] xl:w-full xl:mt-0">
             <div class="w-full">
-               <p class="text-sm text-[#344054] mb-1.5">ปีการศึกษา</p>
-               <USelectMenu v-model="educationYears" :options="educationYearList" placeholder="ทั้งหมด" multiple
-                  searchable searchable-placeholder="ค้นหาปีการศึกษา" value-attribute="id" option-attribute="nameTh"
+               <p class="text-sm text-[#344054] mb-1.5">{{ $t("year.education") }}</p>
+               <USelectMenu v-model="educationYears" :options="educationYearList" :placeholder="$t('common.all')" multiple
+                  searchable :searchable-placeholder="$t('academicServices.searchEducationYear')" value-attribute="id" option-attribute="nameTh"
                   :search-attributes="['nameTh']" :ui="{
                      base: 'h-[38px] border border-gray-100 focus:border-primary-50 focus:!ring-0',
                      rounded: 'rounded-lg',
@@ -49,9 +49,9 @@
 
          <div class="mt-3.5 sm:flex sm:gap-3.5 xl:w-full xl:mt-0">
             <div class="w-full sm:w-1/2 xl:max-w-[200px] xl:w-full">
-               <p class="text-sm text-[#344054] mb-1.5">แหล่งที่มาของงบประมาณ</p>
-               <USelectMenu v-model="budgetSourceIds" :options="budgetSourceList" placeholder="ทั้งหมด" multiple
-                  searchable searchable-placeholder="ค้นหาแหล่งที่มาของงบประมาณ" value-attribute="id"
+               <p class="text-sm text-[#344054] mb-1.5">{{ $t("academicServices.budgetSource") }}</p>
+               <USelectMenu v-model="budgetSourceIds" :options="budgetSourceList" :placeholder="$t('common.all')" multiple
+                  searchable :searchable-placeholder="$t('academicServices.searchBudgetSource')" value-attribute="id"
                   option-attribute="name" :search-attributes="['name']" :ui="{
                      base: 'h-[38px] border border-gray-100 focus:border-primary-50 focus:!ring-0',
                      rounded: 'rounded-lg',
@@ -75,9 +75,9 @@
                </USelectMenu>
             </div>
             <div class="w-full sm:w-1/2 mt-3.5 sm:mt-0 xl:max-w-[220px] xl:w-full">
-               <p class="text-sm text-[#344054] mb-1.5">ข้อมูลเจ้าของโครงการ</p>
-               <USelectMenu v-model="academicServicesOwners" :options="academicServicesOwnerList" placeholder="ทั้งหมด"
-                  multiple searchable searchable-placeholder="ค้นหาข้อมูลเจ้าของโครงการ" value-attribute="id"
+               <p class="text-sm text-[#344054] mb-1.5">{{ $t("academicServices.owner") }}</p>
+               <USelectMenu v-model="academicServicesOwners" :options="academicServicesOwnerList" :placeholder="$t('common.all')"
+                  multiple searchable :searchable-placeholder="$t('academicServices.searchOwner')" value-attribute="id"
                   option-attribute="name" :search-attributes="['name']" :ui="{
                      base: 'h-[38px] border border-gray-100 focus:border-primary-50 focus:!ring-0',
                      rounded: 'rounded-lg',
@@ -113,7 +113,7 @@
       <div class="tablet:flex tablet:justify-between">
          <div class="flex items-center gap-5">
             <SelectShowList :setShowList="setShowList" />
-            <p class="text-gray-400 text-sm">{{ formatCurrency(total) }} รายการ</p>
+            <p class="text-gray-400 text-sm">{{ $t("common.itemCount", { count: formatCurrency(total) }) }}</p>
          </div>
          <div class="mobile:flex mobile:gap-3 mt-4 tablet:mt-0">
             <ButtonExport @click="clickExport()" />
@@ -140,35 +140,35 @@
          }" :sortButton="{
             size: 'xs',
          }" :columns="[
-            { key: 'id', label: 'ลำดับ' },
+            { key: 'id', label: $t('common.order') },
             {
                key: 'educationYear',
-               label: 'ปีการศึกษา',
+               label: $t('year.education'),
                class: 'min-w-[120px]',
             },
             {
                key: 'name',
-               label: 'ชื่อโครงการ',
+               label: $t('academicServices.projectName'),
                class: 'min-w-[120px]',
             },
 
             {
                key: 'budgetSource',
-               label: 'แหล่งที่มาของงบประมาณ',
+               label: $t('academicServices.budgetSource'),
                class: 'min-w-[180px]',
             },
             {
                key: 'owner',
-               label: 'ข้อมูลเจ้าของโครงการ',
+               label: $t('academicServices.owner'),
                class: 'min-w-[180px]',
             },
-            { key: 'actions', label: 'จัดการ', class: 'min-w-10' },
+            { key: 'actions', label: $t('common.actions'), class: 'min-w-10' },
          ]" :rows="academicServicesList" :loading="isLoading" :loading-state="{
                icon: 'i-heroicons-arrow-path-20-solid',
-               label: 'กำลังโหลด...',
+               label: $t('common.loading'),
             }" :empty-state="{
                icon: 'i-heroicons-circle-stack-20-solid',
-               label: 'ไม่มีข้อมูล',
+               label: $t('common.noData'),
             }" :progress="{ color: 'primary', animation: 'carousel' }">
             <template #id-data="{ index }">
                <p>{{ filtersAcademicServices.offset + (index + 1) }}</p>
@@ -188,11 +188,11 @@
    <AcademicServicesForm :isOpen="isDialogAcademicServicesFormOpen"
       :setDialogAcademicServicesForm="setDialogAcademicServicesForm" :actionMode="actionMode" :academicId="academicId"
       :budgetSourceType="budgetSourceType" :budgetSourceCode="budgetSourceCode" :btnOpenForm="btnOpenForm" />
-   <DialogConfirm :isOpen="isDialogConfirmOpen" :setDialog="setDialogConfirm" title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก" icon="danger"
+   <DialogConfirm :isOpen="isDialogConfirmOpen" :setDialog="setDialogConfirm" :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')" icon="danger"
       :btnAction="handleDeleteAcademicService" />
    <DialogSuccess :type="'success'" :isOpen="isOpenSubmit" v-model:show="isOpenSubmit" :setDialog="setDialogSuccess"
-      title="นำเข้าข้อมูลสำเร็จ" :btnAction="fnClose" />
+      :title="$t('message.importDone')" :btnAction="fnClose" />
 </template>
 
 <script setup>
@@ -216,6 +216,7 @@ import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchEducationYearList, fetchBudgetSourceList } = useMasterDataAPI;
 
 const toast = useToast();
+const { t } = useI18n();
 const actionMode = ref("");
 const budgetSourceType = ref("");
 const budgetSourceCode = ref("");
@@ -246,7 +247,7 @@ const genMenuTable = (row) => {
    const result = [
       [
          {
-            label: "ดู",
+            label: t("common.view"),
             icon: "i-heroicons-eye",
             click: () => {
                academicId.value = row.id;
@@ -255,7 +256,7 @@ const genMenuTable = (row) => {
             },
          },
          {
-            label: "แก้ไข",
+            label: t("common.edit"),
             icon: "i-heroicons-pencil-square",
             click: () => {
                academicId.value = row.id;
@@ -266,7 +267,7 @@ const genMenuTable = (row) => {
       ],
       [
          {
-            label: "ลบ",
+            label: t("common.delete"),
             icon: "i-heroicons-trash",
             click: () => {
                academicId.value = row.id;
@@ -291,19 +292,19 @@ const academicServicesList = ref([]);
 const academicServicesOwnerList = ref([
    {
       id: "",
-      name: "ทั้งหมด",
+      name: t("common.all"),
    },
 ]);
 const educationYearList = ref([
    {
       id: "",
-      nameTh: "ทั้งหมด",
+      nameTh: t("common.all"),
    },
 ]);
 const budgetSourceList = ref([
    {
       id: "",
-      name: "ทั้งหมด",
+      name: t("common.all"),
    },
 ]);
 
@@ -464,25 +465,25 @@ const setDialogSuccess = (status) => {
    isOpenSubmit.value = status;
 };
 
-const dropdownItems = [
+const dropdownItems = computed(() => [
    [
       {
          id: "download",
-         label: "ดาวน์โหลด Template",
+         label: t("common.downloadTemplate"),
          click: async () => {
-            exportFile("/academic/template", "งานบริการวิชาการ-template");
+            exportFile("/academic/template", `${t("academicServices.exportName")}-template`);
          },
       },
       {
          id: "import",
-         label: "Import",
+         label: t("common.importFile"),
          click: () => {
             input_file_academic_import.value.value = null;
             input_file_academic_import.value.click();
          },
       },
    ],
-];
+]);
 
 const handleChangeFile = async (e) => {
    isLoading.value = true;
@@ -510,6 +511,6 @@ const clickExport = () => {
       url += `&ownerIds=${ownerIds}`;
    }
 
-   exportFile(url, `งานบริการวิชาการ-${dateFormExport()}`);
+   exportFile(url, `${t("academicServices.exportName")}-${dateFormExport()}`);
 };
 </script>

@@ -19,7 +19,7 @@
          </svg>
       </div>
       <div class="flex items-center mt-2" v-if="requireInput?.showMessage">
-         <label class="text-error-500 text-sm">{{ requireInput.message }}</label>
+         <label class="text-error-500 text-sm">{{ requireInput.message && $t(requireInput.message) }}</label>
       </div>
 
       <div class="container">
@@ -32,6 +32,7 @@
 import AirDatepicker from "air-datepicker";
 import "air-datepicker/air-datepicker.css";
 import localeTh from "air-datepicker/locale/th";
+import localeEn from "air-datepicker/locale/en";
 
 const props = defineProps({
    modelValue: {
@@ -51,6 +52,12 @@ const props = defineProps({
 const emit = defineEmits(["update:modelValue"]);
 let airDatepicker = null;
 // const dateSelected = ref(null);
+
+const { t, locale } = useI18n();
+const pickerLocale = () => (locale.value == "th" ? localeTh : localeEn);
+watch(locale, () => {
+   airDatepicker?.update({ locale: pickerLocale() });
+});
 
 watch(
    () => props.minDate,
@@ -83,13 +90,13 @@ watch(
 onMounted(() => {
    const option = {
       container: `.${props.inputId}-container`,
-      locale: localeTh,
+      locale: pickerLocale(),
       startDate: props.modelValue ? new Date(props.modelValue) : new Date(),
       autoClose: true,
       timepicker: props.showTime,
       navTitles: {
          days(dp) {
-            return `${dp.viewDate.toLocaleString("th-TH", { month: "long" })}, ${dp.viewDate.getFullYear() + 543}`;
+            return `${dp.viewDate.toLocaleString(locale.value == "th" ? "th-TH" : "en-US", { month: "long" })}, ${dp.viewDate.getFullYear() + 543}`;
          },
          months(dp) {
             return `${dp.viewDate.getFullYear() + 543}`;
@@ -138,7 +145,7 @@ onMounted(() => {
          const airDatepickerContainer = document.querySelector('.air-datepicker');
          const div = document.createElement("div");
          div.classList.add("clear-btn");
-         const text = document.createTextNode("ล้างค่า");
+         const text = document.createTextNode(t("common.clear"));
          div.appendChild(text);
 
          airDatepickerContainer.appendChild(div)
@@ -151,6 +158,7 @@ onMounted(() => {
                   airDatepickerContainer.removeChild(div);
                }
             });
+            firstDiv.textContent = t("common.clear");
          }
          div.addEventListener("click", () => {
             emit("update:modelValue", '');

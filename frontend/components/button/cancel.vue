@@ -1,5 +1,5 @@
 <template>
-   <UButton color="white" variant="solid" label="ยกเลิก" block class="rounded-lg w-full h-10 sm:w-[108px] border border-gray-100 !ring-0">
+   <UButton color="white" variant="solid" :label="$t('common.cancel')" block class="rounded-lg w-full h-10 sm:w-[108px] border border-gray-100 !ring-0">
       <template #leading>
          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g clip-path="url(#clip0_296_17390)">

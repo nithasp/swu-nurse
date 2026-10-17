@@ -1,21 +1,12 @@
 import pool from '../database';
 import { Queryable, Row } from '../types/database.types';
-import { Paging } from '../types/pagination.types';
+import { Page, Paging } from '../types/pagination.types';
+import { PersonnelFilters } from '../types/personnel.types';
+import { ColumnSpec } from '../types/subResource.types';
 import { limitClause } from '../utils/paging';
 import { camelRow, camelRows } from '../utils/rows';
 import { likePattern } from '../utils/text';
-import { col, ColumnSpec, coerce } from './subResource.repository';
-
-export interface PersonnelFilters {
-  keyword?: string | undefined;
-  agencyIds?: number[] | undefined;
-  personnelStatusIds?: number[] | undefined;
-  personnelTypeIds?: number[] | undefined;
-  dateStartedAtSwuA?: Date | undefined;
-  dateStartedAtSwuB?: Date | undefined;
-  userIds?: number[] | undefined;
-  enabledOnly?: boolean | undefined;
-}
+import { col, coerce } from './subResource.repository';
 
 export const PERSONNEL_INFO_COLUMNS: ColumnSpec[] = [
   col('prefixId', 'id'),
@@ -166,11 +157,7 @@ export class PersonnelRepository {
     ]);
   }
 
-  async shortList(
-    keyword: string | undefined,
-    paging: Paging,
-    db: Queryable = pool,
-  ): Promise<{ items: Row[]; total: number }> {
+  async shortList(keyword: string | undefined, paging: Paging, db: Queryable = pool): Promise<Page<Row>> {
     const params: unknown[] = [];
     const filters: PersonnelFilters = { keyword, enabledOnly: true };
     const [{ rows }, total] = await Promise.all([

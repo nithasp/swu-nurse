@@ -1,6 +1,8 @@
+import type { MasterListFilters, PrefixForm, PrefixUpdateForm } from "~/models/masterData";
+
 export default {
    //คำนำหน้าชื่อ
-   async fetchMasterPrefixList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchMasterPrefixList(filters: MasterListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -18,7 +20,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async createPrefix(data: { nameTh: string; nameEn: string }) {
+   async createPrefix(data: PrefixForm) {
       const req = {
          nameTh: data.nameTh,
          nameEn: data.nameEn,
@@ -31,7 +33,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updatePrefix(data: { id: number; nameTh: string; nameEn: string }) {
+   async updatePrefix(data: PrefixUpdateForm) {
       const req = {
          nameTh: data.nameTh,
          nameEn: data.nameEn,

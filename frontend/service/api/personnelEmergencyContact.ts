@@ -1,3 +1,5 @@
+import type { PersonnelEmergencyBody } from "~/models/personnelEmergencyContact";
+
 export default {
     async fetchPersonnelEmergency(id: string) {
        const options = {
@@ -7,52 +9,7 @@ export default {
        return await fetchApi(options);
     },
 
-    async addUpdatePersonnelEmergency(
-       personnelId: string,
-       body: {
-          emergencyContact: {
-             prefix: string;
-             firstname: string;
-             middlename: string;
-             lastname: string;
-             relationship: string;
-             workplace: {
-                houseNo: string;
-                village: string;
-                floor: string;
-                soi: string;
-                moo: string;
-                room: string;
-                street: string;
-                districtId: number;
-                subDistrictId: number;
-                provinceId: number;
-                zipcode: string;
-                branch: string;
-                tel: string;
-                fax: string;
-                building: string;
-             };
-             currentAddress: {
-                houseNo: string;
-                village: string;
-                floor: string;
-                soi: string;
-                moo: string;
-                room: string;
-                street: string;
-                subDistrictId: number;
-                districtId: number;
-                provinceId: number;
-                zipcode: string;
-                branch: string;
-                tel: string;
-                fax: string;
-                building: string;
-             };
-          };
-       }
-    ) {
+    async addUpdatePersonnelEmergency(personnelId: string, body: PersonnelEmergencyBody) {
        const options = {
           method: "POST",
           url: `/personnel/${personnelId}/emergency/`,

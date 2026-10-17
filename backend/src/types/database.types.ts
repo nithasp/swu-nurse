@@ -13,3 +13,9 @@ export interface PostgresError {
 }
 
 export type Row = Record<string, unknown>;
+
+// A SQL fragment plus its positional parameters, for callers that narrow a repository query.
+export interface SqlCondition {
+  sql: string;
+  params: unknown[];
+}

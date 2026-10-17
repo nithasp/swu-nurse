@@ -10,9 +10,13 @@ const toast = {
 import moment from "moment";
 import "moment/dist/locale/th";
 
+const t = (key) => useNuxtApp().$i18n.t(key);
+// the API answers in the same language as the UI (messages shown in toasts come from it)
+const languageHeader = () => ({ "Accept-Language": useNuxtApp().$i18n.locale.value });
+
 export const fetchApi = async (options) => {
    const token = useCookie("swuNurseAccessToken");
-   const headers = {};
+   const headers = languageHeader();
 
    if (options.tokenTemp) {
       headers["Authorization"] = `Bearer ${options.tokenTemp}`;
@@ -35,7 +39,7 @@ export const fetchApi = async (options) => {
    }
 
    const res = await $fetch(options.url, optionFetch).catch(
-      (error) => error.data || { code: 50300, message: "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาลองใหม่อีกครั้ง", responseObject: null }
+      (error) => error.data || { code: 50300, message: t("message.connectionError"), responseObject: null }
    );
 
    if (res.code == 20000) {
@@ -65,7 +69,7 @@ export const fetchApi = async (options) => {
 
 export const fetchApiDownloadExcel = async (url, fileName, auth = true) => {
    const token = useCookie("swuNurseAccessToken");
-   let headers = { "Content-Type": "application/json" };
+   let headers = { "Content-Type": "application/json", ...languageHeader() };
    if (auth) {
       headers["Authorization"] = `Bearer ${token.value}`;
    }
@@ -87,10 +91,10 @@ export const fetchApiDownloadExcel = async (url, fileName, auth = true) => {
       document.body.appendChild(a);
       a.click();
       window.URL.revokeObjectURL(downloadUrl);
-      toast.add({ title: "พิมพ์รายงานสำเร็จ", color: "green" });
+      toast.add({ title: t("message.exportSuccess"), color: "green" });
    } else {
       if (res.status == 403) {
-         toast.add({ title: "เกิดข้อผิดพลาด หมดอายุการใช้งาน", color: "red" });
+         toast.add({ title: t("message.sessionExpired"), color: "red" });
       } else {
          toast.add({ title: res.message, color: "red" });
       }

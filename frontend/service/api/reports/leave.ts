@@ -1,5 +1,7 @@
+import type { LeaveReportFilters } from "~/models/reports/leave";
+
 export default {
-   async fetchPersonnelLeaveReport(filters: { offset: number; max: number; keyword: string; agencies: any[]; leaveType: any[]; dateStart: string; dateEnd: string }) {
+   async fetchPersonnelLeaveReport(filters: LeaveReportFilters) {
       const { offset, max, keyword, agencies, leaveType, dateStart, dateEnd } = filters;
       const options = {
          method: "GET",

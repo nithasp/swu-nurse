@@ -9,16 +9,16 @@
       :initialFocus="removeAutoFocus"
    >
       <div class="p-6">
-         <p class="text-primary-500 text-xl">{{ actionMode == "edit" ? "แก้ไข" : actionMode == "create" ? "เพิ่ม" : "" }}งานวิจัย (ภายใน/ภายนอก)</p>
+         <p class="text-primary-500 text-xl first-letter:uppercase">{{ $t(actionMode == "edit" ? "common.formTitle.edit" : actionMode == "create" ? "common.formTitle.create" : "common.formTitle.view", { name: $t("researchWork.research.formName") }) }}</p>
          <div class="h-[1px] bg-primary-500 mt-2 mb-8"></div>
          <form v-if="!loadingForm" class="grid grid-cols-1 tablet:grid-cols-none justify-center gap-y-3 tablet:gap-2">
             <div class="grid items-center tablet:items-start tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">วันที่เริ่มงานวิจัย<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("researchWork.form.researchStartDate") }}<span class="text-red-500"> *</span> :</p>
                <div class="tablet:w-[310px]">
                   <Datepicker
                      inputId="datePublish"
                      v-model="form.datePublish"
-                     placeholder="วัน/เดือน/ปี"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      class="w-full tablet:w-auto"
                      :requireInput="{ showMessage: validator.datePublish?.showMessage, message: validator.datePublish?.message }"
@@ -27,15 +27,15 @@
                </div>
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">ปีงบประมาณ :</p>
+               <p class="text-sm tablet:text-right">{{ $t("year.budget") }} :</p>
                <Input class="flex flex-col tablet:w-[310px]" heightClass="h-[38px]" disabled :value="budgetYear" />
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">ปีการศึกษา :</p>
+               <p class="text-sm tablet:text-right">{{ $t("year.education") }} :</p>
                <Input class="flex flex-col tablet:w-[310px]" heightClass="h-[38px]" disabled :value="educationYear" />
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">ข้อมูลหัวหน้าโครงการวิจัย<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("researchWork.form.leaderInfo") }}<span class="text-red-500"> *</span> :</p>
                <div class="flex gap-2 flex-wrap">
                   <Select
                      class="w-full tablet:w-[190px]"
@@ -43,7 +43,7 @@
                      :options="personnelInExternalList"
                      attributeValue="id"
                      attributeOption="typeTh"
-                     placeholder="บุคลากรภายใน/นอก"
+                     :placeholder="$t('researchWork.form.personnelSource')"
                      :requireInput="{ showMessage: validator.personnelType?.showMessage, message: validator.personnelType?.message }"
                      :disabled="actionMode == 'view'"
                   />
@@ -53,8 +53,8 @@
                      :options="prefixList"
                      attributeValue="id"
                      attributeOption="nameTh"
-                     placeholder="คำนำหน้าชื่อ"
-                     searchablePlaceholder="ค้นหาคำนำหน้าชื่อ"
+                     :placeholder="$t('common.prefix')"
+                     :searchablePlaceholder="$t('common.searchPrefix')"
                      :requireInput="{ showMessage: validator.prefix?.showMessage, message: validator.prefix?.message }"
                      :disabled="actionMode == 'view'"
                   />
@@ -65,15 +65,15 @@
                      :options="membersOfLeaderList"
                      attributeValue="id"
                      attributeOption="name"
-                     placeholder="-- เลือก --"
-                     searchablePlaceholder="ค้นหาหัวหน้าโครงการวิจัย"
+                     :placeholder="$t('common.selectPlaceholder')"
+                     :searchablePlaceholder="$t('researchWork.form.searchLeader')"
                      :requireInput="{ showMessage: validator.userId?.showMessage, message: validator.userId?.message }"
                      :disabled="actionMode == 'view'"
                   />
                   <Input
                      v-else
                      v-model="form.leader.leaderName"
-                     placeholder="ชื่อ"
+                     :placeholder="$t('researchWork.form.name')"
                      class="w-full tablet:w-[200px]"
                      heightClass="h-[38px]"
                      @change="(event) => clearRequireOnChange(validator, { value: event.target.value, key: 'leaderName' })"
@@ -83,7 +83,7 @@
                </div>
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">ข้อมูลผู้ร่วมโครงการวิจัย :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("researchWork.form.memberInfo") }} :</p>
                <div class="flex gap-2 flex-wrap">
                   <Select
                      class="w-full tablet:w-[190px]"
@@ -91,7 +91,7 @@
                      :options="personnelInExternalList"
                      attributeValue="id"
                      attributeOption="typeTh"
-                     placeholder="บุคลากรภายใน/นอก"
+                     :placeholder="$t('researchWork.form.personnelSource')"
                      :requireInput="{ showMessage: validatorMember.personnelType?.showMessage, message: validatorMember.personnelType?.message }"
                      :disabled="actionMode == 'view'"
                   />
@@ -101,8 +101,8 @@
                      :options="prefixList"
                      attributeValue="id"
                      attributeOption="nameTh"
-                     placeholder="คำนำหน้าชื่อ"
-                     searchablePlaceholder="ค้นหาคำนำหน้าชื่อ"
+                     :placeholder="$t('common.prefix')"
+                     :searchablePlaceholder="$t('common.searchPrefix')"
                      :requireInput="{ showMessage: validatorMember.positionId?.showMessage, message: validatorMember.positionId?.message }"
                      :disabled="actionMode == 'view'"
                   />
@@ -112,8 +112,8 @@
                      :options="positionList"
                      attributeValue="id"
                      attributeOption="name"
-                     placeholder="คำนำหน้าชื่อ"
-                     searchablePlaceholder="ค้นหาคำนำหน้าชื่อ"
+                     :placeholder="$t('common.prefix')"
+                     :searchablePlaceholder="$t('common.searchPrefix')"
                      :requireInput="{ showMessage: validatorMember.positionId?.showMessage, message: validatorMember.positionId?.message }"
                      :disabled="actionMode == 'view'"
                   /> -->
@@ -125,14 +125,14 @@
                         :options="membersList"
                         attributeValue="id"
                         attributeOption="name"
-                        placeholder="-- เลือก --"
-                        searchablePlaceholder="ค้นหาผู้ร่วมโครงการวิจัย"
+                        :placeholder="$t('common.selectPlaceholder')"
+                        :searchablePlaceholder="$t('researchWork.form.searchMember')"
                         :requireInput="{ showMessage: validatorMember.userId?.showMessage, message: validatorMember.userId?.message }"
                         :disabled="actionMode == 'view'"
                      />
                      <Input
                         v-else
-                        placeholder="ชื่อ"
+                        :placeholder="$t('researchWork.form.name')"
                         class="w-full tablet:w-[200px]"
                         heightClass="h-[38px]"
                         v-model="form.memberTemp.name"
@@ -152,8 +152,8 @@
                      :options="prefixList"
                      attributeValue="id"
                      attributeOption="name"
-                     placeholder="คำนำหน้าชื่อ"
-                     searchablePlaceholder="ค้นหาคำนำหน้าชื่อ"
+                     :placeholder="$t('common.prefix')"
+                     :searchablePlaceholder="$t('common.searchPrefix')"
                      :disabled="actionMode == 'view'"
                   />
                   <!-- <Select
@@ -162,8 +162,8 @@
                      :options="positionList"
                      attributeValue="id"
                      attributeOption="name"
-                     placeholder="คำนำหน้าชื่อ"
-                     searchablePlaceholder="ค้นหาคำนำหน้าชื่อ"
+                     :placeholder="$t('common.prefix')"
+                     :searchablePlaceholder="$t('common.searchPrefix')"
                      :disabled="actionMode == 'view'"
                   /> -->
                   <div
@@ -178,10 +178,10 @@
                </div>
             </div>
             <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-2">ชื่องานวิจัย <span class="text-red-500" v-if="actionMode != 'view'"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-2">{{ $t("researchWork.form.researchName") }} <span class="text-red-500" v-if="actionMode != 'view'"> *</span> :</p>
                <Textarea
                   v-model="form.name"
-                  placeholder="ชื่องานวิจัย"
+                  :placeholder="$t('researchWork.form.researchName')"
                   rows="3"
                   class="tablet:w-[310px]"
                   :requireInput="{ showMessage: validator.name?.showMessage, message: validator.name?.message }"
@@ -190,9 +190,9 @@
                />
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">เลขที่สัญญา :</p>
+               <p class="text-sm tablet:text-right">{{ $t("researchWork.form.contractNumber") }} :</p>
                <Input
-                  placeholder="เลขที่สัญญา"
+                  :placeholder="$t('researchWork.form.contractNumber')"
                   class="flex flex-col tablet:w-[310px]"
                   v-model="form.contractNumber"
                   heightClass="h-[38px]"
@@ -200,12 +200,12 @@
                />
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">ระยะเวลาสัญญา :</p>
+               <p class="text-sm tablet:text-right">{{ $t("researchWork.form.contractPeriod") }} :</p>
                <div class="flex items-center tablet:w-[310px] flex-col tablet:flex-row gap-y-2">
                   <Datepicker
                      inputId="dateContractStart"
                      v-model="form.dateContractStart"
-                     placeholder="วัน/เดือน/ปี"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      class="w-full tablet:w-auto"
                      :disabled="actionMode == 'view'"
@@ -214,7 +214,7 @@
                   <Datepicker
                      inputId="dateContractEnd"
                      v-model="form.dateContractEnd"
-                     placeholder="วัน/เดือน/ปี"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      class="w-full tablet:w-auto"
                      :minDate="form.dateContractStart"
@@ -223,22 +223,22 @@
                </div>
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">แหล่งทุน :</p>
+               <p class="text-sm tablet:text-right">{{ $t("researchWork.form.funding") }} :</p>
                <Select
                   class="w-full tablet:w-[310px]"
                   v-model="form.fundingId"
                   :options="fundingList"
                   attributeValue="id"
                   attributeOption="nameTh"
-                  placeholder="-- เลือก --"
-                  searchablePlaceholder="ค้นหาแหล่งทุน"
+                  :placeholder="$t('common.selectPlaceholder')"
+                  :searchablePlaceholder="$t('researchWork.form.searchFunding')"
                   :disabled="actionMode == 'view'"
                />
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">ผู้ให้ทุน :</p>
+               <p class="text-sm tablet:text-right">{{ $t("researchWork.form.funder") }} :</p>
                <Input
-                  placeholder="ผู้ให้ทุน"
+                  :placeholder="$t('researchWork.form.funder')"
                   class="flex flex-col tablet:w-[310px]"
                   v-model="form.budgetSponser"
                   heightClass="h-[38px]"
@@ -246,9 +246,9 @@
                />
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">งบประมาณที่ได้รับ :</p>
+               <p class="text-sm tablet:text-right">{{ $t("researchWork.form.budgetReceived") }} :</p>
                <Input
-                  placeholder="งบประมาณที่ได้รับ"
+                  :placeholder="$t('researchWork.form.budgetReceived')"
                   class="flex flex-col tablet:w-[310px]"
                   v-model="form.budgetAmount"
                   heightClass="h-[38px]"
@@ -258,9 +258,9 @@
                />
             </div>
             <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-2">หนังสือรับรองของจริยธรรมในมนุษย์ :</p>
+               <p class="text-sm tablet:text-right mt-2">{{ $t("researchWork.form.ethicsCertificate") }} :</p>
                <Input
-                  placeholder="หนังสือรับรอง"
+                  :placeholder="$t('researchWork.form.certificate')"
                   class="flex flex-col tablet:w-[310px]"
                   v-model="form.humanEthicsCertificate"
                   heightClass="h-[38px]"
@@ -268,7 +268,7 @@
                />
             </div>
             <div v-if="actionMode != 'view' && form.files.length < 3" class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right tablet:mt-2.5">บทคัดย่อ :</p>
+               <p class="text-sm tablet:text-right tablet:mt-2.5">{{ $t("researchWork.form.abstract") }} :</p>
                <div>
                   <ButtonChooseFile :action="selectFile" />
                   <input type="file" accept=".xlsx, .docx, .pdf" id="input_file_research" multiple class="hidden" @change="changeFile" />
@@ -276,7 +276,7 @@
             </div>
             <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
                <div>
-                  <p v-if="actionMode == 'view' || form.files.length == 3" class="text-sm tablet:text-right tablet:mt-2">บทคัดย่อ :</p>
+                  <p v-if="actionMode == 'view' || form.files.length == 3" class="text-sm tablet:text-right tablet:mt-2">{{ $t("researchWork.form.abstract") }} :</p>
                </div>
                <div class="flex flex-wrap gap-2">
                   <div
@@ -294,26 +294,26 @@
             </div>
 
             <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1 mt-3">
-               <p class="text-sm tablet:text-right mt-2">แหล่งตีพิมพ์ :</p>
-               <Textarea v-model="form.publisher" placeholder="แหล่งตีพิมพ์" rows="3" class="tablet:w-[310px]" :disabled="actionMode == 'view'" />
+               <p class="text-sm tablet:text-right mt-2">{{ $t("researchWork.form.publisher") }} :</p>
+               <Textarea v-model="form.publisher" :placeholder="$t('researchWork.form.publisher')" rows="3" class="tablet:w-[310px]" :disabled="actionMode == 'view'" />
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">ระดับฐานข้อมูลวารสารระดับชาติ และนานาชาติ ( Impact factor ) :</p>
+               <p class="text-sm tablet:text-right">{{ $t("researchWork.form.journalImpactFactor") }} :</p>
                <Select
                   class="w-full tablet:w-[310px]"
                   v-model="form.impactFactorId"
                   :options="impactFactorList"
                   attributeValue="id"
                   attributeOption="nameTh"
-                  placeholder="-- เลือก --"
-                  searchablePlaceholder="ค้นหา Impact factor"
+                  :placeholder="$t('common.selectPlaceholder')"
+                  :searchablePlaceholder="$t('researchWork.form.searchImpactFactor')"
                   :disabled="actionMode == 'view'"
                />
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">ค่าน้ำหนักของวารสาร :</p>
+               <p class="text-sm tablet:text-right">{{ $t("researchWork.form.journalWeight") }} :</p>
                <Input
-                  placeholder="ค่าน้ำหนักของวารสาร"
+                  :placeholder="$t('researchWork.form.journalWeight')"
                   class="flex flex-col tablet:w-[310px]"
                   v-model="form.weight"
                   heightClass="h-[38px]"
@@ -323,9 +323,9 @@
                />
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">เงินรางวัล / ค่าตีพิมพ์ :</p>
+               <p class="text-sm tablet:text-right">{{ $t("researchWork.form.reward") }} :</p>
                <Input
-                  placeholder="เงินรางวัล / ค่าตีพิมพ์"
+                  :placeholder="$t('researchWork.form.reward')"
                   class="flex flex-col tablet:w-[310px]"
                   v-model="form.cost"
                   heightClass="h-[38px]"
@@ -349,24 +349,24 @@
    <DialogConfirm
       :isOpen="isOpenConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="fnSave"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteMember"
       :setDialog="setDialogDeleteMember"
-      title="ลบข้อมูล"
-      desc="คุณต้องการลบข้อมูลนี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteRecord')"
+      :desc="$t('common.confirmDelete')"
       icon="danger"
       :btnAction="fnDeleteMember"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteFile"
       :setDialog="setDialogDeleteFile"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="fnDeleteFile"
    />
@@ -391,6 +391,7 @@ const { fetchResearch, addResearch, updateResearch } = useResearchAPI;
 
 import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchPersonnelInExternalList, fetchPrefixList, fetchPositionList, fetchMembersList, fetchFundingList, fetchImpactFactorList } = useMasterDataAPI;
+const { t } = useI18n();
 
 const props = defineProps({
    isOpen: Boolean,
@@ -465,35 +466,35 @@ const resetForm = () => {
    validator.value = {
       datePublish: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       prefix: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
          type: "object",
          parentKey: "leader",
       },
       personnelType: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
          type: "object",
          parentKey: "leader",
       },
       name: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
    };
    validatorMember.value = {
       personnelType: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
          type: "object",
          parentKey: "memberTemp",
       },
       positionId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
          type: "object",
          parentKey: "memberTemp",
       },
@@ -653,7 +654,7 @@ const btnAddMember = () => {
             ...validatorMember.value,
             userId: {
                showMessage: false,
-               message: "จำเป็นต้องเลือก",
+               message: "validation.selectRequired",
                type: "object",
                parentKey: "memberTemp",
             },
@@ -664,7 +665,7 @@ const btnAddMember = () => {
             ...validatorMember.value,
             name: {
                showMessage: false,
-               message: "กรอกข้อมูลไม่ครบถ้วน",
+               message: "validation.incomplete",
                type: "object",
                parentKey: "memberTemp",
             },
@@ -723,7 +724,7 @@ const submitForm = () => {
             ...validator.value,
             userId: {
                showMessage: false,
-               message: "จำเป็นต้องเลือก",
+               message: "validation.selectRequired",
                type: "object",
                parentKey: "leader",
             },
@@ -734,7 +735,7 @@ const submitForm = () => {
             ...validator.value,
             leaderName: {
                showMessage: false,
-               message: "กรอกข้อมูลไม่ครบถ้วน",
+               message: "validation.incomplete",
                type: "object",
                parentKey: "leader",
             },
@@ -745,7 +746,7 @@ const submitForm = () => {
          setDialogConfirm(true);
          messageError.value = "";
       } else {
-         messageError.value = "โปรดกรอกข้อมูลให้ครบถ้วน";
+         messageError.value = t("validation.fillAll");
       }
    }, 100);
 };
@@ -825,7 +826,7 @@ const changeFile = async (e) => {
 
       if (alertMaxFile) {
          const toast = useToast();
-         toast.add({ title: "อัปโหลดได้ 3 ไฟล์เท่านั้น ไฟล์ที่เกินมาจะไม่ถูกอัปโหลด", color: "red" });
+         toast.add({ title: t("message.maxThreeFiles"), color: "red" });
       }
    }
 };

@@ -15,7 +15,7 @@
          <DownloadIcon v-if="item.id === 'download'" />
          <span class="truncate">{{ item.label }}</span>
       </template>
-      <UButton color="primary" variant="outline" label="นำเข้าข้อมูล" block class="rounded-lg h-10 w-[140px]">
+      <UButton color="primary" variant="outline" :label="$t('common.import')" block class="rounded-lg h-10 w-[140px]">
          <template #leading>
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="20" viewBox="0 0 22 20" fill="none">
                <g clip-path="url(#clip0_477_35478)">

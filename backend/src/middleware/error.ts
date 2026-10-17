@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { PostgresError } from '../types/database.types';
-import { ErrorCode, HandledError } from '../types/error.types';
+import { ErrorCode, FrameworkError, HandledError } from '../types/error.types';
 import { AppError } from '../utils/errors';
 import { sendError } from '../utils/response';
 
@@ -42,7 +42,7 @@ export const notFoundMiddleware = (req: Request, res: Response): void => {
 };
 
 export const errorMiddleware = (err: Error, req: Request, res: Response, _next: NextFunction): void => {
-  const known = err as AppError & { status?: number; type?: string; code?: unknown };
+  const known = err as AppError & FrameworkError;
   const db = fromPostgres(err as PostgresError);
   const statusCode = db?.statusCode ?? (err instanceof AppError ? err.statusCode : known.status) ?? 500;
 

@@ -22,3 +22,8 @@ export interface NewUser {
   roleIds: number[];
   selectedRoleId?: number | null;
 }
+
+export interface AccountChanges {
+  username?: string;
+  enabled?: boolean;
+}

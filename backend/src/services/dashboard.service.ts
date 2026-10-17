@@ -1,24 +1,8 @@
-import { AcademicRepository } from '../repositories/academic.repository';
-import { DashboardRepository } from '../repositories/dashboard.repository';
-import { WorkRepository } from '../repositories/work.repository';
-import { currentYearBE, sqlYearBE, yearRange, YearType } from '../utils/dates';
+import { DashboardServiceDeps, YearWindow } from '../types/dashboard.types';
+import { YearType } from '../types/date.types';
+import { currentYearBE, sqlYearBE, yearRange } from '../utils/dates';
 import { numberOr } from '../utils/rows';
 import { formatMoney, round2 } from '../utils/text';
-import { MasterService } from './master.service';
-
-interface Deps {
-  dashboard: DashboardRepository;
-  researches: WorkRepository;
-  articles: WorkRepository;
-  textbooks: WorkRepository;
-  academic: AcademicRepository;
-  master: MasterService;
-}
-
-export interface YearWindow {
-  yearType: YearType;
-  years: number[];
-}
 
 const percentOf = (value: number, total: number): number => (total ? round2((value * 100) / total) : 0);
 
@@ -51,7 +35,7 @@ export function createDashboardService({
   textbooks,
   academic,
   master,
-}: Deps) {
+}: DashboardServiceDeps) {
   return {
     async personnelByAgency() {
       const [counts, agencies] = await Promise.all([dashboard.personnelByAgency(), master.ofType('agency')]);

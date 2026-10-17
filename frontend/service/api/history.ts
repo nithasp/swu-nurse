@@ -1,5 +1,7 @@
+import type { HistoryFilters } from "~/models/history";
+
 export default {
-   async fetchHistoryList(filters: { keyword: string; offset: number; max: number; dateA: string; dateB: string; roleIds: any[]; moduleIds: any[] }) {
+   async fetchHistoryList(filters: HistoryFilters) {
       const { keyword, offset, max, dateA, dateB, roleIds, moduleIds } = filters;
       const options = {
          method: "GET",

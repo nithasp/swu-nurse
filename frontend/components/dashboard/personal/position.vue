@@ -10,11 +10,11 @@
          <ButtonPrint id="button-print" @click="handlePrint(data.title)"/>
       </div>
       <div class="bg-white rounded-lg p-4 mb-5">
-         <BarChart :idChart="`education-${index}`" :labels="['']" :datasets="data.datasets" labelY="จำนวนบุคลากร" labelX="ตำแหน่งวิชาการ" tooltipShow="personal-3" />
+         <BarChart :idChart="`education-${index}`" :labels="['']" :datasets="data.datasets" :labelY="$t('dashboard.staffCount')" :labelX="$t('dashboard.academicPosition')" tooltipShow="personal-3" />
       </div>
       <div class="bg-white rounded-lg p-4">
          <div class="flex justify-end mb-4">
-            <ButtonExport id="button-export" @click="exportFile('/dashboard/personnel/academicPosition/export', `ข้อมูลตำแหน่งวิชาการ-${dateFormExport()}`)" />
+            <ButtonExport id="button-export" @click="exportFile('/dashboard/personnel/academicPosition/export', `${$t('dashboard.personal.tabs.position')}-${dateFormExport()}`)" />
          </div>
          <UTable
             class="w-full"
@@ -40,13 +40,13 @@
                size: 'xs',
             }"
             :columns="[
-               { key: 'name', label: 'รายการ', class: 'min-w-[300px]' },
-               { key: 'amount', label: 'จำนวน', class: 'min-w-[80px] text-center' },
-               { key: 'percent', label: 'ร้อยละ', class: 'min-w-[80px] text-center' },
+               { key: 'name', label: $t('common.item'), class: 'min-w-[300px]' },
+               { key: 'amount', label: $t('dashboard.count'), class: 'min-w-[80px] text-center' },
+               { key: 'percent', label: $t('common.percent'), class: 'min-w-[80px] text-center' },
             ]"
             :loading="isLoading"
-            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: 'กำลังโหลด...' }"
-            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: 'ไม่มีข้อมูล' }"
+            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: $t('common.loading') }"
+            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: $t('common.noData') }"
             :progress="{ color: 'primary', animation: 'carousel' }"
             :rows="data.tableData"
          >
@@ -74,6 +74,7 @@ import ButtonPrint from "~/components/button/print";
 
 import useDashboardPersonalAPI from "~/service/api/dashboard/personal";
 const { fetchDashboardPersonnelPosition } = useDashboardPersonalAPI;
+const { t } = useI18n();
 
 onMounted(() => {
    getDataChart();
@@ -81,8 +82,11 @@ onMounted(() => {
 
 const dataArray = ref([]);
 const isLoading = ref(true);
+useLocaleRefresh(() => getDataChart());
+
 const getDataChart = async () => {
    const res = await fetchDashboardPersonnelPosition();
+   dataArray.value = [];
    if (res.code == 20000) {
       const { items } = res.responseObject;
       if (items.length) {
@@ -112,7 +116,7 @@ const getDataChart = async () => {
 
             if (label.length) {
                tableData.push({
-                  name: "รวม",
+                  name: t("common.total"),
                   amount: formatCurrency(data.reduce((acc, item) => acc + item, 0)) || 0,
                   percent: `${formatCurrency(percent.reduce((acc, item) => acc + item, 0)) || 0}%`,
                   class: "!bg-primary-50",

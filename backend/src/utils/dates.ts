@@ -1,3 +1,5 @@
+import { Duration, YearType } from '../types/date.types';
+
 export const BUDDHIST_OFFSET = 543;
 
 export function toDate(value: unknown): Date | null {
@@ -16,8 +18,6 @@ export function toDateOnly(value: unknown): string | null {
   const d = String(date.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
 }
-
-export type YearType = 'calendar' | 'education' | 'budget';
 
 const asDate = (value: Date | string): Date => (value instanceof Date ? value : new Date(value));
 
@@ -65,12 +65,6 @@ export function yearRange(lastYearBE: number, count: number): number[] {
 
 export function currentYearBE(type: YearType = 'calendar'): number {
   return yearOf(new Date(), type);
-}
-
-export interface Duration {
-  years: number;
-  months: number;
-  days: number;
 }
 
 export function diffDuration(from: Date, to: Date = new Date()): Duration {

@@ -1,5 +1,8 @@
+import type { Paging } from "~/models/common";
+import type { PersonnelEducationAdditionalBody, PersonnelEducationAdditionalUpdateBody } from "~/models/personnelEducationAdditional";
+
 export default {
-   async fetchPersonnelEducationAdditionalList(personnelId: string, filters: { offset: number; max: number }) {
+   async fetchPersonnelEducationAdditionalList(personnelId: string, filters: Paging) {
       const { offset, max } = filters;
       const options = {
          method: "GET",
@@ -14,29 +17,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async addPersonnelEducationAdditional(
-      personnelId: string,
-      body: {
-         educationYearId: number;
-         contractNumber: string;
-         educationLevelId: number;
-         course: string;
-         dateLeaveEducationStart: string;
-         dateLeaveEducationEnd: string;
-         implementation: string;
-         fileId: number;
-         leaveTypeId: number;
-         educationCertificationId: number;
-         educationInstitutionId: number;
-         files: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-            filename?: string;
-            link?: string;
-         }[];
-      }
-   ) {
+   async addPersonnelEducationAdditional(personnelId: string, body: PersonnelEducationAdditionalBody) {
       body = {
          ...body,
          dateLeaveEducationStart: genTextDate({
@@ -59,35 +40,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updatePersonnelEducationAdditional(
-      personnelId: string,
-      educationAdditionalId: string,
-      body: {
-         educationYearId: number;
-         contractNumber: string;
-         educationLevelId: number;
-         course: string;
-         dateLeaveEducationStart: string;
-         dateLeaveEducationEnd: string;
-         implementation: string;
-         fileId: number;
-         leaveTypeId: number;
-         educationCertificationId: number;
-         educationInstitutionId: number;
-         files: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-            filename?: string;
-            link?: string;
-         }[];
-         filesDelete: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-         }[];
-      }
-   ) {
+   async updatePersonnelEducationAdditional(personnelId: string, educationAdditionalId: string, body: PersonnelEducationAdditionalUpdateBody) {
       body = {
          ...body,
          dateLeaveEducationStart: genTextDate({

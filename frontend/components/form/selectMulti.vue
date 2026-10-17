@@ -8,7 +8,7 @@
          :option-attribute="optionAttribute"
          multiple
          searchable
-         :searchable-placeholder="searchablePlaceholder || 'ค้นหา'"
+         :searchable-placeholder="searchablePlaceholder || $t('common.search')"
          :disabled="disabled"
          :ui="{
             base: `h-[38px] border border-gray-100 focus:border-primary-50 focus:!ring-0 disabled:bg-gray-100 ${
@@ -44,7 +44,7 @@
          </template>
       </USelectMenu>
       <div class="flex items-center mt-2" v-if="requireInput?.showMessage">
-         <label class="text-error-500 text-sm">{{ requireInput.message }}</label>
+         <label class="text-error-500 text-sm">{{ requireInput.message && $t(requireInput.message) }}</label>
       </div>
    </div>
 </template>

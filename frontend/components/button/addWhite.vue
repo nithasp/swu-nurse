@@ -1,5 +1,5 @@
 <template>
-   <UButton color="white" variant="solid" label="เพิ่ม" block class="rounded-lg h-[30px] w-[85px] text-primary-500 [&_span]:font-sarabun-bold">
+   <UButton color="white" variant="solid" :label="$t('common.add')" block class="rounded-lg h-[30px] w-[85px] text-primary-500 [&_span]:font-sarabun-bold">
       <template #leading>
          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g clip-path="url(#clip0_379_30264)">

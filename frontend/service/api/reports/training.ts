@@ -1,13 +1,7 @@
+import type { TrainingReportFilters } from "~/models/reports/training";
+
 export default {
-   async fetchPersonnelTrainingReport(filters: {
-      offset: number;
-      max: number;
-      agencyId: any[];
-      trainingTypeId: any[];
-      yearType: string;
-      year: string;
-      numberOfYears: string;
-   }) {
+   async fetchPersonnelTrainingReport(filters: TrainingReportFilters) {
       const { offset, max, agencyId, trainingTypeId, yearType, year, numberOfYears } = filters;
       const options = {
          method: "GET",

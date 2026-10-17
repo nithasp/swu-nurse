@@ -48,7 +48,7 @@
          </svg>
       </div>
       <div class="flex items-center mt-2" v-if="requireInput?.showMessage">
-         <label class="text-error-500 text-sm">{{ requireInput.message }}</label>
+         <label class="text-error-500 text-sm">{{ requireInput.message && $t(requireInput.message) }}</label>
       </div>
    </div>
 </template>

@@ -3,7 +3,7 @@
       <div class="flex justify-between items-center mb-5 flex-wrap gap-y-3">
          <div class="bg-white rounded-xl px-4 py-2 flex items-center gap-x-2">
             <img :src="ResearchIcon" alt="Icon" />
-            <h1 class="text-xl">งานวิจัย (ภายใน / ภายนอก)</h1>
+            <h1 class="text-xl">{{ $t("researchWork.research.title") }}</h1>
          </div>
          <div class="flex items-center gap-3 flex-wrap">
             <ButtonImport :items="dropdownItems" />
@@ -16,24 +16,24 @@
          <form class="flex items-end justify-between flex-wrap gap-y-3" @submit="reloadTable">
             <div class="flex items-center gap-3 flex-wrap">
                <div class="w-full sm:w-[280px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ค้นหา</p>
-                  <Input v-model="filters.keyword" placeholder="ค้นหา" class="flex flex-col w-full text-sm"
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("common.search") }}</p>
+                  <Input v-model="filters.keyword" :placeholder="$t('common.search')" class="flex flex-col w-full text-sm"
                      heightClass="h-[38px]" />
                </div>
                <div class="w-full sm:w-[164px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ปีปฏิทิน</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("year.calendar") }}</p>
                   <SelectMulti :options="recordYearList" v-model="filters.recordYear" optionAttribute="name"
-                     searchablePlaceholder="ค้นหาปีปฏิทิน" labelDefalut="ทั้งหมด" />
+                     :searchablePlaceholder="$t('researchWork.searchCalendarYear')" :labelDefalut="$t('common.all')" />
                </div>
                <div class="w-full sm:w-[220px]">
-                  <p class="text-sm mb-1.5 text-gray-400">เจ้าของงานวิจัย</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("researchWork.researchOwner") }}</p>
                   <SelectMulti :options="leaderList" v-model="filters.leaderId" optionAttribute="name"
-                     searchablePlaceholder="ค้นหาเจ้าของงานวิจัย" labelDefalut="ทั้งหมด" />
+                     :searchablePlaceholder="$t('researchWork.searchResearchOwner')" :labelDefalut="$t('common.all')" />
                </div>
                <div class="w-full sm:w-[220px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ระดับฐานข้อมูลวารสาร</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("researchWork.journalDatabaseLevel") }}</p>
                   <SelectMulti :options="impactFactorList" v-model="filters.dataTypeId" optionAttribute="nameTh"
-                     searchablePlaceholder="ค้นหาระดับฐานข้อมูลวารสาร" labelDefalut="ทั้งหมด" />
+                     :searchablePlaceholder="$t('researchWork.searchJournalDatabaseLevel')" :labelDefalut="$t('common.all')" />
                </div>
             </div>
             <div class="flex gap-3">
@@ -46,7 +46,7 @@
          <div class="flex justify-between items-center mb-4 flex-wrap gap-3">
             <div class="flex gap-3 items-center">
                <SelectShowList :setShowList="setShowList" />
-               <p class="text-gray-400 text-sm">{{ formatCurrency(total) }} รายการ</p>
+               <p class="text-gray-400 text-sm">{{ $t("common.itemCount", { count: formatCurrency(total) }) }}</p>
             </div>
             <div class="flex items-center gap-3 flex-wrap">
                <ButtonExport @click="clickExport()" />
@@ -72,15 +72,15 @@
          }" :sortButton="{
             size: 'xs',
          }" :columns="[
-               { key: 'order', label: 'ลำดับ', class: 'min-w-[65px] text-center' },
-               { key: 'recordYear', label: 'ปีปฏิทิน', class: 'min-w-[65px]' },
-               { key: 'leader', label: 'ชื่อเจ้าของงานวิจัย', class: 'min-w-[200px]' },
-               { key: 'member', label: 'ผู้ร่วมวิจัย', class: 'min-w-[200px]' },
-               { key: 'name', label: 'ชื่อบทความวิจัยฉบับสมบูรณ์', class: 'min-w-[300px]' },
-               { key: 'dataType', label: 'ระดับฐานข้อมูลวารสาร', class: 'min-w-[200px]' },
-               { key: 'actions', label: 'จัดการ', class: 'min-w-[40px]' },
-            ]" :loading="isLoading" :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: 'กำลังโหลด...' }"
-            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: 'ไม่มีข้อมูล' }"
+               { key: 'order', label: $t('common.order'), class: 'min-w-[65px] text-center' },
+               { key: 'recordYear', label: $t('year.calendar'), class: 'min-w-[65px]' },
+               { key: 'leader', label: $t('researchWork.columns.researchOwnerName'), class: 'min-w-[200px]' },
+               { key: 'member', label: $t('researchWork.columns.coResearchers'), class: 'min-w-[200px]' },
+               { key: 'name', label: $t('researchWork.columns.fullPaperTitle'), class: 'min-w-[300px]' },
+               { key: 'dataType', label: $t('researchWork.journalDatabaseLevel'), class: 'min-w-[200px]' },
+               { key: 'actions', label: $t('common.actions'), class: 'min-w-[40px]' },
+            ]" :loading="isLoading" :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: $t('common.loading') }"
+            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: $t('common.noData') }"
             :progress="{ color: 'primary', animation: 'carousel' }" :rows="tableData">
             <template #order-data="{ row }">
                <p class="text-center">{{ formatCurrency(row.order) }}</p>
@@ -114,8 +114,8 @@
    <DialogResearchForm :isOpen="isOpen" :setDialog="setDialog" :actionMode="actionMode" :id="researchId"
       :setLoadingPage="setLoadingPage" :getListTable="getListTable" :btnOpenForm="btnOpenForm"
       :getRecordYearList="getRecordYearList" :getLeaderList="getLeaderList" />
-   <DialogConfirm :isOpen="isOpenDelete" :setDialog="setDialogDelete" title="ลบข้อมูล"
-      desc="คุณต้องการลบข้อมูลนี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก" icon="danger"
+   <DialogConfirm :isOpen="isOpenDelete" :setDialog="setDialogDelete" :title="$t('common.deleteRecord')"
+      :desc="$t('common.confirmDelete')" icon="danger"
       :btnAction="fnDelete" />
    <Loading v-if="isLoading" />
 </template>
@@ -138,6 +138,7 @@ import useResearchAPI from "~/service/api/researches/research";
 const { fetchResearchList, deleteResearch } = useResearchAPI;
 import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchLeaderList, fetchRecordYearList, fetchImpactFactorList } = useMasterDataAPI;
+const { t } = useI18n();
 
 const filters = ref({
    keyword: "",
@@ -260,7 +261,7 @@ const genMenuTable = (row) => {
    const result = [
       [
          {
-            label: "ดู",
+            label: t("common.view"),
             icon: "i-heroicons-eye",
             click: () => {
                researchId.value = row.id;
@@ -268,7 +269,7 @@ const genMenuTable = (row) => {
             },
          },
          {
-            label: "แก้ไข",
+            label: t("common.edit"),
             icon: "i-heroicons-pencil-square",
             click: () => {
                researchId.value = row.id;
@@ -278,7 +279,7 @@ const genMenuTable = (row) => {
       ],
       [
          {
-            label: "ลบ",
+            label: t("common.delete"),
             icon: "i-heroicons-trash",
             click: () => {
                researchId.value = row.id;
@@ -314,25 +315,25 @@ const setLoadingPage = (status) => {
    isLoading.value = status;
 };
 
-const dropdownItems = [
+const dropdownItems = computed(() => [
    [
       {
          id: "download",
-         label: "ดาวน์โหลด Template",
+         label: t("common.downloadTemplate"),
          click: async () => {
-            exportFile("/researches/template", "งานวิจัย-template");
+            exportFile("/researches/template", `${t("researchWork.research.exportName")}-template`);
          },
       },
       {
          id: "import",
-         label: "Import",
+         label: t("common.importFile"),
          click: () => {
             input_file_research_import.value.value = null;
             input_file_research_import.value.click();
          },
       },
    ],
-];
+]);
 
 //Import By Saral
 const input_file_research_import = ref(null);
@@ -365,6 +366,6 @@ const clickExport = () => {
       url += `&dataTypeId=${ids}`;
    }
 
-   exportFile(url, `งานวิจัย-${dateFormExport()}`);
+   exportFile(url, `${t("researchWork.research.exportName")}-${dateFormExport()}`);
 };
 </script>

@@ -1,6 +1,8 @@
+import type { LeaveTypeForm, LeaveTypeUpdateForm, MasterListFilters } from "~/models/masterData";
+
 export default {
    //ประเภทการลา
-   async fetchMasterLeaveTypeList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchMasterLeaveTypeList(filters: MasterListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -18,7 +20,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async createLeaveType(data: { parent: string; nameTh: string }) {
+   async createLeaveType(data: LeaveTypeForm) {
       const req = {
          parent: data.parent,
          nameTh: data.nameTh,
@@ -31,7 +33,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateLeaveType(data: { id: number; parent: string; nameTh: string }) {
+   async updateLeaveType(data: LeaveTypeUpdateForm) {
       const req = {
          parent: data.parent,
          nameTh: data.nameTh,

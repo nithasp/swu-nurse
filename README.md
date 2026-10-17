@@ -22,7 +22,7 @@ page (register or sign in with the seeded accounts); a new tab enters the demo a
 
 | Layer | Tech |
 | ----- | ---- |
-| Frontend (`frontend/`) | Nuxt 3, Vue 3 Composition API, TypeScript, Nuxt UI + TailwindCSS, Pinia, Chart.js |
+| Frontend (`frontend/`) | Nuxt 3, Vue 3 Composition API, TypeScript, Nuxt UI + TailwindCSS, Pinia, Chart.js, @nuxtjs/i18n |
 | Backend (`backend/`) | Node.js 22, Express 5, TypeScript, PostgreSQL 17, JWT, zod, pino |
 | APIs | REST under `/api/v1` (Swagger UI at `/docs`) + GraphQL at `/graphql` (Altair client at `/altair`) |
 | Files | Cloudflare R2 Object Storage through the S3 API (local-disk driver for development) |
@@ -42,6 +42,8 @@ page (register or sign in with the seeded accounts); a new tab enters the demo a
   targets, budgets and satisfaction scores.
 - **Reports**: leave, training statistics per year, projects integrated with teaching/research.
 - **Administration**: roles with menu-level permissions, 18 master-data lists, usage history.
+- **Thai / English**: a TH/EN switch in the header and on the login page covers every screen, dialog,
+  chart and API message; the choice is remembered per browser.
 
 ## Backend flow
 

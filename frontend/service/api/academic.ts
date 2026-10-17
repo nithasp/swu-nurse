@@ -1,5 +1,7 @@
+import type { AcademicListFilters, AcademicMoneyBody, AcademicOwnerListFilters, AcademicRegisterBody } from "~/models/academic";
+
 export default {
-   async fetchAcademicServicesList(filters: { keyword: string; offset: number; max: number; educationYearIds: string; budgetSourceIds: string; ownerIds: string }) {
+   async fetchAcademicServicesList(filters: AcademicListFilters) {
       const { keyword, offset, max, educationYearIds, budgetSourceIds, ownerIds } = filters;
       const options = {
          method: "GET",
@@ -20,7 +22,7 @@ export default {
       return await fetchApi(options);
    },
 
-   async fetchAcademicServicesOwnerList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchAcademicServicesOwnerList(filters: AcademicOwnerListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -32,41 +34,7 @@ export default {
       return await fetchApi(options);
    },
 
-   async addAcademicServicesRegister(body: {
-      budgetSourceId: number;
-      dateStart: string;
-      dateEnd: string;
-      name: string;
-      ownerId: number;
-      participant: any;
-      revenue: any;
-      receiveEducationFundCount: any;
-      receiveEducationFundAlumniCount: any;
-      trainingAlumniList: {
-         id: number;
-         name: string;
-      }[];
-      traingingSiteCount: any;
-      operationTrainingSiteName: string;
-      satisfactionOperationAvg: string;
-      satisfactionTheoryAvg: string;
-      satisfactionOverallAvg: string;
-      summaryFiles: {
-         fileId: number;
-         add: boolean;
-         delete?: boolean;
-         filename?: string;
-         link?: string;
-      }[];
-      filesDelete?: {
-         fileId: number;
-         add: boolean;
-         delete: boolean;
-      }[];
-      trainingAlumniListTemp?: {
-         name: string;
-      };
-   }) {
+   async addAcademicServicesRegister(body: AcademicRegisterBody) {
       body = {
          ...body,
          participant: body.participant ? parseFloat(body.participant) : 0,
@@ -87,44 +55,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateAcademicServicesRegister(
-      academicId: string,
-      body: {
-         budgetSourceId: number;
-         dateStart: string;
-         dateEnd: string;
-         name: string;
-         ownerId: number;
-         participant: any;
-         revenue: any;
-         receiveEducationFundCount: any;
-         receiveEducationFundAlumniCount: any;
-         trainingAlumniList: {
-            id: number;
-            name: string;
-         }[];
-         traingingSiteCount: any;
-         operationTrainingSiteName: string;
-         satisfactionOperationAvg: string;
-         satisfactionTheoryAvg: string;
-         satisfactionOverallAvg: string;
-         summaryFiles: {
-            fileId: number;
-            add: boolean;
-            delete?: boolean;
-            filename?: string;
-            link?: string;
-         }[];
-         filesDelete?: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-         }[];
-         trainingAlumniListTemp?: {
-            name: string;
-         };
-      }
-   ) {
+   async updateAcademicServicesRegister(academicId: string, body: AcademicRegisterBody) {
       body = {
          ...body,
          participant: body.participant ? parseFloat(body.participant) : 0,
@@ -147,57 +78,7 @@ export default {
       return await fetchApi(options);
    },
 
-   async addAcademicServicesMoney(body: {
-      name: string;
-      budgetSourceId: number;
-      dateStart: string;
-      dateEnd: string;
-      rounds: {
-         no: any;
-         dateStart: string;
-         dateEnd: string;
-      }[];
-      targets: {
-         id?: number;
-         name: string;
-         count: any;
-      }[];
-      location: string;
-      subDistrictId: number;
-      districtId: number;
-      provinceId: number;
-      ownerId: number;
-      receiveBudget: any;
-      useBudget: any;
-      objective: string;
-      benefit: string;
-      suggestion: string;
-      satisfaction: string;
-      teachingIntegration: string;
-      researchIntegration: string;
-      reason: string;
-      summaryFiles: {
-         fileId: number;
-         add: boolean;
-         delete?: boolean;
-         filename?: string;
-         link?: string;
-      }[];
-      filesDelete?: {
-         fileId: number;
-         add: boolean;
-         delete: boolean;
-      }[];
-      roundTemp?: {
-         no: string;
-         dateStart: string;
-         dateEnd: string;
-      };
-      targetsTemp?: {
-         name: string;
-         count: string;
-      };
-   }) {
+   async addAcademicServicesMoney(body: AcademicMoneyBody) {
       body = {
          ...body,
          dateStart: genTextDate({ date: body.dateStart, format: "YYYY-MM-DDTHH:mm:ssZ", oldFormat: "DD-MM-YYYY HH:mm", isBuddhistYear: true }),
@@ -226,60 +107,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateAcademicServicesMoney(
-      academicId: string,
-      body: {
-         name: string;
-         budgetSourceId: number;
-         dateStart: string;
-         dateEnd: string;
-         rounds: {
-            no: any;
-            dateStart: string;
-            dateEnd: string;
-         }[];
-         targets: {
-            id?: number;
-            name: string;
-            count: any;
-         }[];
-         location: string;
-         subDistrictId: number;
-         districtId: number;
-         provinceId: number;
-         ownerId: number;
-         receiveBudget: any;
-         useBudget: any;
-         objective: string;
-         benefit: string;
-         suggestion: string;
-         satisfaction: string;
-         teachingIntegration: string;
-         researchIntegration: string;
-         reason: string;
-         summaryFiles: {
-            fileId: number;
-            add: boolean;
-            delete?: boolean;
-            filename?: string;
-            link?: string;
-         }[];
-         filesDelete?: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-         }[];
-         roundTemp?: {
-            no: string;
-            dateStart: string;
-            dateEnd: string;
-         };
-         targetsTemp?: {
-            name: string;
-            count: string;
-         };
-      }
-   ) {
+   async updateAcademicServicesMoney(academicId: string, body: AcademicMoneyBody) {
       body = {
          ...body,
          dateStart: genTextDate({ date: body.dateStart, format: "YYYY-MM-DDTHH:mm:ssZ", oldFormat: "DD-MM-YYYY HH:mm", isBuddhistYear: true }),

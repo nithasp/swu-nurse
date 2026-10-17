@@ -1,5 +1,8 @@
+import type { Paging } from "~/models/common";
+import type { ContractForm, ContractUpdateForm } from "~/models/personnel/contract";
+
 export default {
-   async fetchPersonnelContractList(personnelId: string, filters: { offset: number; max: number }) {
+   async fetchPersonnelContractList(personnelId: string, filters: Paging) {
       const { offset, max } = filters;
       const options = {
          method: "GET",
@@ -14,20 +17,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async addPersonnelContract(
-      personnelId: string,
-      data: {
-         contractNo: string;
-         dateContract: string;
-         dateHired: string;
-         dateContractExpired: string;
-         dateContractCancel: string;
-         detail: string;
-         files: any[];
-         contractTypeId: number;
-         cancelContract: boolean;
-      }
-   ) {
+   async addPersonnelContract(personnelId: string, data: ContractForm) {
       const req = {
          contractNo: data.contractNo,
          dateContract: genTextDate({ date: data.dateContract, format: "YYYY-MM-DDTHH:mm:ssZ", oldFormat: "DD/MM/YYYY", isBuddhistYear: true }),
@@ -55,22 +45,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updatePersonnelContract(
-      personnelId: string,
-      data: {
-         id: number;
-         contractNo: string;
-         dateContract: string;
-         dateHired: string;
-         dateContractExpired: string;
-         dateContractCancel: string;
-         detail: string;
-         files: any[];
-         contractTypeId: number;
-         cancelContract: boolean;
-         filesDelete: any[];
-      }
-   ) {
+   async updatePersonnelContract(personnelId: string, data: ContractUpdateForm) {
       const req = {
          contractNo: data.contractNo,
          dateContract: genTextDate({ date: data.dateContract, format: "YYYY-MM-DDTHH:mm:ssZ", oldFormat: "DD/MM/YYYY", isBuddhistYear: true }),

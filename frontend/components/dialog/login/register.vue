@@ -9,13 +9,13 @@
       :initialFocus="removeAutoFocus"
    >
       <div class="p-6">
-         <p class="text-primary-500 text-xl">สมัครสมาชิก</p>
+         <p class="text-primary-500 text-xl">{{ $t("login.register") }}</p>
          <div class="h-[1px] bg-primary-500 mt-2 mb-8"></div>
          <form class="grid grid-cols-1 sm:grid-cols-none justify-center gap-y-3 sm:gap-2" @submit.prevent="submitForm">
             <div class="grid items-center sm:items-start sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right mt-0 sm:mt-2">อีเมล<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right mt-0 sm:mt-2">{{ $t("login.registerForm.email") }}<span class="text-red-500"> *</span> :</p>
                <Input
-                  placeholder="อีเมล (ใช้เป็นชื่อผู้ใช้งาน)"
+                  :placeholder="$t('login.registerForm.emailPlaceholder')"
                   class="flex flex-col sm:w-[260px]"
                   v-model="form.username"
                   heightClass="h-[38px]"
@@ -25,9 +25,9 @@
                />
             </div>
             <div class="grid items-center sm:items-start sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right mt-0 sm:mt-2">ชื่อ<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right mt-0 sm:mt-2">{{ $t("login.registerForm.firstname") }}<span class="text-red-500"> *</span> :</p>
                <Input
-                  placeholder="ชื่อ"
+                  :placeholder="$t('login.registerForm.firstname')"
                   class="flex flex-col sm:w-[260px]"
                   v-model="form.firstname"
                   heightClass="h-[38px]"
@@ -36,9 +36,9 @@
                />
             </div>
             <div class="grid items-center sm:items-start sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right mt-0 sm:mt-2">นามสกุล<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right mt-0 sm:mt-2">{{ $t("login.registerForm.lastname") }}<span class="text-red-500"> *</span> :</p>
                <Input
-                  placeholder="นามสกุล"
+                  :placeholder="$t('login.registerForm.lastname')"
                   class="flex flex-col sm:w-[260px]"
                   v-model="form.lastname"
                   heightClass="h-[38px]"
@@ -47,10 +47,10 @@
                />
             </div>
             <div class="grid items-center sm:items-start sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right mt-0 sm:mt-2">รหัสผ่าน<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right mt-0 sm:mt-2">{{ $t("login.registerForm.password") }}<span class="text-red-500"> *</span> :</p>
                <Input
                   type="password"
-                  placeholder="รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)"
+                  :placeholder="$t('login.registerForm.passwordPlaceholder')"
                   class="flex flex-col sm:w-[260px]"
                   v-model="form.password"
                   heightClass="h-[38px]"
@@ -60,10 +60,10 @@
                />
             </div>
             <div class="grid items-center sm:items-start sm:grid-cols-[150px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm sm:text-right mt-0 sm:mt-2">ยืนยันรหัสผ่าน<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm sm:text-right mt-0 sm:mt-2">{{ $t("login.registerForm.confirmPassword") }}<span class="text-red-500"> *</span> :</p>
                <Input
                   type="password"
-                  placeholder="ยืนยันรหัสผ่าน"
+                  :placeholder="$t('login.registerForm.confirmPassword')"
                   class="flex flex-col sm:w-[260px]"
                   v-model="form.confirmPassword"
                   heightClass="h-[38px]"
@@ -79,7 +79,7 @@
                </div>
             </div>
             <div :class="[messageError ? 'mt-3' : 'mt-8', 'flex flex-wrap gap-2 justify-center']">
-               <UButton size="xl" color="primary" variant="solid" label="สมัครสมาชิก" block class="rounded-lg w-full h-10 sm:w-[128px] text-sm" type="submit" />
+               <UButton size="xl" color="primary" variant="solid" :label="$t('login.register')" block class="rounded-lg w-full h-10 sm:w-[128px] text-sm" type="submit" />
                <ButtonCancel @click="setDialog(false)" ref="removeAutoFocus" />
             </div>
          </form>
@@ -93,6 +93,7 @@ import Loading from "~/components/loading";
 import ButtonCancel from "~/components/button/cancel";
 import useAuthAPI from "~/service/api/auth";
 const { register } = useAuthAPI;
+const { t } = useI18n();
 
 const props = defineProps({
    isOpen: Boolean,
@@ -120,11 +121,11 @@ watch(
          form.value = emptyForm();
          messageError.value = "";
          validator.value = {
-            username: { showMessage: false, message: "กรอกข้อมูลไม่ครบถ้วน" },
-            firstname: { showMessage: false, message: "กรอกข้อมูลไม่ครบถ้วน" },
-            lastname: { showMessage: false, message: "กรอกข้อมูลไม่ครบถ้วน" },
-            password: { showMessage: false, message: "กรอกข้อมูลไม่ครบถ้วน" },
-            confirmPassword: { showMessage: false, message: "กรอกข้อมูลไม่ครบถ้วน" },
+            username: { showMessage: false, message: "validation.incomplete" },
+            firstname: { showMessage: false, message: "validation.incomplete" },
+            lastname: { showMessage: false, message: "validation.incomplete" },
+            password: { showMessage: false, message: "validation.incomplete" },
+            confirmPassword: { showMessage: false, message: "validation.incomplete" },
          };
       }
    }
@@ -138,15 +139,15 @@ const submitForm = async () => {
       return;
    }
    if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(form.value.username)) {
-      messageError.value = "รูปแบบอีเมลไม่ถูกต้อง";
+      messageError.value = t("validation.invalidEmail");
       return;
    }
    if (form.value.password.length < 8) {
-      messageError.value = "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร";
+      messageError.value = t("validation.passwordMin");
       return;
    }
    if (form.value.password !== form.value.confirmPassword) {
-      messageError.value = "รหัสผ่านไม่ตรงกัน";
+      messageError.value = t("validation.passwordMismatch");
       return;
    }
    isLoading.value = true;
@@ -160,7 +161,7 @@ const submitForm = async () => {
          props.onRegistered(form.value.username);
       }
    } else {
-      messageError.value = res?.message || "ไม่สามารถสมัครสมาชิกได้";
+      messageError.value = res?.message || t("login.registerForm.failed");
    }
    isLoading.value = false;
 };

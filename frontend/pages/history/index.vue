@@ -3,53 +3,53 @@
       <div class="flex justify-between items-center mb-5 flex-wrap gap-y-3">
          <div class="bg-white rounded-xl px-4 py-2 flex items-center gap-x-2">
             <img :src="HistoryIcon" alt="Icon" />
-            <h1 class="text-xl">ประวัติการเข้าใช้งาน</h1>
+            <h1 class="text-xl">{{ $t("history.title") }}</h1>
          </div>
       </div>
       <div class="bg-white rounded-lg p-4">
          <form class="flex items-end justify-between flex-wrap gap-y-3" @submit="reloadTable">
             <div class="flex items-center gap-3 flex-wrap">
                <div class="w-full sm:w-[280px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ค้นหา</p>
-                  <Input v-model="filters.keyword" placeholder="ค้นหา" class="flex flex-col w-full text-sm" heightClass="h-[38px]" />
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("common.search") }}</p>
+                  <Input v-model="filters.keyword" :placeholder="$t('common.search')" class="flex flex-col w-full text-sm" heightClass="h-[38px]" />
                </div>
                <div class="w-full sm:w-[164px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ชื่อสิทธิ์ผู้ใช้งาน</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("history.roleName") }}</p>
                   <SelectMulti
                      :options="rolesList"
                      v-model="filters.roleIds"
                      optionAttribute="name"
-                     searchablePlaceholder="ค้นหาชื่อสิทธิ์ผู้ใช้งาน"
-                     labelDefalut="ทั้งหมด"
+                     :searchablePlaceholder="$t('history.searchRoleName')"
+                     :labelDefalut="$t('common.all')"
                   />
                </div>
                <div class="w-full sm:w-[164px]">
-                  <p class="text-sm mb-1.5 text-gray-400">เมนูที่เข้าใช้งาน</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("history.module") }}</p>
                   <SelectMulti
                      :options="modulesList"
                      v-model="filters.moduleIds"
                      optionAttribute="name"
-                     searchablePlaceholder="ค้นหาชื่อเมนูที่เข้าใช้งาน"
-                     labelDefalut="ทั้งหมด"
+                     :searchablePlaceholder="$t('history.searchModule')"
+                     :labelDefalut="$t('common.all')"
                   />
                </div>
                <div class="w-full sm:w-[180px]">
-                  <p class="text-sm mb-1.5 text-gray-400">วันที่และเวลาใช้งาน</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("history.dateTimeRange") }}</p>
                   <Datepicker
                      inputId="dateA"
                      v-model="filters.dateA"
-                     placeholder="วัน/เดือน/ปี"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      class="w-full tablet:w-auto"
                      :showTime="true"
                   />
                </div>
                <div class="w-full sm:w-[180px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ถึง</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("common.to") }}</p>
                   <Datepicker
                      inputId="dateB"
                      v-model="filters.dateB"
-                     placeholder="วัน/เดือน/ปี"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      class="w-full tablet:w-auto"
                      :showTime="true"
@@ -66,7 +66,7 @@
          <div class="flex justify-between items-center mb-4 flex-wrap gap-3">
             <div class="flex gap-3 items-center">
                <SelectShowList :setShowList="setShowList" />
-               <p class="text-gray-400 text-sm">{{ formatCurrency(total) }} รายการ</p>
+               <p class="text-gray-400 text-sm">{{ $t("common.itemCount", { count: formatCurrency(total) }) }}</p>
             </div>
          </div>
          <UTable
@@ -93,17 +93,17 @@
                size: 'xs',
             }"
             :columns="[
-               { key: 'date', label: 'วันที่และเวลา', class: 'min-w-[160px]', sortable: true },
-               { key: 'username', label: 'ชื่อล็อกอินเข้าใช้งาน', class: 'min-w-[200px]', sortable: true },
-               { key: 'name', label: 'ชื่อ-นามสกุล (ไทย)', class: 'min-w-[200px]', sortable: true },
-               { key: 'roleName', label: 'ชื่อสิทธิ์ผู้ใช้งาน', class: 'min-w-[180px]', sortable: true },
-               { key: 'module', label: 'เมนูที่เข้าใช้งาน', class: 'min-w-[180px]', sortable: true },
-               { key: 'action', label: 'กิจกรรม', class: 'min-w-[140px]', sortable: true },
+               { key: 'date', label: $t('history.dateTime'), class: 'min-w-[160px]', sortable: true },
+               { key: 'username', label: $t('history.username'), class: 'min-w-[200px]', sortable: true },
+               { key: 'name', label: $t('common.fullNameThai'), class: 'min-w-[200px]', sortable: true },
+               { key: 'roleName', label: $t('history.roleName'), class: 'min-w-[180px]', sortable: true },
+               { key: 'module', label: $t('history.module'), class: 'min-w-[180px]', sortable: true },
+               { key: 'action', label: $t('history.action'), class: 'min-w-[140px]', sortable: true },
                { key: 'ipAddress', label: 'IP Address', class: 'min-w-[180px]' },
             ]"
             :loading="isLoading"
-            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: 'กำลังโหลด...' }"
-            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: 'ไม่มีข้อมูล' }"
+            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: $t('common.loading') }"
+            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: $t('common.noData') }"
             :progress="{ color: 'primary', animation: 'carousel' }"
             :rows="tableData"
          >
@@ -118,6 +118,9 @@
             </template>
             <template #module-data="{ row }">
                <p class="max-w-[200px] text-wrap line-clamp-2">{{ row.module }}</p>
+            </template>
+            <template #action-data="{ row }">
+               <p>{{ $te(`history.actions.${row.action}`) ? $t(`history.actions.${row.action}`) : row.action }}</p>
             </template>
          </UTable>
       </div>
@@ -175,6 +178,12 @@ watch(
 );
 
 const rolesList = ref([]);
+useLocaleRefresh(() => {
+   getListTable();
+   getHistoryRoleList();
+   getHistoryModuleList();
+});
+
 const getHistoryRoleList = async () => {
    const res = await fetchHistoryRoleList();
    if (res.code == 20000) {

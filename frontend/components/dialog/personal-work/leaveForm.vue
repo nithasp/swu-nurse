@@ -5,12 +5,11 @@
       rounded: 'rounded-3xl',
    }" :initialFocus="removeAutoFocus">
       <div id="leaveForm" class="p-6">
-         <p class="text-primary-500 text-xl">{{ actionMode == "edit" ? "แก้ไข" : actionMode == "create" ? "เพิ่ม" : ""
-            }}ข้อมูลการลา</p>
+         <p class="text-primary-500 text-xl first-letter:uppercase">{{ $t(actionMode == "edit" ? "common.formTitle.edit" : actionMode == "create" ? "common.formTitle.create" : "common.formTitle.view", { name: $t("personalWork.leave.formName") }) }}</p>
          <div class="h-[1px] bg-primary-500 mt-2 mb-8"></div>
          <form v-if="!loadingForm" class="grid grid-cols-1 tablet:grid-cols-none justify-center gap-y-3 tablet:gap-2">
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">ประเภทการลา<span class="text-red-500"> *</span> :
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.columns.leaveType") }}<span class="text-red-500"> *</span> :
                </p>
                <div class="tablet:w-[300px]">
                   <Select v-model="form.leaveTypeId" :options="leaveTypeList" attributeValue="id" attributeOption="name"
@@ -19,27 +18,27 @@
                </div>
             </div>
             <div class="grid sm:grid-cols-[180px_1fr] gap-x-3 gap-y-1 py-2">
-               <p class="text-sm tablet:text-right">ลา<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right">{{ $t("personalWork.leave.leave") }}<span class="text-red-500"> *</span> :</p>
                <div>
                   <div class="flex gap-x-3">
                      <Radio :lists="leaveRangeType" v-model="form.leaveRangeType" :change="changeLeaveRangeType" />
                   </div>
                   <div class="flex items-center mt-2" v-if="validator.leaveRangeType?.showMessage">
-                     <label class="text-error-500 text-sm">{{ validator.leaveRangeType?.message }}</label>
+                     <label class="text-error-500 text-sm">{{ validator.leaveRangeType?.message && $t(validator.leaveRangeType.message) }}</label>
                   </div>
                </div>
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1"
                v-if="form.leaveRangeType">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">วันที่ลา<span class="text-red-500"> *</span> :</p>
-               <Datepicker inputId="dateLeaveStart" v-model="form.dateLeaveStart" placeholder="วัน/เดือน/ปี"
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.columns.leaveDate") }}<span class="text-red-500"> *</span> :</p>
+               <Datepicker inputId="dateLeaveStart" v-model="form.dateLeaveStart" :placeholder="$t('common.datePlaceholder')"
                   inputHeight="h-[38px]" class="w-full tablet:w-[300px]"
                   :requireInput="{ showMessage: validator.dateLeaveStart?.showMessage, message: validator.dateLeaveStart?.message }"
                   :disabled="actionMode == 'view'" />
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1"
                v-if="form.leaveRangeType == '2' || form.leaveRangeType == '3'">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">เวลา<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("personalWork.leave.time") }}<span class="text-red-500"> *</span> :</p>
                <div class="flex items-center tablet:items-start tablet:w-[300px] flex-col tablet:flex-row gap-y-2">
                   <!-- ครึ่งวันเช้า -->
                   <div v-if="form.leaveRangeType == '2'" id="morning-time" class="w-full">
@@ -52,7 +51,7 @@
                               <span v-if="form.timeLeaveStart" class="text-sm">
                                  {{ form.timeLeaveStart }}
                               </span>
-                              <span v-else class="text-sm text-gray-100"> เวลา </span>
+                              <span v-else class="text-sm text-gray-100"> {{ $t("personalWork.leave.time") }} </span>
                               <div>
                                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                     fill="none" stroke="#636466" stroke-width="2" stroke-linecap="round"
@@ -79,11 +78,11 @@
                                  </div>
                                  <div class="line w-full h-[1px] bg-[#80808066] mt-2"></div>
                                  <div class="text-center text-sm text-[#f26522] py-2 cursor-pointer hover:bg-[#f0f0f0]"
-                                    @click="handleSelectRenderTime1">เลือก</div>
+                                    @click="handleSelectRenderTime1">{{ $t("common.select") }}</div>
                               </div>
                            </div>
                            <div v-if="validator.timeLeaveStart?.showMessage" class="inline-block mt-2 w-[140px]">
-                              <label class="text-error-500 text-sm">{{ validator.timeLeaveStart?.message }}</label>
+                              <label class="text-error-500 text-sm">{{ validator.timeLeaveStart?.message && $t(validator.timeLeaveStart.message) }}</label>
                            </div>
                         </div>
                         <span class="mt-[6px] hidden tablet:block"> - </span>
@@ -95,7 +94,7 @@
                               <span v-if="form.timeLeaveEnd" class="text-sm">
                                  {{ form.timeLeaveEnd }}
                               </span>
-                              <span v-else class="text-sm text-gray-100"> เวลา </span>
+                              <span v-else class="text-sm text-gray-100"> {{ $t("personalWork.leave.time") }} </span>
                               <div>
                                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                     fill="none" stroke="#636466" stroke-width="2" stroke-linecap="round"
@@ -123,17 +122,17 @@
                                  </div>
                                  <div class="line w-full h-[1px] bg-[#80808066] mt-2"></div>
                                  <div class="text-center text-sm text-[#f26522] py-2 cursor-pointer hover:bg-[#f0f0f0]"
-                                    @click="handleSelectRenderTime2">เลือก</div>
+                                    @click="handleSelectRenderTime2">{{ $t("common.select") }}</div>
                               </div>
                            </div>
 
                            <div v-if="validator.timeLeaveEnd?.showMessage" class="mt-2">
-                              <label class="text-error-500 text-sm">{{ validator.timeLeaveEnd?.message }}</label>
+                              <label class="text-error-500 text-sm">{{ validator.timeLeaveEnd?.message && $t(validator.timeLeaveEnd.message) }}</label>
                            </div>
                         </div>
                      </div>
                      <div v-if="isSameTimeLeave()" class="mt-2">
-                        <label class="text-error-500 text-sm">กรุณาเลือกเวลาไม่ซ้ำกัน</label>
+                        <label class="text-error-500 text-sm">{{ $t("personalWork.leave.uniqueTime") }}</label>
                      </div>
                   </div>
 
@@ -148,7 +147,7 @@
                               <span v-if="form.timeLeaveStart" class="text-sm">
                                  {{ form.timeLeaveStart }}
                               </span>
-                              <span v-else class="text-sm text-gray-100"> เวลา </span>
+                              <span v-else class="text-sm text-gray-100"> {{ $t("personalWork.leave.time") }} </span>
                               <div>
                                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                     fill="none" stroke="#636466" stroke-width="2" stroke-linecap="round"
@@ -175,12 +174,12 @@
                                  </div>
                                  <div class="line w-full h-[1px] bg-[#80808066] mt-2"></div>
                                  <div class="text-center text-sm text-[#f26522] py-2 cursor-pointer hover:bg-[#f0f0f0]"
-                                    @click="handleSelectRenderTime3">เลือก</div>
+                                    @click="handleSelectRenderTime3">{{ $t("common.select") }}</div>
                               </div>
                            </div>
 
                            <div v-if="validator.timeLeaveStart?.showMessage" class="inline-block mt-2 w-[140px]">
-                              <label class="text-error-500 text-sm">{{ validator.timeLeaveStart?.message }}</label>
+                              <label class="text-error-500 text-sm">{{ validator.timeLeaveStart?.message && $t(validator.timeLeaveStart.message) }}</label>
                            </div>
                         </div>
                         <span class="mt-[6px] hidden tablet:block"> - </span>
@@ -192,7 +191,7 @@
                               <span v-if="form.timeLeaveEnd" class="text-sm">
                                  {{ form.timeLeaveEnd }}
                               </span>
-                              <span v-else class="text-sm text-gray-100"> เวลา </span>
+                              <span v-else class="text-sm text-gray-100"> {{ $t("personalWork.leave.time") }} </span>
                               <div>
                                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                     fill="none" stroke="#636466" stroke-width="2" stroke-linecap="round"
@@ -220,37 +219,37 @@
                                  </div>
                                  <div class="line w-full h-[1px] bg-[#80808066] mt-2"></div>
                                  <div class="text-center text-sm text-[#f26522] py-2 cursor-pointer hover:bg-[#f0f0f0]"
-                                    @click="handleSelectRenderTime4">เลือก</div>
+                                    @click="handleSelectRenderTime4">{{ $t("common.select") }}</div>
                               </div>
                            </div>
 
                            <div v-if="validator.timeLeaveStart?.showMessage" class="inline-block mt-2 w-[140px]">
-                              <label class="text-error-500 text-sm">{{ validator.timeLeaveStart?.message }}</label>
+                              <label class="text-error-500 text-sm">{{ validator.timeLeaveStart?.message && $t(validator.timeLeaveStart.message) }}</label>
                            </div>
                         </div>
                      </div>
                      <div v-if="isSameTimeLeave()" class="mt-2">
-                        <label class="text-error-500 text-sm">กรุณาเลือกเวลาไม่ซ้ำกัน</label>
+                        <label class="text-error-500 text-sm">{{ $t("personalWork.leave.uniqueTime") }}</label>
                      </div>
                   </div>
                </div>
             </div>
             <div class="grid sm:grid-cols-[180px_1fr] gap-x-3 gap-y-1" v-if="form.leaveRangeType == '1'">
-               <p class="text-sm tablet:text-right mt-2">ถึงวันที่<span class="text-red-500"> *</span> :</p>
-               <Datepicker inputId="dateLeaveEnd" v-model="form.dateLeaveEnd" placeholder="วัน/เดือน/ปี"
+               <p class="text-sm tablet:text-right mt-2">{{ $t("personalWork.leave.toDate") }}<span class="text-red-500"> *</span> :</p>
+               <Datepicker inputId="dateLeaveEnd" v-model="form.dateLeaveEnd" :placeholder="$t('common.datePlaceholder')"
                   inputHeight="h-[38px]" class="w-full tablet:w-[300px]"
                   :requireInput="{ showMessage: validator.dateLeaveEnd?.showMessage, message: validator.dateLeaveEnd?.message }"
                   :minDate="form.dateLeaveStart" :disabled="actionMode == 'view'" />
             </div>
             <div class="grid sm:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-2">หมายเหตุ :</p>
+               <p class="text-sm tablet:text-right mt-2">{{ $t("personalWork.columns.remarks") }} :</p>
                <div class="tablet:w-[300px]">
                   <Textarea v-model="form.remark" rows="3" :disabled="actionMode == 'view'" />
                </div>
             </div>
             <div v-if="actionMode != 'view' && form.files.length < 3"
                class="grid tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right tablet:mt-2.5">แนบไฟล์ :</p>
+               <p class="text-sm tablet:text-right tablet:mt-2.5">{{ $t("personalWork.attachFiles") }} :</p>
                <div>
                   <ButtonChooseFile :action="selectFile" />
                   <input type="file" accept=".xlsx, .docx, .pdf" id="input_file_leave" multiple class="hidden"
@@ -260,7 +259,7 @@
             <div class="grid tablet:grid-cols-[180px_1fr] gap-x-3 gap-y-1">
                <div>
                   <p v-if="actionMode === 'view' || form.files.length == 3"
-                     class="text-sm tablet:text-right tablet:mt-2">แนบไฟล์ :</p>
+                     class="text-sm tablet:text-right tablet:mt-2">{{ $t("personalWork.attachFiles") }} :</p>
                </div>
                <div class="space-y-2">
                   <div v-for="(file, index) in form.files" :key="file.fileId"
@@ -281,10 +280,10 @@
          <SkeletonForm v-else :count="12" />
       </div>
    </UModal>
-   <DialogConfirm :isOpen="isOpenConfirm" :setDialog="setDialogConfirm" title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่" icon="success" :btnAction="fnSave" />
-   <DialogConfirm :isOpen="isOpenDeleteFile" :setDialog="setDialogDeleteFile" title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก" icon="danger"
+   <DialogConfirm :isOpen="isOpenConfirm" :setDialog="setDialogConfirm" :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')" icon="success" :btnAction="fnSave" />
+   <DialogConfirm :isOpen="isOpenDeleteFile" :setDialog="setDialogDeleteFile" :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')" icon="danger"
       :btnAction="fnDeleteFile" />
 </template>
 <script setup>
@@ -304,6 +303,7 @@ import usePersonnelLeaveAPI from "~/service/api/personnel/leave";
 const { fetchPersonnelLeave, addPersonnelLeave, updatePersonnelLeave } = usePersonnelLeaveAPI;
 import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchLeaveTypeList } = useMasterDataAPI;
+const { t } = useI18n();
 
 const props = defineProps({
    isOpen: {
@@ -326,11 +326,11 @@ const renderTime4Elem = ref(null);
 const removeAutoFocus = ref(null);
 const loadingForm = ref(false);
 
-const leaveRangeType = [
-   { value: "1", label: "เต็มวัน" },
-   { value: "2", label: "ครึ่งวันเช้า" },
-   { value: "3", label: "ครึ่งวันบ่าย" },
-];
+const leaveRangeType = computed(() => [
+   { value: "1", label: t("personalWork.leave.fullDay") },
+   { value: "2", label: t("personalWork.leave.morning") },
+   { value: "3", label: t("personalWork.leave.afternoon") },
+]);
 
 const form = ref({
    leaveTypeId: "",
@@ -363,15 +363,15 @@ const resetForm = () => {
    validator.value = {
       leaveTypeId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       dateLeaveStart: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       leaveRangeType: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
    };
 };
@@ -455,12 +455,12 @@ const validatorLeaveForm = (form, validator) => {
                if (form.leaveRangeType == "2" && (time < 800 || time > 1200)) {
                   fail.push(key);
                   validator[key].showMessage = true;
-                  validator[key].message = "เวลาไม่ถูกต้อง";
+                  validator[key].message = "validation.invalidTime";
                   return;
                } else if (form.leaveRangeType == "3" && (time < 1300 || time > 1630)) {
                   fail.push(key);
                   validator[key].showMessage = true;
-                  validator[key].message = "เวลาไม่ถูกต้อง";
+                  validator[key].message = "validation.invalidTime";
                   return;
                }
             }
@@ -472,11 +472,11 @@ const validatorLeaveForm = (form, validator) => {
                if (timeStart > timeEnd) {
                   fail.push(key);
                   validator[key].showMessage = true;
-                  validator[key].message = "เวลาไม่ถูกต้อง";
+                  validator[key].message = "validation.invalidTime";
 
                   fail.push("timeLeaveEnd");
                   validator["timeLeaveEnd"].showMessage = true;
-                  validator["timeLeaveEnd"].message = "เวลาไม่ถูกต้อง";
+                  validator["timeLeaveEnd"].message = "validation.invalidTime";
                }
             }
          }
@@ -493,7 +493,7 @@ const submitForm = async () => {
          setDialogConfirm(true);
          messageError.value = "";
       } else {
-         messageError.value = "โปรดกรอกข้อมูลให้ครบถ้วน";
+         messageError.value = t("validation.fillAll");
       }
    }, 100);
 };
@@ -549,7 +549,7 @@ const changeFile = async (e) => {
 
       if (alertMaxFile) {
          const toast = useToast();
-         toast.add({ title: "อัปโหลดได้ 3 ไฟล์เท่านั้น ไฟล์ที่เกินมาจะไม่ถูกอัปโหลด", color: "red" });
+         toast.add({ title: t("message.maxThreeFiles"), color: "red" });
       }
    }
 };
@@ -680,7 +680,7 @@ const genValidator = (leaveRangeType) => {
          ...validator.value,
          dateLeaveEnd: {
             showMessage: false,
-            message: "กรอกข้อมูลไม่ครบถ้วน",
+            message: "validation.incomplete",
          },
       };
    } else if (leaveRangeType == "2" || leaveRangeType == "3") {
@@ -689,11 +689,11 @@ const genValidator = (leaveRangeType) => {
          ...validator.value,
          timeLeaveStart: {
             showMessage: false,
-            message: "กรอกข้อมูลไม่ครบถ้วน",
+            message: "validation.incomplete",
          },
          timeLeaveEnd: {
             showMessage: false,
-            message: "กรอกข้อมูลไม่ครบถ้วน",
+            message: "validation.incomplete",
          },
       };
    }

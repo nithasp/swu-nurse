@@ -3,7 +3,7 @@
       <header class="md:flex md:justify-between md:items-center">
          <div class="flex items-center gap-2 pl-4 pr-6 py-2.5 rounded-xl bg-[#ffffffbf]">
             <img :src="ReportIcon1" alt="personal-work-report-icon1" class="w-8 h-8" />
-            <h1 class="text-[#333] text-[20px]">รายงานบุคลากร</h1>
+            <h1 class="text-[#333] text-[20px]">{{ $t("personalWork.report.title") }}</h1>
          </div>
          <div class="mobile:flex mobile:justify-between mobile:gap-3.5 mobile:mt-4 md:mt-0">
             <ButtonImport :items="importDropdownItems" />
@@ -14,10 +14,10 @@
       <div class="xl:grid xl:grid-cols-[1fr_auto] xl:items-center bg-white mt-5 p-[20px_17px] rounded-lg mb-[14px]">
          <div class="flex flex-wrap gap-[12px]">
             <div class="w-full xl:w-[calc(27%-6px)]">
-               <p class="text-sm text-[#344054] mb-1.5">ค้นหา</p>
+               <p class="text-sm text-[#344054] mb-1.5">{{ $t("common.search") }}</p>
                <Input
                   v-model="filters.text"
-                  placeholder="ค้นหา"
+                  :placeholder="$t('common.search')"
                   class="flex flex-col w-full text-sm"
                   heightClass="h-[38px]"
                   placeholderColor="text-gray-100"
@@ -26,14 +26,14 @@
             </div>
 
             <div class="w-full sm:w-[calc(50%-6px)] xl:w-[calc(17%-6px)]">
-               <p class="text-sm text-[#344054] mb-1.5">หน่วยงาน</p>
+               <p class="text-sm text-[#344054] mb-1.5">{{ $t("personalWork.report.department") }}</p>
                <USelectMenu
                   v-model="divisionIds"
                   :options="divisions"
-                  placeholder="ทั้งหมด"
+                  :placeholder="$t('common.all')"
                   multiple
                   searchable
-                  searchable-placeholder="ค้นหาหน่วยงาน"
+                  :searchable-placeholder="$t('personalWork.report.searchDepartment')"
                   value-attribute="id"
                   option-attribute="name"
                   :search-attributes="['name']"
@@ -64,14 +64,14 @@
             </div>
 
             <div class="w-full sm:w-[calc(50%-6px)] xl:w-[calc(17%-6px)]">
-               <p class="text-sm text-[#344054] mb-1.5">สถานภาพการปฏิบัติ</p>
+               <p class="text-sm text-[#344054] mb-1.5">{{ $t("personalWork.report.workStatus") }}</p>
                <USelectMenu
                   v-model="personnelStatusIds"
                   :options="personnelStatus"
-                  placeholder="ทั้งหมด"
+                  :placeholder="$t('common.all')"
                   multiple
                   searchable
-                  searchable-placeholder="ค้นหาหน่วยงาน"
+                  :searchable-placeholder="$t('personalWork.report.searchDepartment')"
                   value-attribute="id"
                   option-attribute="nameTh"
                   :search-attributes="['nameTh']"
@@ -102,17 +102,17 @@
             </div>
 
             <div class="w-full sm:w-[calc(50%-6px)] xl:w-[calc(17%-6px)]">
-               <p class="text-sm text-[#344054] mb-1.5">วันที่เริ่มงาน</p>
-               <Datepicker class="text-sm" inputId="dateStartedAtSwuA" v-model="filters.dateStartedAtSwuA" :placeholder="'วัน/เดือน/ปี'" inputHeight="h-[38px]" />
+               <p class="text-sm text-[#344054] mb-1.5">{{ $t("personalWork.report.startDate") }}</p>
+               <Datepicker class="text-sm" inputId="dateStartedAtSwuA" v-model="filters.dateStartedAtSwuA" :placeholder="$t('common.datePlaceholder')" inputHeight="h-[38px]" />
             </div>
 
             <div class="w-full sm:w-[calc(50%-6px)] xl:w-[calc(17%-6px)]">
-               <p class="text-sm text-[#344054] mb-1.5">ถึง</p>
+               <p class="text-sm text-[#344054] mb-1.5">{{ $t("common.to") }}</p>
                <Datepicker
                   class="text-sm"
                   inputId="dateStartedAtSwuB"
                   v-model="filters.dateStartedAtSwuB"
-                  :placeholder="'วัน/เดือน/ปี'"
+                  :placeholder="$t('common.datePlaceholder')"
                   inputHeight="h-[38px]"
                   :minDate="filters.dateStartedAtSwuA"
                />
@@ -129,7 +129,7 @@
          <div class="sm:flex sm:justify-between">
             <div class="flex items-center gap-5">
                <SelectShowList :setShowList="setShowList" />
-               <p class="text-gray-400 text-sm">{{ formatCurrency(total) }} รายการ</p>
+               <p class="text-gray-400 text-sm">{{ $t("common.itemCount", { count: formatCurrency(total) }) }}</p>
             </div>
             <div class="mt-4 mobile:flex mobile:gap-3 mobile:mt-4 sm:mt-0">
                <ButtonExport @click="clickExport()" />
@@ -159,60 +159,60 @@
                   size: 'xs',
                }"
                :columns="[
-                  { key: 'id', label: 'ลำดับ', class: 'min-w-10' },
+                  { key: 'id', label: $t('common.order'), class: 'min-w-10' },
                   {
                      key: 'fullname',
-                     label: 'ชื่อ-นามสกุล (ไทย)',
+                     label: $t('common.fullNameThai'),
                      class: 'min-w-40',
                      sortable: true,
                   },
                   {
                      key: 'fullnameEn',
-                     label: 'ชื่อ-นามสกุล (อังกฤษ)',
+                     label: $t('common.fullNameEnglish'),
                      class: 'min-w-40',
                   },
                   {
                      key: 'citizenId',
-                     label: 'เลขประจำตัวประชาชน',
+                     label: $t('personalWork.report.citizenId'),
                      class: 'min-w-40 text-center',
                   },
                   {
                      key: 'age',
-                     label: 'อายุบุคลากร',
+                     label: $t('personalWork.report.age'),
                      class: 'min-w-28 text-center',
                   },
                   {
                      key: 'dateStartedAtSwu',
-                     label: 'วันที่เริ่มงาน',
+                     label: $t('personalWork.report.startDate'),
                      class: 'min-w-32 text-center',
                      sortable: true,
                   },
                   {
                      key: 'durationSinceStart',
-                     label: 'อายุงานตามปีการศึกษา',
+                     label: $t('personalWork.report.tenure'),
                      class: 'min-w-44 text-center',
                   },
                   {
                      key: 'personnelStatus',
-                     label: 'สถานภาพการปฏิบัติ',
+                     label: $t('personalWork.report.workStatus'),
                      class: 'min-w-32 text-center',
                   },
                   {
                      key: 'agency',
-                     label: 'หน่วยงาน',
+                     label: $t('personalWork.report.department'),
                      class: 'min-w-36 text-center',
                   },
-                  { key: 'actions', label: 'จัดการ', class: 'min-w-10' },
+                  { key: 'actions', label: $t('common.actions'), class: 'min-w-10' },
                ]"
                :rows="people"
                :loading="isLoading"
                :loading-state="{
                   icon: 'i-heroicons-arrow-path-20-solid',
-                  label: 'กำลังโหลด...',
+                  label: $t('common.loading'),
                }"
                :empty-state="{
                   icon: 'i-heroicons-circle-stack-20-solid',
-                  label: 'ไม่มีข้อมูล',
+                  label: $t('common.noData'),
                }"
                :progress="{ color: 'primary', animation: 'carousel' }"
             >
@@ -220,7 +220,7 @@
                   <p class="text-center">{{ filters.offset + (index + 1) }}</p>
                </template>
                <template #age-data="{ row }">
-                  <p class="text-center">{{ row.age }} ปี</p>
+                  <p class="text-center">{{ $t("personalWork.report.ageYears", { age: row.age }) }}</p>
                </template>
                <template #citizenId-data="{ row }">
                   <p class="text-center">{{ formatThaiCitizenID(row.citizenId) }}</p>
@@ -261,8 +261,8 @@
       <DialogConfirm
          :isOpen="isDialogDeletePersonnelOpen"
          :setDialog="setDialogDeletePersonnel"
-         title="ลบข้อมูล"
-         desc="คุณต้องการลบข้อมูลนี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+         :title="$t('common.deleteRecord')"
+         :desc="$t('common.confirmDelete')"
          icon="danger"
          :btnAction="handleDeletePersonnel"
       />
@@ -295,40 +295,41 @@ import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchAgencyList, fetchPersonnelStatusList } = useMasterDataAPI;
 
 const toast = useToast();
+const { t } = useI18n();
 const isLoading = ref(true);
 const people = ref([]);
 const divisions = ref([
    {
       id: "",
-      name: "ทั้งหมด",
+      name: t("common.all"),
    },
 ]);
 const personnelStatus = ref([
    {
       id: "",
-      nameEn: "ทั้งหมด",
-      nameTh: "ทั้งหมด",
+      nameEn: t("common.all"),
+      nameTh: t("common.all"),
    },
 ]);
-const importDropdownItems = [
+const importDropdownItems = computed(() => [
    [
       {
          id: "download",
-         label: "ดาวน์โหลด Template",
+         label: t("common.downloadTemplate"),
          click: async () => {
-            exportFile("/personnel/template", "รายงานบุคลากร-template");
+            exportFile("/personnel/template", `${t("personalWork.report.exportName")}-template`);
          },
       },
       {
          id: "import",
-         label: "Import",
+         label: t("common.importFile"),
          click: () => {
             input_file_report.value.value = null;
             input_file_report.value.click();
          },
       },
    ],
-];
+]);
 
 const filters = ref({
    max: 10,
@@ -397,14 +398,14 @@ const genMenuTable = (row) => {
    const result = [
       [
          {
-            label: "ดู",
+            label: t("common.view"),
             icon: "i-heroicons-eye",
             click: () => {
                handleAction("view", row.id);
             },
          },
          {
-            label: "งานทะเบียน",
+            label: t("personalWork.report.registration"),
             icon: "i-heroicons-pencil-square",
             click: () => {
                handleAction("edit", row.id);
@@ -413,7 +414,7 @@ const genMenuTable = (row) => {
       ],
       [
          {
-            label: "ลบ",
+            label: t("common.delete"),
             icon: "i-heroicons-trash",
             click: () => {
                personnelId.value = row.id;
@@ -458,8 +459,10 @@ const getData = () => {
    });
 };
 
-const getListTable = async () => {
-   isLoading.value = true;
+useLocaleRefresh(() => getListTable(true));
+
+const getListTable = async (quiet = false) => {
+   if (!quiet) isLoading.value = true;
    const res = await fetchPersonnelList(filters.value);
    if (res.code === 20000) {
       people.value = res.responseObject.personnels;
@@ -590,6 +593,6 @@ const clickExport = () => {
       )}`;
    }
 
-   exportFile(url, `รายงานบุคลากร-${dateFormExport()}`);
+   exportFile(url, `${t("personalWork.report.exportName")}-${dateFormExport()}`);
 };
 </script>

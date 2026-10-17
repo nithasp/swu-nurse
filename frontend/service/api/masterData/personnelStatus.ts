@@ -1,6 +1,8 @@
+import type { MasterForm, MasterListFilters, MasterUpdateForm } from "~/models/masterData";
+
 export default {
    //สถานะบุคลากร
-   async fetchMasterPersonnelStatusList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchMasterPersonnelStatusList(filters: MasterListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -18,7 +20,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async createPersonnelStatus(data: { nameTh: string }) {
+   async createPersonnelStatus(data: MasterForm) {
       const req = {
          nameTh: data.nameTh,
       };
@@ -30,7 +32,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updatePersonnelStatus(data: { id: number; nameTh: string }) {
+   async updatePersonnelStatus(data: MasterUpdateForm) {
       const req = {
          nameTh: data.nameTh,
       };

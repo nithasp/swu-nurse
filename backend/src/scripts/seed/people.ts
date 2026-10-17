@@ -1,10 +1,4 @@
-export interface PersonSeed {
-  firstname: string;
-  lastname: string;
-  firstnameEn: string;
-  lastnameEn: string;
-  gender: 'female' | 'male';
-}
+import { PersonSeed } from '../../types/seed.types';
 
 const FEMALE: [string, string][] = [
   ['สุภาพร', 'Supaporn'],

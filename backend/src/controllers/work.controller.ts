@@ -3,18 +3,13 @@ import { idParams } from '../schemas/common.schema';
 import { subResourceBodySchema } from '../schemas/personnel.schema';
 import { WorkService } from '../services/work.service';
 import { Row } from '../types/database.types';
+import { WorkKeys } from '../types/work.types';
 import { asyncHandler } from '../utils/asyncHandler';
 import { parsePaging } from '../utils/paging';
 import { queryIds, queryText, queryValues } from '../utils/query';
 import { currentUserId } from '../utils/request';
 import { sendSuccess } from '../utils/response';
 import { parse } from '../utils/validation';
-
-interface WorkKeys {
-  listKey: string;
-  itemKey: string;
-  ownerParam: string;
-}
 
 export function workHandlers(service: WorkService, keys: WorkKeys) {
   const filtersOf = (req: Request) => ({

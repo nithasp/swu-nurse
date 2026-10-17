@@ -44,6 +44,14 @@ const getProfileInfo = async () => {
    isLoading.value = false;
 };
 
+// the header's role name comes from the API
+useLocaleRefresh(async () => {
+   const res = await fetchProfileInfo();
+   if (res.code == 20000) {
+      store.setProfile(res.responseObject.profile);
+   }
+});
+
 let smWidth = false;
 const onResize = () => {
    if (window.innerWidth < 640) {

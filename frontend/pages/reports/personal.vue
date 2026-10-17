@@ -5,7 +5,7 @@
             v-for="tab in tabs"
             :key="`${tab.id}_tab_dashboard`"
             variant="solid"
-            :label="tab.label"
+            :label="$t(tab.label)"
             block
             :class="[page == tab.id ? 'bg-primary-500' : 'bg-gray-100 hover:bg-gray-100 hover:opacity-75 text-[#333]', 'rounded-xl h-12 w-[234px]']"
             @click="page = tab.id"
@@ -22,7 +22,7 @@ import TrainingTable from "~/components/reports/training";
 const page = ref(1);
 
 const tabs = ref([
-   { id: 1, label: "ข้อมูลการฝึกอบรม" },
-   { id: 2, label: "การลา" },
+   { id: 1, label: "reports.trainingData" },
+   { id: 2, label: "reports.leave" },
 ]);
 </script>

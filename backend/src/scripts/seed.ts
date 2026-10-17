@@ -3,7 +3,15 @@ import { PERMISSION_TREE } from '../constants/permissions';
 import pool, { withTransaction } from '../database';
 import { hashPassword } from '../services/password.service';
 import { Queryable } from '../types/database.types';
-import { BUDGET_SOURCES, MASTER_LISTS, MasterSeed, PROVINCES } from './seed/masterData';
+import {
+  MasterSeed,
+  SeedEducation,
+  SeedIds,
+  SeededUser,
+  SeedMaster,
+  SeedUserInput,
+} from '../types/seed.types';
+import { BUDGET_SOURCES, MASTER_LISTS, PROVINCES } from './seed/masterData';
 import {
   ACADEMIC_PROJECTS,
   ARTICLE_TITLES,
@@ -18,21 +26,6 @@ import {
 import { addDays, addYears, createRandom } from './seed/random';
 
 const PERSONNEL_PASSWORD = 'Swu@12345678';
-
-type Ids = Record<string, number>;
-type Master = Record<string, Ids>;
-
-interface SeededUser {
-  id: number;
-  firstname: string;
-  lastname: string;
-  gender: 'female' | 'male';
-  academic: boolean;
-  agencyCode: string;
-  academicPositionCode: string;
-  startedAt: Date;
-  birth: Date;
-}
 
 const rnd = createRandom(20240614);
 
@@ -49,8 +42,8 @@ async function insertMaster(
   type: string,
   items: MasterSeed[],
   parentId: number | null = null,
-): Promise<Ids> {
-  const ids: Ids = {};
+): Promise<SeedIds> {
+  const ids: SeedIds = {};
   for (const [index, item] of items.entries()) {
     const { rows } = await db.query(
       `INSERT INTO master_data (type, code, name_th, name_en, parent_id, parent_code, amount, sort_order, extra)
@@ -72,8 +65,8 @@ async function insertMaster(
   return ids;
 }
 
-async function seedPermissions(db: Queryable): Promise<Ids> {
-  const ids: Ids = {};
+async function seedPermissions(db: Queryable): Promise<SeedIds> {
+  const ids: SeedIds = {};
   let order = 0;
   for (const module of PERMISSION_TREE) {
     order += 1;
@@ -96,8 +89,8 @@ async function seedPermissions(db: Queryable): Promise<Ids> {
   return ids;
 }
 
-async function seedMasterData(db: Queryable): Promise<Master> {
-  const master: Master = {};
+async function seedMasterData(db: Queryable): Promise<SeedMaster> {
+  const master: SeedMaster = {};
   // Budget sources go first so they take ids 1, 2 and 3, which the academic form relies on.
   master.budgetSource = await insertMaster(db, 'budgetSource', BUDGET_SOURCES);
   for (const [type, items] of Object.entries(MASTER_LISTS))
@@ -189,8 +182,8 @@ const ROLE_DEFS = [
   },
 ];
 
-async function seedRoles(db: Queryable, permissions: Ids): Promise<Ids> {
-  const ids: Ids = {};
+async function seedRoles(db: Queryable, permissions: SeedIds): Promise<SeedIds> {
+  const ids: SeedIds = {};
   for (const def of ROLE_DEFS) {
     const { rows } = await db.query(
       'INSERT INTO roles (name, enabled, is_fixed, is_default) VALUES ($1, TRUE, $2, $3) RETURNING id',
@@ -217,23 +210,7 @@ function withParents(codes: string[]): string[] {
   return [...out];
 }
 
-async function createUser(
-  db: Queryable,
-  input: {
-    username: string;
-    passwordHash: string;
-    firstTimePass: boolean;
-    isDemo: boolean;
-    isSystem?: boolean;
-    roleIds: number[];
-    firstname: string;
-    lastname: string;
-    firstnameEn?: string;
-    lastnameEn?: string;
-    prefixId?: number | null;
-    gender?: string;
-  },
-): Promise<number> {
+async function createUser(db: Queryable, input: SeedUserInput): Promise<number> {
   const { rows } = await db.query(
     `INSERT INTO users (username, password_hash, first_time_pass, enabled, is_demo, is_system, selected_role_id)
      VALUES ($1, $2, $3, TRUE, $4, $5, $6) RETURNING id`,
@@ -269,7 +246,7 @@ async function createUser(
 const email = (firstnameEn: string, lastnameEn: string): string =>
   `${firstnameEn.toLowerCase()}.${lastnameEn.slice(0, 2).toLowerCase()}@swu.ac.th`;
 
-async function seedUsers(db: Queryable, roles: Ids, master: Master): Promise<SeededUser[]> {
+async function seedUsers(db: Queryable, roles: SeedIds, master: SeedMaster): Promise<SeededUser[]> {
   const sharedHash = await hashPassword(PERSONNEL_PASSWORD);
   const adminHash = await hashPassword(config.adminSeed.password);
   const demoHash = await hashPassword(config.demo.password);
@@ -355,7 +332,7 @@ async function seedUsers(db: Queryable, roles: Ids, master: Master): Promise<See
   return users;
 }
 
-async function seedPersonnelDetails(db: Queryable, users: SeededUser[], master: Master): Promise<void> {
+async function seedPersonnelDetails(db: Queryable, users: SeededUser[], master: SeedMaster): Promise<void> {
   const provinceNames = Object.keys(master.province!);
   const statusCodes = ['active', 'active', 'active', 'active', 'active', 'active', 'study', 'retired'];
   const internalPrefix = (u: SeededUser) =>
@@ -546,7 +523,7 @@ async function seedPersonnelDetails(db: Queryable, users: SeededUser[], master: 
       ],
     );
 
-    const educations: { level: string; cert: string; year: number }[] = [
+    const educations: SeedEducation[] = [
       {
         level: 'bachelor',
         cert: u.academic ? 'bns' : rnd.pick(['bba', 'bsc']),
@@ -744,7 +721,7 @@ async function addMembers(
   workType: string,
   workId: number,
   users: SeededUser[],
-  master: Master,
+  master: SeedMaster,
   owner: SeededUser | null,
   role = 'member',
   count = rnd.int(0, 3),
@@ -775,7 +752,7 @@ async function addMembers(
   }
 }
 
-async function seedWorks(db: Queryable, users: SeededUser[], master: Master): Promise<void> {
+async function seedWorks(db: Queryable, users: SeededUser[], master: SeedMaster): Promise<void> {
   const lecturers = users.filter((u) => u.academic);
   const prefixOf = (u: SeededUser) =>
     db
@@ -868,7 +845,7 @@ async function seedWorks(db: Queryable, users: SeededUser[], master: Master): Pr
   }
 }
 
-async function seedAcademic(db: Queryable, users: SeededUser[], master: Master): Promise<void> {
+async function seedAcademic(db: Queryable, users: SeededUser[], master: SeedMaster): Promise<void> {
   const lecturers = users.filter((u) => u.academic);
   const provinceNames = Object.keys(master.province!);
   for (let i = 0; i < 38; i += 1) {
@@ -977,7 +954,7 @@ async function seedAcademic(db: Queryable, users: SeededUser[], master: Master):
   }
 }
 
-async function seedActivity(db: Queryable, users: SeededUser[], roles: Ids): Promise<void> {
+async function seedActivity(db: Queryable, users: SeededUser[], roles: SeedIds): Promise<void> {
   const modules = [
     ['DashboardPersonnel', 'Dashboard งานบุคคล', 'VIEW', '/dashboard/personnel/agency'],
     ['PersonnelOverview', 'รายงานบุคลากร', 'VIEW', '/personnel/list'],

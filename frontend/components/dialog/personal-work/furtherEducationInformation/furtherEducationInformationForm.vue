@@ -10,7 +10,7 @@
       <div class="p-6">
          <div class="flex items-center sm:flex-row">
             <div class="text-primary-500 text-xl">
-               {{ openDialogMode === "edit" ? "แก้ไขข้อมูลการศึกษาต่อ" : openDialogMode === "create" ? "เพิ่มข้อมูลการศึกษาต่อ" : "ข้อมูลการศึกษาต่อ" }}
+               {{ openDialogMode === "edit" ? $t("personalWork.furtherEducation.editTitle") : openDialogMode === "create" ? $t("personalWork.furtherEducation.createTitle") : $t("personalWork.tabs.furtherEducation") }}
             </div>
          </div>
          <div class="h-[1px] bg-primary-500 mt-3 mb-8"></div>
@@ -18,7 +18,7 @@
             <div class="grid grid-cols-1 justify-center gap-y-2 lg:grid-cols-2">
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>ปีการศึกษา</span>
+                     <span>{{ $t("year.education") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -27,7 +27,7 @@
                      <USelectMenu
                         v-model="form.educationYearId"
                         :options="educationYearList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="nameTh"
                         :disabled="openDialogMode === 'view'"
@@ -49,20 +49,20 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.educationYearId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.educationYearId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.educationYearId?.message && $t(validator.educationYearId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]"></div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>เลขที่สัญญา</span>
+                     <span>{{ $t("personalWork.columns.contractNumber") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
                   <Input
                      v-model="form.contractNumber"
-                     placeholder="เลขที่สัญญา"
+                     :placeholder="$t('personalWork.columns.contractNumber')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -73,7 +73,7 @@
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>ประเภทการลา</span>
+                     <span>{{ $t("personalWork.columns.leaveType") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -82,7 +82,7 @@
                      <USelectMenu
                         v-model="form.leaveTypeId"
                         :options="leaveTypeList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         :disabled="openDialogMode === 'view'"
@@ -104,13 +104,13 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.leaveTypeId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.leaveTypeId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.leaveTypeId?.message && $t(validator.leaveTypeId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>ระดับการศึกษา</span>
+                     <span>{{ $t("personalWork.columns.educationLevel") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -119,7 +119,7 @@
                      <USelectMenu
                         v-model="form.educationLevelId"
                         :options="educationLevelList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         :disabled="openDialogMode === 'view'"
@@ -141,13 +141,13 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.educationLevelId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.educationLevelId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.educationLevelId?.message && $t(validator.educationLevelId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>วุฒิการศึกษา</span>
+                     <span>{{ $t("personalWork.columns.qualification") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -156,11 +156,11 @@
                      <USelectMenu
                         v-model="form.educationCertificationId"
                         :options="educationCertificationList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="name"
                         searchable
-                        searchable-placeholder="วุฒิการศึกษา"
+                        :searchable-placeholder="$t('personalWork.columns.qualification')"
                         :search-attributes="['name']"
                         :disabled="openDialogMode === 'view'"
                         :ui="{
@@ -181,19 +181,19 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.educationCertificationId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.educationCertificationId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.educationCertificationId?.message && $t(validator.educationCertificationId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>หลักสูตร</span>
+                     <span>{{ $t("personalWork.education.program") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
                   <Input
                      v-model="form.course"
-                     placeholder="หลักสูตร"
+                     :placeholder="$t('personalWork.education.program')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -204,7 +204,7 @@
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>สถาบันการศึกษา</span>
+                     <span>{{ $t("personalWork.columns.institution") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -213,11 +213,11 @@
                      <USelectMenu
                         v-model="form.educationInstitutionId"
                         :options="educationalInstitutionList"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         value-attribute="id"
                         option-attribute="nameTh"
                         searchable
-                        searchable-placeholder="สถาบันการศึกษา"
+                        :searchable-placeholder="$t('personalWork.columns.institution')"
                         :search-attributes="['nameTh']"
                         :disabled="openDialogMode === 'view'"
                         :ui="{
@@ -238,13 +238,13 @@
                      >
                      </USelectMenu>
                      <div class="flex items-center mt-2" v-if="validator.educationInstitutionId?.showMessage">
-                        <label class="text-error-500 text-sm">{{ validator.educationInstitutionId?.message }}</label>
+                        <label class="text-error-500 text-sm">{{ validator.educationInstitutionId?.message && $t(validator.educationInstitutionId.message) }}</label>
                      </div>
                   </div>
                </div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>ช่วงวันที่ลาศึกษา</span>
+                     <span>{{ $t("personalWork.columns.studyLeavePeriod") }}</span>
                      <span class="text-error-500 text-sm">*&nbsp;</span>
                      <span>:&nbsp;</span>
                   </p>
@@ -253,7 +253,7 @@
                         class="text-sm"
                         inputId="dateLeaveEducationStart"
                         v-model="form.dateLeaveEducationStart"
-                        :placeholder="'วัน/เดือน/ปี'"
+                        :placeholder="$t('common.datePlaceholder')"
                         inputHeight="h-[38px]"
                         :requireInput="{ showMessage: validator.dateLeaveEducationStart?.showMessage, message: validator.dateLeaveEducationStart?.message }"
                         :disabled="openDialogMode === 'view'"
@@ -264,7 +264,7 @@
                         inputId="dateLeaveEducationEnd"
                         v-model="form.dateLeaveEducationEnd"
                         :minDate="form.dateLeaveEducationStart"
-                        :placeholder="'วัน/เดือน/ปี'"
+                        :placeholder="$t('common.datePlaceholder')"
                         inputHeight="h-[38px]"
                         :requireInput="{ showMessage: validator.dateLeaveEducationEnd?.showMessage, message: validator.dateLeaveEducationEnd?.message }"
                         :disabled="openDialogMode === 'view'"
@@ -274,12 +274,12 @@
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]"></div>
                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]">
                   <p class="text-sm text-[#333] text-left pt-2 sm:text-right">
-                     <span>การดำเนินการ</span>
+                     <span>{{ $t("personalWork.furtherEducation.progress") }}</span>
                      <span>:&nbsp;</span>
                   </p>
                   <Input
                      v-model="form.implementation"
-                     placeholder="การดำเนินการ"
+                     :placeholder="$t('personalWork.furtherEducation.progress')"
                      class="flex flex-col text-sm"
                      heightClass="h-[38px]"
                      placeholderColor="text-gray-100"
@@ -292,7 +292,7 @@
                   v-if="(openDialogMode === 'create' || openDialogMode === 'edit') && form.files.length < 3"
                   class="grid grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]"
                >
-                  <p class="text-sm text-[#333] sm:text-right md:mt-2.5">แนบไฟล์ :</p>
+                  <p class="text-sm text-[#333] sm:text-right md:mt-2.5">{{ $t("personalWork.attachFiles") }} :</p>
                   <div class="md:whitespace-nowrap">
                      <ButtonChooseFile :action="selectFile" />
                      <input type="file" accept=".xlsx, .docx, .pdf" id="input_file_personnel_additional_education" class="hidden" @change="changeFile" multiple />
@@ -304,7 +304,7 @@
                ></div>
                <div :class="[openDialogMode === 'view' && form.files.length === 0 ? 'hidden' : 'grid', 'grid-cols-1 gap-2 sm:grid-cols-[130px_1fr]']">
                   <div>
-                     <p v-if="openDialogMode === 'view' || form.files.length === 3" class="text-sm text-[#333] sm:text-right sm:mt-2.5">แนบไฟล์ :</p>
+                     <p v-if="openDialogMode === 'view' || form.files.length === 3" class="text-sm text-[#333] sm:text-right sm:mt-2.5">{{ $t("personalWork.attachFiles") }} :</p>
                   </div>
                   <div class="space-y-2">
                      <div
@@ -344,16 +344,16 @@
    <DialogConfirm
       :isOpen="isOpenDialogConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="handlePersonnelEducationAdditional"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteFile"
       :setDialog="setDialogDeleteFile"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="fnDeleteFile"
    />
@@ -383,6 +383,7 @@ import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchEducationYearList, fetchEducationLevelList, fetchEducationCertificationList, fetchEducationalInstitutionList, fetchLeaveTypeList } = useMasterDataAPI;
 
 const toast = useToast();
+const { t } = useI18n();
 const form = ref({
    educationYearId: null,
    contractNumber: "",
@@ -400,39 +401,39 @@ const form = ref({
 const validator = ref({
    educationYearId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    contractNumber: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    leaveTypeId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    educationLevelId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    educationCertificationId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    course: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    educationInstitutionId: {
       showMessage: false,
-      message: "จำเป็นต้องเลือก",
+      message: "validation.selectRequired",
    },
    dateLeaveEducationStart: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
    dateLeaveEducationEnd: {
       showMessage: false,
-      message: "กรอกข้อมูลไม่ครบถ้วน",
+      message: "validation.incomplete",
    },
 });
 const resetForm = () => {
@@ -453,39 +454,39 @@ const resetForm = () => {
    validator.value = {
       educationYearId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       contractNumber: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       leaveTypeId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       educationLevelId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       educationCertificationId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       course: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       educationInstitutionId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       dateLeaveEducationStart: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       dateLeaveEducationEnd: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
    };
 };
@@ -706,7 +707,7 @@ const changeFile = async (e) => {
       for (let i = 0; i < e.target.files.length; i++) {
          if (form.value.files.length >= 3) {
             isLoading.value = false;
-            toast.add({ title: "อัปโหลดได้ 3 ไฟล์เท่านั้น ไฟล์ที่เกินมาจะไม่ถูกอัปโหลด", color: "red" });
+            toast.add({ title: t("message.maxThreeFiles"), color: "red" });
             return;
          }
          const res = await uploadFile(e.target.files[i]);

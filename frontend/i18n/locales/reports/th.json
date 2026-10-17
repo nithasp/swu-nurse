@@ -1,0 +1,38 @@
+{
+   "reports": {
+      "trainingData": "ข้อมูลการฝึกอบรม",
+      "leave": "การลา",
+      "leaveRecords": "รายการลา",
+      "allDepartments": "หน่วยงานทั้งหมด",
+      "searchAllDepartments": "ค้นหาหน่วยงานทั้งหมด",
+      "leaveType": "ประเภทการลา",
+      "searchLeaveType": "ค้นหาประเภทการลา",
+      "leaveDateRange": "ลาช่วงวันที่",
+      "workStartDate": "วันที่เริ่มงาน",
+      "leaveDate": "วันที่ลา",
+      "leaveAmount": "จำนวนวัน/ชั่วโมงลา",
+      "department": "หน่วยงาน",
+      "trainingStats": "สถิติการฝึกอบรม",
+      "workDepartment": "หน่วยงานที่ปฏิบัติงาน",
+      "searchWorkDepartment": "ค้นหาหน่วยงานที่ปฏิบัติงาน",
+      "trainingType": "ประเภทการฝึกอบรม",
+      "searchTrainingType": "ค้นหาประเภทการฝึกอบรม",
+      "prefix": "คำนำหน้า",
+      "firstName": "ชื่อ",
+      "lastName": "นามสกุล",
+      "position": "ตำแหน่ง",
+      "academicPosition": "ตำแหน่งทางวิชาการ",
+      "qualification": "วุฒิ",
+      "trainingStartDate": "วันเริ่มปฏิบัติการ",
+      "academic": {
+         "title": "งานโครงงานบริการวิชาการที่บูรณาการกับการเรียนการสอน/งานวิจัย",
+         "searchEducationYear": "ค้นหาปีการศึกษา",
+         "projectOrOwner": "ชื่อโครงการ-เจ้าของโครงการ",
+         "projectName": "ชื่อโครงการ",
+         "projectOwner": "เจ้าของโครงการ",
+         "teachingIntegration": "การบูรณาการการเรียนการสอน",
+         "cultureIntegration": "การบูรณาการการทำนุบำรุงศิลปะวัฒนธรรม",
+         "researchIntegration": "การบูรณาการงานวิจัย"
+      }
+   }
+}

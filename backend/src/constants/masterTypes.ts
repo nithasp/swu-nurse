@@ -1,15 +1,4 @@
-export interface MasterTypeDef {
-  // The `type` column value in master_data
-  type: string;
-  // Route segment under /masterManagement/<path>/
-  path: string;
-  // Keys the frontend reads: list under `listKey`, single item under `itemKey`
-  listKey: string;
-  itemKey: string;
-  label: string;
-  // Extra editable fields beyond nameTh
-  fields: ('nameEn' | 'amount' | 'parent')[];
-}
+import { LookupListDef, MasterTypeDef } from '../types/master.types';
 
 // Lookup lists that have their own management screen (/master page).
 export const MANAGED_MASTER_TYPES: MasterTypeDef[] = [
@@ -164,7 +153,7 @@ export const MANAGED_BY_PATH: Record<string, MasterTypeDef> = Object.fromEntries
 );
 
 // Read-only lookup lists under /master/<path>, with the key the frontend expects.
-export const LOOKUP_LISTS: Record<string, { type: string; key: string }> = {
+export const LOOKUP_LISTS: Record<string, LookupListDef> = {
   prefix: { type: 'prefix', key: 'prefixList' },
   internalPrefix: { type: 'internalPrefix', key: 'internalPrefixList' },
   personnelStatus: { type: 'personnelStatus', key: 'personnelStatusList' },

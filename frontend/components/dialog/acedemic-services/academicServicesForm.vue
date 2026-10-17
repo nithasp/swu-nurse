@@ -10,7 +10,7 @@
    >
       <div class="p-6">
          <div class="text-primary-500 text-xl">
-            {{ actionMode === "edit" ? "แก้ไขงานบริการวิชาการ" : actionMode === "create" ? "เพิ่มงานบริการวิชาการ" : "งานบริการวิชาการ" }}
+            {{ actionMode === "edit" ? $t("academicServices.form.titleEdit") : actionMode === "create" ? $t("academicServices.form.titleCreate") : $t("academicServices.title") }}
          </div>
          <div class="h-[1px] bg-primary-500 mt-2 mb-8"></div>
 
@@ -18,7 +18,7 @@
             <div class="mb-2">
                <div class="grid items-center gap-x-3 gap-y-1 tablet:items-start" :class="getGridWidth()">
                   <div class="text-sm tablet:text-right mt-0 tablet:mt-2">
-                     <span>แหล่งที่มาของงบประมาณ</span>
+                     <span>{{ $t("academicServices.budgetSource") }}</span>
                   </div>
                   <div class="tablet:w-[310px]">
                      <Select
@@ -27,7 +27,7 @@
                         :options="budgetSourceList"
                         attributeValue="id"
                         attributeOption="name"
-                        placeholder="-- เลือก --"
+                        :placeholder="$t('common.selectPlaceholder')"
                         :requireInput="{ showMessage: validator.budgetSourceId?.showMessage, message: validator.budgetSourceId?.message }"
                         :disabled="actionMode === 'view' || actionMode === 'edit'"
                      />
@@ -84,7 +84,7 @@ const resetForm = () => {
    validator.value = {
       budgetSourceId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
    };
 };

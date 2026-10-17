@@ -3,7 +3,7 @@
       <div class="flex justify-between items-center mb-5 flex-wrap gap-y-3">
          <div class="bg-white rounded-xl px-4 py-2 flex items-center gap-x-2">
             <img :src="BookIcon" alt="Icon" />
-            <h1 class="text-xl">หนังสือ/ตำรา</h1>
+            <h1 class="text-xl">{{ $t("researchWork.form.bookFile") }}</h1>
          </div>
          <div class="flex items-center gap-3">
             <ButtonImport :items="dropdownItems" />
@@ -16,19 +16,19 @@
          <form class="flex items-end justify-between flex-wrap gap-y-3" @submit="reloadTable">
             <div class="flex items-center gap-3 flex-wrap">
                <div class="w-full sm:w-[280px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ค้นหา</p>
-                  <Input v-model="filters.keyword" placeholder="ค้นหา" class="flex flex-col w-full"
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("common.search") }}</p>
+                  <Input v-model="filters.keyword" :placeholder="$t('common.search')" class="flex flex-col w-full"
                      heightClass="h-[38px]" />
                </div>
                <div class="w-full sm:w-[164px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ปีปฏิทิน</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("year.calendar") }}</p>
                   <SelectMulti :options="recordYearList" v-model="filters.recordYear" optionAttribute="name"
-                     searchablePlaceholder="ค้นหาปีปฏิทิน" labelDefalut="ทั้งหมด" />
+                     :searchablePlaceholder="$t('researchWork.searchCalendarYear')" :labelDefalut="$t('common.all')" />
                </div>
                <div class="w-full sm:w-[220px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ผู้แต่งหนังสือ/ตำรา</p>
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("researchWork.bookAuthor") }}</p>
                   <SelectMulti :options="ownerList" v-model="filters.textbookOwner" optionAttribute="name"
-                     searchablePlaceholder="ค้นหาผู้แต่งหนังสือ/ตำรา" labelDefalut="ทั้งหมด" />
+                     :searchablePlaceholder="$t('researchWork.searchBookAuthor')" :labelDefalut="$t('common.all')" />
                </div>
             </div>
             <div class="flex gap-3">
@@ -41,7 +41,7 @@
          <div class="flex justify-between items-center mb-4 flex-wrap gap-3">
             <div class="flex gap-3 items-center">
                <SelectShowList :setShowList="setShowList" />
-               <p class="text-gray-400 text-sm">{{ formatCurrency(total) }} รายการ</p>
+               <p class="text-gray-400 text-sm">{{ $t("common.itemCount", { count: formatCurrency(total) }) }}</p>
             </div>
             <div class="flex items-center gap-3">
                <ButtonExport @click="clickExport()" />
@@ -67,14 +67,14 @@
          }" :sortButton="{
             size: 'xs',
          }" :columns="[
-            { key: 'order', label: 'ลำดับ', class: 'min-w-[65px] text-center' },
-            { key: 'recordYear', label: 'ปีปฏิทิน', class: 'min-w-[65px]' },
-            { key: 'leader', label: 'ผู้แต่งหนังสือ/ตำรา', class: 'min-w-[200px]' },
-            { key: 'member', label: 'ผู้ร่วมแต่งหนังสือ/ตำรา', class: 'min-w-[250px]' },
-            { key: 'name', label: 'ชื่อหนังสือ/ตำรา', class: 'min-w-[200px]' },
-            { key: 'actions', label: 'จัดการ', class: 'min-w-[40px]' },
-         ]" :loading="isLoading" :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: 'กำลังโหลด...' }"
-            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: 'ไม่มีข้อมูล' }"
+            { key: 'order', label: $t('common.order'), class: 'min-w-[65px] text-center' },
+            { key: 'recordYear', label: $t('year.calendar'), class: 'min-w-[65px]' },
+            { key: 'leader', label: $t('researchWork.bookAuthor'), class: 'min-w-[200px]' },
+            { key: 'member', label: $t('researchWork.columns.bookCoAuthors'), class: 'min-w-[250px]' },
+            { key: 'name', label: $t('researchWork.columns.bookTitle'), class: 'min-w-[200px]' },
+            { key: 'actions', label: $t('common.actions'), class: 'min-w-[40px]' },
+         ]" :loading="isLoading" :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: $t('common.loading') }"
+            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: $t('common.noData') }"
             :progress="{ color: 'primary', animation: 'carousel' }" :rows="tableData">
             <template #order-data="{ row }">
                <p class="text-center">{{ formatCurrency(row.order) }}</p>
@@ -105,8 +105,8 @@
    <DialogBookForm :isOpen="isOpen" :setDialog="setDialog" :actionMode="actionMode" :id="booksId"
       :setLoadingPage="setLoadingPage" :getListTable="getListTable" :btnOpenForm="btnOpenForm"
       :getRecordYearList="getRecordYearList" :getTextbookOwnerList="getTextbookOwnerList" />
-   <DialogConfirm :isOpen="isOpenConfirm" :setDialog="setDialogConfirm" title="ลบข้อมูล"
-      desc="คุณต้องการลบข้อมูลนี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก" icon="danger"
+   <DialogConfirm :isOpen="isOpenConfirm" :setDialog="setDialogConfirm" :title="$t('common.deleteRecord')"
+      :desc="$t('common.confirmDelete')" icon="danger"
       :btnAction="fnDelete" />
    <Loading v-if="isLoading" />
 </template>
@@ -130,6 +130,7 @@ import useBooksAPI from "~/service/api/researches/books";
 const { fetchBooksList, deleteBooks } = useBooksAPI;
 import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchTextbookOwnerList, fetchTextbookYearList } = useMasterDataAPI;
+const { t } = useI18n();
 
 const filters = ref({
    keyword: "",
@@ -241,7 +242,7 @@ const genMenuTable = (row) => {
    const result = [
       [
          {
-            label: "ดู",
+            label: t("common.view"),
             icon: "i-heroicons-eye",
             click: () => {
                booksId.value = row.id;
@@ -249,7 +250,7 @@ const genMenuTable = (row) => {
             },
          },
          {
-            label: "แก้ไข",
+            label: t("common.edit"),
             icon: "i-heroicons-pencil-square",
             click: () => {
                booksId.value = row.id;
@@ -259,7 +260,7 @@ const genMenuTable = (row) => {
       ],
       [
          {
-            label: "ลบ",
+            label: t("common.delete"),
             icon: "i-heroicons-trash",
             click: () => {
                booksId.value = row.id;
@@ -295,25 +296,25 @@ const setLoadingPage = (status) => {
    isLoading.value = status;
 };
 
-const dropdownItems = [
+const dropdownItems = computed(() => [
    [
       {
          id: "download",
-         label: "ดาวน์โหลด Template",
+         label: t("common.downloadTemplate"),
          click: async () => {
-            exportFile("/textbook/template", "หนังสือ-ตำรา-template");
+            exportFile("/textbook/template", `${t("researchWork.books.exportName")}-template`);
          },
       },
       {
          id: "import",
-         label: "Import",
+         label: t("common.importFile"),
          click: () => {
             input_file_books_import.value.value = null;
             input_file_books_import.value.click();
          },
       },
    ],
-];
+]);
 
 //Import By Saral
 const input_file_books_import = ref(null);
@@ -333,7 +334,7 @@ const clickExport = () => {
       url += `&textbookOwner=${ids}`;
    }
 
-   exportFile(url, `หนังสือ-ตำรา-${dateFormExport()}`);
+   exportFile(url, `${t("researchWork.books.exportName")}-${dateFormExport()}`);
 };
 
 const handleChangeFile = async (e) => {

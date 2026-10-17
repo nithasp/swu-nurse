@@ -5,7 +5,7 @@
             v-for="tab in tabs"
             :key="`${tab.id}_tab_dashboard`"
             variant="solid"
-            :label="tab.label"
+            :label="$t(tab.label)"
             block
             :class="[page == tab.id ? 'bg-primary-500' : 'bg-gray-100 hover:bg-gray-100 hover:opacity-75 text-[#333]', 'rounded-xl h-12 w-max min-w-[220px] px-8']"
             @click="page = tab.id"
@@ -24,8 +24,8 @@ import Position from "~/components/dashboard/personal/position";
 const page = ref(1);
 
 const tabs = ref([
-   { id: 1, label: "จำนวนร้อยละบุคลากรที่หน่วยงานที่มีอยู่" },
-   { id: 2, label: "ข้อมูลระดับวุฒิการศึกษาสายวิชาการ" },
-   { id: 3, label: "ข้อมูลตำแหน่งวิชาการ" },
+   { id: 1, label: "dashboard.personal.tabs.staffPercent" },
+   { id: 2, label: "dashboard.personal.tabs.education" },
+   { id: 3, label: "dashboard.personal.tabs.position" },
 ]);
 </script>

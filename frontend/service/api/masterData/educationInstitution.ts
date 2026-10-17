@@ -1,6 +1,8 @@
+import type { MasterForm, MasterListFilters, MasterUpdateForm } from "~/models/masterData";
+
 export default {
     //สถาบันการศึกษา
-    async fetchMasterEducationInstitutionList(filters: { keyword: string; offset: number; max: number }) {
+    async fetchMasterEducationInstitutionList(filters: MasterListFilters) {
        const { keyword, offset, max } = filters;
        const options = {
           method: "GET",
@@ -18,7 +20,7 @@ export default {
        };
        return await fetchApi(options);
     },
-    async createEducationInstitution(data: { nameTh: string }) {
+    async createEducationInstitution(data: MasterForm) {
        const req = {
           nameTh: data.nameTh,
        };
@@ -30,7 +32,7 @@ export default {
        };
        return await fetchApi(options);
     },
-    async updateEducationInstitution(data: { id: number; nameTh: string }) {
+    async updateEducationInstitution(data: MasterUpdateForm) {
        const req = {
           nameTh: data.nameTh,
        };

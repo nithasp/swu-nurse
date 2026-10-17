@@ -1,6 +1,6 @@
 <template>
    <div class="flex gap-3 items-center">
-      <p class="text-gray-400 text-sm">แสดง</p>
+      <p class="text-gray-400 text-sm">{{ $t("common.show") }}</p>
       <div class="w-[80px]">
          <USelectMenu
             :options="pages"

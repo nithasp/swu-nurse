@@ -1,27 +1,17 @@
-import { MasterTypeDef } from '../constants/masterTypes';
 import { MasterRepository } from '../repositories/master.repository';
-import { MasterFilters, MasterInput, MasterItem } from '../types/master.types';
+import {
+  MasterFilters,
+  MasterInput,
+  MasterItem,
+  MasterLookupCache,
+  MasterOption,
+  MasterTypeDef,
+} from '../types/master.types';
 import { Page, Paging } from '../types/pagination.types';
 import { AppError, notFound } from '../utils/errors';
 import { pageOf } from '../utils/paging';
 
 const LOOKUP_TTL_MS = 30_000;
-
-export interface MasterOption {
-  id: number;
-  name: string;
-  nameTh: string;
-  nameEn: string | null;
-  code: string | null;
-  parentId: number | null;
-  parent: string | null;
-  amount: number | null;
-  no: string;
-  typeTh: string;
-  zipcodes: string | null;
-  dateCreated: Date;
-  dateUpdated: Date;
-}
 
 // Every list item carries the same keys so each frontend select finds the attribute it binds to
 // (`name`, `nameTh`, `nameEn`, `typeTh`, `no`, ...).
@@ -44,7 +34,7 @@ export function toOption(item: MasterItem): MasterOption {
 }
 
 export function createMasterService(master: MasterRepository) {
-  let cache: { at: number; byId: Map<number, MasterItem>; byType: Map<string, MasterItem[]> } | null = null;
+  let cache: MasterLookupCache | null = null;
 
   async function lookup(): Promise<NonNullable<typeof cache>> {
     if (cache && Date.now() - cache.at < LOOKUP_TTL_MS) return cache;

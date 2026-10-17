@@ -1,0 +1,52 @@
+{
+   "dashboard": {
+      "personal": {
+         "tabs": {
+            "staffPercent": "จำนวนร้อยละบุคลากรที่หน่วยงานที่มีอยู่",
+            "education": "ข้อมูลระดับวุฒิการศึกษาสายวิชาการ",
+            "position": "ข้อมูลตำแหน่งวิชาการ"
+         }
+      },
+      "academic": {
+         "tabs": {
+            "comparisonByYear": "จำนวน/ร้อยละ การเปรียบเทียบงานบริการวิชาการของอาจารย์แต่ละปี",
+            "budgetAllocation": "การจัดสรรงบประมาณ",
+            "yearServiceProjects": "โครงการที่ให้บริการวิชาการแต่ละปี"
+         }
+      },
+      "research": {
+         "tabs": {
+            "percent": "จำนวน/ร้อยละของงานวิจัย",
+            "comparisonByYear": "เปรียบเทียบจำนวนงานวิจัยของอาจารย์แต่ละปี",
+            "comparisonByField": "เปรียบเทียบจำนวนงานวิจัยในแต่ละสาขาวิชา",
+            "fundingSupport": "จำนวนทุนที่ได้รับการสนับสนุนจากภายใน/ภายนอกหน่วยงาน"
+         },
+         "fundingSupportTitle": "จำนวนทุนที่ได้รับการสนับสนุนจากภายใน / ภายนอกหน่วยงาน",
+         "research": "งานวิจัย",
+         "searchResearch": "ค้นหารายชื่องานวิจัย",
+         "workUnit": "หน่วยงานที่ปฏิบัติงาน",
+         "worksCount": "จำนวนชิ้นผลงาน",
+         "grantsCount": "จำนวนทุน",
+         "bars": {
+            "research": "จำนวนบทความวิจัย",
+            "article": "จำนวนบทความวิจัย/วิชาการ",
+            "textbook": "จำนวนตำรา",
+            "intellectualProperty": "จำนวนทรัพย์สินทางปัญญา"
+         },
+         "internalGrants": "ทุนภายใน",
+         "externalGrants": "ทุนภายนอก"
+      },
+      "staffCount": "จำนวนบุคลากร",
+      "educationLevel": "ระดับวุฒิการศึกษา",
+      "academicPosition": "ตำแหน่งวิชาการ",
+      "department": "หน่วยงาน",
+      "count": "จำนวน",
+      "vacancies": "ตำแหน่งว่าง",
+      "budget": "งบประมาณ",
+      "budgetSource": "แหล่งที่มาของงบประมาณ",
+      "staffList": "รายชื่อบุคลากร",
+      "searchStaff": "ค้นหารายชื่อบุคลากร",
+      "projectCount": "จำนวนโครงการ",
+      "fullName": "ชื่อ-สกุล"
+   }
+}

@@ -3,7 +3,7 @@
       <div class="flex justify-between items-center mb-5 flex-wrap gap-y-3">
          <div class="bg-white rounded-xl px-4 py-2 flex items-center gap-x-2">
             <img :src="MasterCircleIcon" alt="Icon" />
-            <h1 class="text-xl">คำนำหน้าชื่อ</h1>
+            <h1 class="text-xl">{{ $t("master.prefix.label") }}</h1>
          </div>
          <ButtonAdd @click="btnOpenForm('create')" />
       </div>
@@ -11,8 +11,8 @@
          <form class="flex items-end justify-between flex-wrap gap-y-3" @submit="reloadTable">
             <div class="flex items-center gap-3 flex-wrap">
                <div class="w-full sm:w-[280px]">
-                  <p class="text-sm mb-1.5 text-gray-400">ค้นหา</p>
-                  <Input v-model="filters.keyword" placeholder="ค้นหา" class="flex flex-col w-full text-sm" heightClass="h-[38px]" />
+                  <p class="text-sm mb-1.5 text-gray-400">{{ $t("common.search") }}</p>
+                  <Input v-model="filters.keyword" :placeholder="$t('common.search')" class="flex flex-col w-full text-sm" heightClass="h-[38px]" />
                </div>
             </div>
             <div class="flex gap-3">
@@ -24,7 +24,7 @@
       <div class="bg-white rounded-lg p-4 mt-4">
          <div class="flex gap-3 items-center mb-4">
             <SelectShowList :setShowList="setShowList" />
-            <p class="text-gray-400 text-sm">{{ formatCurrency(total) }} รายการ</p>
+            <p class="text-gray-400 text-sm">{{ $t("common.itemCount", { count: formatCurrency(total) }) }}</p>
          </div>
          <UTable
             class="w-full"
@@ -50,15 +50,15 @@
                size: 'xs',
             }"
             :columns="[
-               { key: 'order', label: 'ลำดับ', class: 'min-w-[65px] text-center' },
-               { key: 'nameTh', label: 'คำนำหน้าชื่อ (ไทย)', class: 'min-w-[200px]', sortable: true },
-               { key: 'nameEn', label: 'คำนำหน้าชื่อ (อังกฤษ)', class: 'min-w-[200px]', sortable: true },
-               { key: 'dateUpdated', label: 'วันที่แก้ไขข้อมูล', class: 'min-w-[160px]' },
-               { key: 'actions', label: 'จัดการ', class: 'min-w-[40px]' },
+               { key: 'order', label: $t('common.order'), class: 'min-w-[65px] text-center' },
+               { key: 'nameTh', label: $t('master.prefix.thaiColumn'), class: 'min-w-[200px]', sortable: true },
+               { key: 'nameEn', label: $t('master.prefix.englishColumn'), class: 'min-w-[200px]', sortable: true },
+               { key: 'dateUpdated', label: $t('master.updatedAt'), class: 'min-w-[160px]' },
+               { key: 'actions', label: $t('common.actions'), class: 'min-w-[40px]' },
             ]"
             :loading="isLoading"
-            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: 'กำลังโหลด...' }"
-            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: 'ไม่มีข้อมูล' }"
+            :loading-state="{ icon: 'i-heroicons-arrow-path-20-solid', label: $t('common.loading') }"
+            :empty-state="{ icon: 'i-heroicons-circle-stack-20-solid', label: $t('common.noData') }"
             :progress="{ color: 'primary', animation: 'carousel' }"
             :rows="tableData"
          >
@@ -99,8 +99,8 @@
    <DialogConfirm
       :isOpen="isOpenConfirm"
       :setDialog="setDialogConfirm"
-      title="ลบข้อมูล"
-      desc="คุณต้องการลบข้อมูลนี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteRecord')"
+      :desc="$t('common.confirmDelete')"
       icon="danger"
       :btnAction="fnDelete"
    />
@@ -121,6 +121,7 @@ import Loading from "~/components/loading";
 
 import useMasterPrefixAPI from "~/service/api/masterData/prefix";
 const { fetchMasterPrefixList, deletePrefix } = useMasterPrefixAPI;
+const { t } = useI18n();
 
 const filters = ref({
    keyword: "",
@@ -202,7 +203,7 @@ const genMenuTable = (row) => {
    const result = [
       [
          {
-            label: "ดู",
+            label: t("common.view"),
             icon: "i-heroicons-eye",
             click: () => {
                masterId.value = row.id;
@@ -210,7 +211,7 @@ const genMenuTable = (row) => {
             },
          },
          {
-            label: "แก้ไข",
+            label: t("common.edit"),
             icon: "i-heroicons-pencil-square",
             click: () => {
                masterId.value = row.id;
@@ -220,7 +221,7 @@ const genMenuTable = (row) => {
       ],
       [
          {
-            label: "ลบ",
+            label: t("common.delete"),
             icon: "i-heroicons-trash",
             click: () => {
                masterId.value = row.id;

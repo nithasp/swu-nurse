@@ -1,4 +1,10 @@
 import pool from '../database';
+import {
+  AgencyTotalRow,
+  AgencyYearTotalRow,
+  FundingYearRow,
+  PersonYearTotalRow,
+} from '../types/dashboard.types';
 import { Queryable, Row } from '../types/database.types';
 import { camelRows } from '../utils/rows';
 import { LATEST_CURRENCY_JOIN } from './personnel.repository';
@@ -8,7 +14,7 @@ const ACTIVE = 'u.deleted_at IS NULL AND u.is_system = FALSE AND u.enabled = TRU
 const PERSONNEL_WITH_RATE = `FROM users u JOIN personnel_info pi ON pi.user_id = u.id ${LATEST_CURRENCY_JOIN} WHERE ${ACTIVE}`;
 
 export class DashboardRepository {
-  async personnelByAgency(db: Queryable = pool): Promise<{ agencyId: number | null; total: number }[]> {
+  async personnelByAgency(db: Queryable = pool): Promise<AgencyTotalRow[]> {
     const { rows } = await db.query(
       `SELECT cur.agency_id, COUNT(*) AS total ${PERSONNEL_WITH_RATE} GROUP BY cur.agency_id`,
     );
@@ -68,7 +74,7 @@ export class DashboardRepository {
     userIds: number[],
     researchIds: number[],
     db: Queryable = pool,
-  ): Promise<{ userId: number; year: number; total: number }[]> {
+  ): Promise<PersonYearTotalRow[]> {
     const yearExpr = yearSql.replace(/w\.date_publish/g, 'i.date_publish');
     const { rows } = await db.query(
       `WITH involvement AS (
@@ -99,7 +105,7 @@ export class DashboardRepository {
     years: number[],
     researchIds: number[],
     db: Queryable = pool,
-  ): Promise<{ agencyId: number | null; year: number; total: number }[]> {
+  ): Promise<AgencyYearTotalRow[]> {
     const yearExpr = yearSql.replace(/w\.date_publish/g, 'r.date_publish');
     const { rows } = await db.query(
       `SELECT cur.agency_id, ${yearExpr} AS year, COUNT(*) AS total
@@ -119,11 +125,7 @@ export class DashboardRepository {
     }));
   }
 
-  async fundingByYear(
-    yearSql: string,
-    years: number[],
-    db: Queryable = pool,
-  ): Promise<{ scope: string; year: number; amount: number; total: number }[]> {
+  async fundingByYear(yearSql: string, years: number[], db: Queryable = pool): Promise<FundingYearRow[]> {
     const yearExpr = yearSql.replace(/w\.date_publish/g, 'r.date_publish');
     const { rows } = await db.query(
       `SELECT COALESCE(f.extra->>'scope', 'external') AS scope, ${yearExpr} AS year,

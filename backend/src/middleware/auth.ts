@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import { config } from '../config';
 import { accountService, tokenService } from '../services';
+import { NamedError } from '../types/error.types';
 import { bearerToken } from '../utils/request';
 import { sendError } from '../utils/response';
 
@@ -20,7 +21,7 @@ export const verifyAuthToken = async (req: Request, res: Response, next: NextFun
     req.user = user;
     next();
   } catch (err) {
-    const name = (err as { name?: string }).name;
+    const name = (err as NamedError).name;
     if (name === 'TokenExpiredError') {
       sendError(res, 401, 'หมดอายุการใช้งาน กรุณาเข้าสู่ระบบใหม่', 'token_expired');
     } else if (name === 'JsonWebTokenError' || name === 'NotBeforeError') {

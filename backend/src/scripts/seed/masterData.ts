@@ -1,16 +1,4 @@
-export interface MasterSeed {
-  nameTh: string;
-  nameEn?: string;
-  code?: string;
-  amount?: number;
-  parentCode?: string;
-  extra?: Record<string, unknown>;
-}
-
-export interface ProvinceSeed {
-  name: string;
-  districts: { name: string; subdistricts: { name: string; zipcode: string }[] }[];
-}
+import { MasterSeed, ProvinceSeed } from '../../types/seed.types';
 
 export const BUDGET_SOURCES: MasterSeed[] = [
   { nameTh: 'เงินรายได้', nameEn: 'Income budget', code: 'income' },

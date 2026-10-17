@@ -1,5 +1,8 @@
+import type { WorkMember } from "~/models/common";
+import type { BookForm, BookListFilters, BookUpdateForm } from "~/models/researches/books";
+
 export default {
-   async fetchBooksList(filters: { keyword: string; offset: number; max: number; recordYear: any[]; textbookOwner: any[] }) {
+   async fetchBooksList(filters: BookListFilters) {
       const { keyword, offset, max, recordYear, textbookOwner } = filters;
       const options = {
          method: "GET",
@@ -26,17 +29,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async addBooks(data: {
-      datePublish: string;
-      author: Author;
-      members: Member[];
-      name: string;
-      files: any[];
-      publisher: string;
-      impactFactorId: number;
-      experts: Member[];
-      funding: string;
-   }) {
+   async addBooks(data: BookForm) {
       const req = {
          datePublish: genTextDate({ date: data.datePublish, format: "YYYY-MM-DD", oldFormat: "DD-MM-YYYY", isBuddhistYear: true }),
          author: {
@@ -45,7 +38,7 @@ export default {
             personnelType: data.author.personnelType,
             name: data.author.authorName,
          },
-         members: [] as Member[],
+         members: [] as WorkMember[],
          name: data.name,
          files: [] as any[],
          publisher: data.publisher,
@@ -88,19 +81,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateBooks(data: {
-      id: number;
-      datePublish: string;
-      author: Author;
-      members: Member[];
-      name: string;
-      files: any[];
-      filesDelete: any[];
-      publisher: string;
-      impactFactorId: number;
-      experts: Member[];
-      funding: string;
-   }) {
+   async updateBooks(data: BookUpdateForm) {
       const req = {
          datePublish: genTextDate({ date: data.datePublish, format: "YYYY-MM-DD", oldFormat: "DD-MM-YYYY", isBuddhistYear: true }),
          author: {
@@ -109,7 +90,7 @@ export default {
             personnelType: data.author.personnelType,
             name: data.author.authorName,
          },
-         members: [] as Member[],
+         members: [] as WorkMember[],
          name: data.name,
          files: [] as any[],
          publisher: data.publisher,
@@ -168,17 +149,3 @@ export default {
       return await fetchApi(options);
    },
 };
-
-interface Author {
-   personnelType?: number;
-   prefix: number;
-   userId: number;
-   authorName?: string;
-}
-
-interface Member {
-   personnelType?: number;
-   positionId: number;
-   userId: number;
-   name?: string;
-}

@@ -1,5 +1,8 @@
+import type { Paging } from "~/models/common";
+import type { PersonnelEducationAdditionalProgressBody, PersonnelEducationAdditionalProgressUpdateBody } from "~/models/personnelEducationAdditionalProgress";
+
 export default {
-   async fetchPersonnelEducationAdditionalProgressList(personnelId: string, educationAdditionalId: string, filters: { offset: number; max: number }) {
+   async fetchPersonnelEducationAdditionalProgressList(personnelId: string, educationAdditionalId: string, filters: Paging) {
       const { offset, max } = filters;
       const options = {
          method: "GET",
@@ -14,23 +17,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async addPersonnelEducationAdditionalProgress(
-      personnelId: string,
-      body: {
-         educationAdditionalId: number;
-         educationYearLevel: any;
-         dateReported: string;
-         reportTopicId: number;
-         detail: string;
-         files: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-            filename?: string;
-            link?: string;
-         }[];
-      }
-   ) {
+   async addPersonnelEducationAdditionalProgress(personnelId: string, body: PersonnelEducationAdditionalProgressBody) {
       body = {
          ...body,
          educationYearLevel: Math.round(body.educationYearLevel),
@@ -51,25 +38,7 @@ export default {
    async updatePersonnelEducationAdditionalProgress(
       personnelId: string,
       educationAdditionalProgressId: string,
-      body: {
-         educationAdditionalId: number;
-         educationYearLevel: any;
-         dateReported: string;
-         reportTopicId: number;
-         detail: string;
-         files: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-            filename?: string;
-            link?: string;
-         }[];
-         filesDelete: {
-            fileId: number;
-            add: boolean;
-            delete: boolean;
-         }[];
-      }
+      body: PersonnelEducationAdditionalProgressUpdateBody
    ) {
       body = {
          ...body,

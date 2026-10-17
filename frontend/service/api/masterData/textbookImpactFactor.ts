@@ -1,6 +1,8 @@
+import type { MasterForm, MasterListFilters, MasterUpdateForm } from "~/models/masterData";
+
 export default {
    //ระดับฐานข้อมูลหนังสือ /ตำรา
-   async fetchMasterTextbookImpactFactorList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchMasterTextbookImpactFactorList(filters: MasterListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -18,7 +20,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async createTextbookImpactFactor(data: { nameTh: string }) {
+   async createTextbookImpactFactor(data: MasterForm) {
       const req = {
          nameTh: data.nameTh,
       };
@@ -30,7 +32,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateTextbookImpactFactor(data: { id: number; nameTh: string }) {
+   async updateTextbookImpactFactor(data: MasterUpdateForm) {
       const req = {
          nameTh: data.nameTh,
       };

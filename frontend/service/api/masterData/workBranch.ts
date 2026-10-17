@@ -1,6 +1,8 @@
+import type { MasterForm, MasterListFilters, MasterUpdateForm } from "~/models/masterData";
+
 export default {
    //ประเภทการฝึกอบรม
-   async fetchMasterWorkBranchList(filters: { keyword: string; offset: number; max: number }) {
+   async fetchMasterWorkBranchList(filters: MasterListFilters) {
       const { keyword, offset, max } = filters;
       const options = {
          method: "GET",
@@ -18,7 +20,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async createWorkBranch(data: { nameTh: string }) {
+   async createWorkBranch(data: MasterForm) {
       const req = {
          nameTh: data.nameTh,
       };
@@ -30,7 +32,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateWorkBranch(data: { id: number; nameTh: string }) {
+   async updateWorkBranch(data: MasterUpdateForm) {
       const req = {
          nameTh: data.nameTh,
       };

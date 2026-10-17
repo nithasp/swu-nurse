@@ -9,29 +9,29 @@
       :initialFocus="removeAutoFocus"
    >
       <div class="p-6">
-         <p class="text-primary-500 text-xl">{{ actionMode == "edit" ? "แก้ไข" : actionMode == "create" ? "เพิ่ม" : "" }}บทความวิจัย/วิชาการ</p>
+         <p class="text-primary-500 text-xl first-letter:uppercase">{{ $t(actionMode == "edit" ? "common.formTitle.edit" : actionMode == "create" ? "common.formTitle.create" : "common.formTitle.view", { name: $t("researchWork.articles.formName") }) }}</p>
          <div class="h-[1px] bg-primary-500 mt-2 mb-8"></div>
          <form v-if="!loadingForm" class="grid grid-cols-1 tablet:grid-cols-none justify-center gap-y-3 tablet:gap-2">
             <div class="grid items-center tablet:items-start tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">ประเภทบทความ<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("researchWork.articleType") }}<span class="text-red-500"> *</span> :</p>
                <Select
                   class="w-full tablet:w-[310px]"
                   v-model="form.articleType"
                   :options="articleTypeList"
                   attributeValue="id"
                   attributeOption="name"
-                  placeholder="ประเภทบทความ"
+                  :placeholder="$t('researchWork.articleType')"
                   :requireInput="{ showMessage: validator.articleType?.showMessage, message: validator.articleType?.message }"
                   :disabled="actionMode == 'view'"
                />
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">วันที่ตีพิมพ์บทความ<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("researchWork.form.articlePublishDate") }}<span class="text-red-500"> *</span> :</p>
                <div class="tablet:w-[310px]">
                   <Datepicker
                      inputId="datePublish"
                      v-model="form.datePublish"
-                     placeholder="วัน/เดือน/ปี"
+                     :placeholder="$t('common.datePlaceholder')"
                      inputHeight="h-[38px]"
                      class="w-full tablet:w-auto"
                      :requireInput="{ showMessage: validator.datePublish?.showMessage, message: validator.datePublish?.message }"
@@ -40,15 +40,15 @@
                </div>
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">ปีงบประมาณ :</p>
+               <p class="text-sm tablet:text-right">{{ $t("year.budget") }} :</p>
                <Input class="flex flex-col tablet:w-[310px]" heightClass="h-[38px]" disabled :value="budgetYear" />
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">ปีการศึกษา :</p>
+               <p class="text-sm tablet:text-right">{{ $t("year.education") }} :</p>
                <Input class="flex flex-col tablet:w-[310px]" heightClass="h-[38px]" disabled :value="educationYear" />
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">ข้อมูลผู้แต่งบทความ<span class="text-red-500"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("researchWork.form.authorInfo") }}<span class="text-red-500"> *</span> :</p>
                <div class="flex gap-2 flex-wrap">
                   <Select
                      class="w-full tablet:w-[190px]"
@@ -56,7 +56,7 @@
                      :options="personnelInExternalList"
                      attributeValue="id"
                      attributeOption="typeTh"
-                     placeholder="บุคลากรภายใน/นอก"
+                     :placeholder="$t('researchWork.form.personnelSource')"
                      :requireInput="{ showMessage: validator.personnelType?.showMessage, message: validator.personnelType?.message }"
                      :disabled="actionMode == 'view'"
                   />
@@ -66,8 +66,8 @@
                      :options="prefixList"
                      attributeValue="id"
                      attributeOption="nameTh"
-                     placeholder="คำนำหน้าชื่อ"
-                     searchablePlaceholder="ค้นหาคำนำหน้าชื่อ"
+                     :placeholder="$t('common.prefix')"
+                     :searchablePlaceholder="$t('common.searchPrefix')"
                      :requireInput="{ showMessage: validator.prefix?.showMessage, message: validator.prefix?.message }"
                      :disabled="actionMode == 'view'"
                   />
@@ -78,15 +78,15 @@
                      :options="membersOfAuthorList"
                      attributeValue="id"
                      attributeOption="name"
-                     placeholder="-- เลือก --"
-                     searchablePlaceholder="ค้นหาหัวหน้าโครงการวิจัย"
+                     :placeholder="$t('common.selectPlaceholder')"
+                     :searchablePlaceholder="$t('researchWork.form.searchLeader')"
                      :requireInput="{ showMessage: validator.userId?.showMessage, message: validator.userId?.message }"
                      :disabled="actionMode == 'view'"
                   />
                   <Input
                      v-else
                      v-model="form.author.nameAuthor"
-                     placeholder="ชื่อ"
+                     :placeholder="$t('researchWork.form.name')"
                      class="w-full tablet:w-[200px]"
                      heightClass="h-[38px]"
                      @change="(event) => clearRequireOnChange(validator, { value: event.target.value, key: 'nameAuthor' })"
@@ -96,7 +96,7 @@
                </div>
             </div>
             <div class="grid items-center tablet:items-start tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">ข้อมูลผู้ร่วมแต่งบทความ :</p>
+               <p class="text-sm tablet:text-right mt-0 tablet:mt-2">{{ $t("researchWork.form.coAuthorInfo") }} :</p>
                <div class="flex gap-2 flex-wrap">
                   <Select
                      class="w-full tablet:w-[190px]"
@@ -104,7 +104,7 @@
                      :options="personnelInExternalList"
                      attributeValue="id"
                      attributeOption="typeTh"
-                     placeholder="บุคลากรภายใน/นอก"
+                     :placeholder="$t('researchWork.form.personnelSource')"
                      :requireInput="{ showMessage: validatorMember.personnelType?.showMessage, message: validatorMember.personnelType?.message }"
                      :disabled="actionMode == 'view'"
                   />
@@ -114,8 +114,8 @@
                      :options="prefixList"
                      attributeValue="id"
                      attributeOption="nameTh"
-                     placeholder="คำนำหน้าชื่อ"
-                     searchablePlaceholder="ค้นหาคำนำหน้าชื่อ"
+                     :placeholder="$t('common.prefix')"
+                     :searchablePlaceholder="$t('common.searchPrefix')"
                      :requireInput="{ showMessage: validatorMember.positionId?.showMessage, message: validatorMember.positionId?.message }"
                      :disabled="actionMode == 'view'"
                   />
@@ -125,8 +125,8 @@
                      :options="positionList"
                      attributeValue="id"
                      attributeOption="name"
-                     placeholder="คำนำหน้าชื่อ"
-                     searchablePlaceholder="ค้นหาคำนำหน้าชื่อ"
+                     :placeholder="$t('common.prefix')"
+                     :searchablePlaceholder="$t('common.searchPrefix')"
                      :requireInput="{ showMessage: validatorMember.positionId?.showMessage, message: validatorMember.positionId?.message }"
                      :disabled="actionMode == 'view'"
                   /> -->
@@ -138,14 +138,14 @@
                         :options="membersList"
                         attributeValue="id"
                         attributeOption="name"
-                        placeholder="-- เลือก --"
-                        searchablePlaceholder="ค้นหาผู้ร่วมโครงการวิจัย"
+                        :placeholder="$t('common.selectPlaceholder')"
+                        :searchablePlaceholder="$t('researchWork.form.searchMember')"
                         :requireInput="{ showMessage: validatorMember.userId?.showMessage, message: validatorMember.userId?.message }"
                         :disabled="actionMode == 'view'"
                      />
                      <Input
                         v-else
-                        placeholder="ชื่อ"
+                        :placeholder="$t('researchWork.form.name')"
                         class="w-full tablet:w-[200px]"
                         heightClass="h-[38px]"
                         v-model="form.memberTemp.name"
@@ -166,8 +166,8 @@
                      :options="prefixList"
                      attributeValue="id"
                      attributeOption="nameTh"
-                     placeholder="คำนำหน้าชื่อ"
-                     searchablePlaceholder="ค้นหาคำนำหน้าชื่อ"
+                     :placeholder="$t('common.prefix')"
+                     :searchablePlaceholder="$t('common.searchPrefix')"
                      :disabled="actionMode == 'view'"
                   />
                   <!-- <Select
@@ -176,8 +176,8 @@
                      :options="positionList"
                      attributeValue="id"
                      attributeOption="name"
-                     placeholder="คำนำหน้าชื่อ"
-                     searchablePlaceholder="ค้นหาคำนำหน้าชื่อ"
+                     :placeholder="$t('common.prefix')"
+                     :searchablePlaceholder="$t('common.searchPrefix')"
                      :disabled="actionMode == 'view'"
                   /> -->
                   <div
@@ -192,9 +192,9 @@
                </div>
             </div>
             <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right mt-2">ชื่อบทความ <span class="text-red-500" v-if="actionMode != 'view'"> *</span> :</p>
+               <p class="text-sm tablet:text-right mt-2">{{ $t("researchWork.columns.articleTitle") }} <span class="text-red-500" v-if="actionMode != 'view'"> *</span> :</p>
                <Input
-                  placeholder="ชื่อบทความ"
+                  :placeholder="$t('researchWork.columns.articleTitle')"
                   class="flex flex-col tablet:w-[310px]"
                   v-model="form.name"
                   heightClass="h-[38px]"
@@ -204,9 +204,9 @@
                />
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">แหล่งตีพิมพ์ :</p>
+               <p class="text-sm tablet:text-right">{{ $t("researchWork.form.publisher") }} :</p>
                <Input
-                  placeholder="แหล่งตีพิมพ์"
+                  :placeholder="$t('researchWork.form.publisher')"
                   class="flex flex-col tablet:w-[310px]"
                   v-model="form.publisher"
                   heightClass="h-[38px]"
@@ -214,20 +214,20 @@
                />
             </div>
             <div class="grid items-center tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right">ระดับฐานข้อมูลวารสารระดับชาติ และนานาชาติ ( Impact factor ) :</p>
+               <p class="text-sm tablet:text-right">{{ $t("researchWork.form.journalImpactFactor") }} :</p>
                <Select
                   class="w-full tablet:w-[310px]"
                   v-model="form.impactFactorId"
                   :options="impactFactorList"
                   attributeValue="id"
                   attributeOption="nameTh"
-                  placeholder="-- เลือก --"
-                  searchablePlaceholder="ค้นหา Impact factor"
+                  :placeholder="$t('common.selectPlaceholder')"
+                  :searchablePlaceholder="$t('researchWork.form.searchImpactFactor')"
                   :disabled="actionMode == 'view'"
                />
             </div>
             <div v-if="actionMode != 'view' && form.files.length < 3" class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
-               <p class="text-sm tablet:text-right tablet:mt-2.5">บทความ :</p>
+               <p class="text-sm tablet:text-right tablet:mt-2.5">{{ $t("researchWork.form.article") }} :</p>
                <div>
                   <ButtonChooseFile :action="selectFile" />
                   <input type="file" accept=".xlsx, .docx, .pdf" id="input_file_articles" multiple class="hidden" @change="changeFile" />
@@ -235,7 +235,7 @@
             </div>
             <div class="grid tablet:grid-cols-[220px_1fr] gap-x-3 gap-y-1">
                <div>
-                  <p v-if="actionMode == 'view' || form.files.length == 3" class="text-sm tablet:text-right tablet:mt-2">บทความ :</p>
+                  <p v-if="actionMode == 'view' || form.files.length == 3" class="text-sm tablet:text-right tablet:mt-2">{{ $t("researchWork.form.article") }} :</p>
                </div>
                <div class="flex flex-wrap gap-2">
                   <div
@@ -266,24 +266,24 @@
    <DialogConfirm
       :isOpen="isOpenConfirm"
       :setDialog="setDialogConfirm"
-      title="บันทึกข้อมูล"
-      desc="คุณต้องการบันทึกข้อมูลนี้ใช่หรือไม่"
+      :title="$t('common.saveRecord')"
+      :desc="$t('common.confirmSave')"
       icon="success"
       :btnAction="fnSave"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteMember"
       :setDialog="setDialogDeleteMember"
-      title="ลบข้อมูล"
-      desc="คุณต้องการลบข้อมูลนี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteRecord')"
+      :desc="$t('common.confirmDelete')"
       icon="danger"
       :btnAction="fnDeleteMember"
    />
    <DialogConfirm
       :isOpen="isOpenDeleteFile"
       :setDialog="setDialogDeleteFile"
-      title="ลบไฟล์"
-      desc="คุณต้องการลบไฟล์นี้ใช่หรือไม่ <br/> หากลบแล้วจะไม่สามารถกู้คืนได้อีก"
+      :title="$t('common.deleteFile')"
+      :desc="$t('common.confirmDeleteFile')"
       icon="danger"
       :btnAction="fnDeleteFile"
    />
@@ -307,6 +307,7 @@ const { fetchArticle, addArticle, updateArticle } = useArticlesAPI;
 
 import useMasterDataAPI from "~/service/api/masterDataList";
 const { fetchPersonnelInExternalList, fetchPrefixList, fetchPositionList, fetchMembersList, fetchImpactFactorList, fetchArticleTypeList } = useMasterDataAPI;
+const { t } = useI18n();
 
 const props = defineProps({
    isOpen: Boolean,
@@ -363,39 +364,39 @@ const resetForm = () => {
    validator.value = {
       articleType: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
       },
       datePublish: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
       prefix: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
          type: "object",
          parentKey: "author",
       },
       personnelType: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
          type: "object",
          parentKey: "author",
       },
       name: {
          showMessage: false,
-         message: "กรอกข้อมูลไม่ครบถ้วน",
+         message: "validation.incomplete",
       },
    };
    validatorMember.value = {
       personnelType: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
          type: "object",
          parentKey: "memberTemp",
       },
       positionId: {
          showMessage: false,
-         message: "จำเป็นต้องเลือก",
+         message: "validation.selectRequired",
          type: "object",
          parentKey: "memberTemp",
       },
@@ -530,7 +531,7 @@ const btnAddMember = () => {
             ...validatorMember.value,
             userId: {
                showMessage: false,
-               message: "จำเป็นต้องเลือก",
+               message: "validation.selectRequired",
                type: "object",
                parentKey: "memberTemp",
             },
@@ -541,7 +542,7 @@ const btnAddMember = () => {
             ...validatorMember.value,
             name: {
                showMessage: false,
-               message: "กรอกข้อมูลไม่ครบถ้วน",
+               message: "validation.incomplete",
                type: "object",
                parentKey: "memberTemp",
             },
@@ -600,7 +601,7 @@ const submitForm = () => {
             ...validator.value,
             userId: {
                showMessage: false,
-               message: "จำเป็นต้องเลือก",
+               message: "validation.selectRequired",
                type: "object",
                parentKey: "author",
             },
@@ -611,7 +612,7 @@ const submitForm = () => {
             ...validator.value,
             nameAuthor: {
                showMessage: false,
-               message: "กรอกข้อมูลไม่ครบถ้วน",
+               message: "validation.incomplete",
                type: "object",
                parentKey: "author",
             },
@@ -622,7 +623,7 @@ const submitForm = () => {
          setDialogConfirm(true);
          messageError.value = "";
       } else {
-         messageError.value = "โปรดกรอกข้อมูลให้ครบถ้วน";
+         messageError.value = t("validation.fillAll");
       }
    }, 100);
 };
@@ -702,7 +703,7 @@ const changeFile = async (e) => {
 
       if (alertMaxFile) {
          const toast = useToast();
-         toast.add({ title: "อัปโหลดได้ 3 ไฟล์เท่านั้น ไฟล์ที่เกินมาจะไม่ถูกอัปโหลด", color: "red" });
+         toast.add({ title: t("message.maxThreeFiles"), color: "red" });
       }
    }
 };

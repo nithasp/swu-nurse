@@ -6,13 +6,14 @@
             <span class="text-xs absolute bottom-0 right-0 text-gray-500">Version {{ config.public.version }}</span>
          </div>
          <div class="hidden min-[1250px]:block">
-            <p class="font-srinakharinwirot text-[22px] leading-5">ระบบเพื่อการบริหารและตัดสินใจ คณะพยาบาลศาสตร์ มหาวิทยาลัยศรีนครินทรวิโรฒ</p>
+            <p class="font-srinakharinwirot text-[22px] leading-5">{{ $t("layout.systemName") }}</p>
             <p>
-               ยินดีต้อนรับ {{ store.profileUser.firstname }} ระดับการเข้าใช้งาน {{ store.profileUser.roleName }}
-               <span v-if="store.profileUser.isDemo" class="ml-2 rounded-full bg-primary-50 px-2 py-0.5 text-xs text-primary-500">บัญชีสาธิต (Demo)</span>
+               {{ $t("layout.welcome", { name: store.profileUser.firstname, role: store.profileUser.roleName }) }}
+               <span v-if="store.profileUser.isDemo" class="ml-2 rounded-full bg-primary-50 px-2 py-0.5 text-xs text-primary-500">{{ $t("layout.demoAccount") }}</span>
             </p>
          </div>
       </div>
+      <LanguageSwitcher class="sm:hidden ms-auto me-3" />
       <UDropdown
          :items="items"
          :popper="{ placement: 'bottom-start' }"
@@ -48,14 +49,15 @@
                <p class="font-sarabun-bold leading-5 text-xs">{{ store.profileUser.firstname }} {{ store.profileUser.lastname }}</p>
                <p class="leading-5 text-xs">{{ store.profileUser.email }}</p>
             </div>
+            <LanguageSwitcher />
             <div class="flex rounded-[60px] p-2 bg-white gap-x-2 cursor-pointer" @click="setDialog(true)">
                <LogoutIcon />
-               <p class="text-xs">ออกจากระบบ</p>
+               <p class="text-xs whitespace-nowrap">{{ $t("layout.logout") }}</p>
             </div>
          </div>
       </div>
    </header>
-   <DialogConfirm :isOpen="isOpen" :setDialog="setDialog" title="ออกจากระบบ" desc="คุณต้องการออกจากระบบใช่หรือไม่" icon="warning" :btnAction="fnLogout" />
+   <DialogConfirm :isOpen="isOpen" :setDialog="setDialog" :title="$t('layout.logout')" :desc="$t('layout.logoutConfirm')" icon="warning" :btnAction="fnLogout" />
    <!-- <DialogEditProfile :isOpen="isOpenEditProfile" :setDialog="setDialogEditProfile" />
    <DialogChangePassword :isOpen="isOpenChangePassword" :setDialog="setDialogChangePassword" /> -->
    <Loading v-if="isLoading" />
@@ -65,6 +67,7 @@
 import Logo from "~/assets/images/logo.png";
 import Avatar from "~/assets/images/header/avatar.png";
 import DialogConfirm from "~/components/dialog/confirm";
+import LanguageSwitcher from "~/components/languageSwitcher";
 // import DialogEditProfile from "~/components/dialog/profile/editProfile";
 // import DialogChangePassword from "~/components/dialog/profile/changePassword";
 // import PencilIcon from "~/assets/icons/pencil";
@@ -77,8 +80,9 @@ import { useProfileStore } from "@/stores/index";
 const store = useProfileStore();
 
 const config = useRuntimeConfig();
+const { t } = useI18n();
 
-const items = [
+const items = computed(() => [
    // [
    //    {
    //       id: "edit",
@@ -98,14 +102,14 @@ const items = [
    [
       {
          id: "logout",
-         label: "ออกจากระบบ",
+         label: t("layout.logout"),
          icon: "i-heroicons-arrow-left-start-on-rectangle",
          click: () => {
             setDialog(true);
          },
       },
    ],
-];
+]);
 
 const isLoading = ref(false);
 const fnLogout = async () => {

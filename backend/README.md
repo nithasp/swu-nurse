@@ -131,7 +131,9 @@ Nuxt frontend ── Bearer token (cookie swuNurseAccessToken) ──▶ Express
 ```
 
 Every answer is `{ code, message, responseObject }`; `code` 20000 means success and 40100 tells
-the frontend to go back to the login page.
+the frontend to go back to the login page. Messages are written in Thai; a request with
+`Accept-Language: en` (the frontend sends its UI language) gets them, and fixed labels such as menu
+names, in English (`src/i18n`). Database content and Excel files stay as stored.
 
 ## Authentication
 
@@ -209,6 +211,7 @@ src/
   server.ts      listen, daily cleanup, graceful shutdown
   config.ts      environment, validated at startup (zod)
   constants/     permission tree, master-data types, Excel templates
+  i18n/          English for API messages and fixed labels (Accept-Language: en)
   controllers/   request parsing + envelope
   services/      auth, account, roles, personnel, works, academic, dashboards, reports, files, Excel, import
   repositories/  SQL per table group (generic sub-resource repository for the personnel sub-lists)

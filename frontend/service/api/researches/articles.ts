@@ -1,5 +1,8 @@
+import type { WorkMember } from "~/models/common";
+import type { ArticleForm, ArticleListFilters, ArticleUpdateForm } from "~/models/researches/articles";
+
 export default {
-   async fetchArticleList(filters: { keyword: string; offset: number; max: number; recordYear: any[]; authorId: any[]; articleType: any[]; dataTypeId: any[] }) {
+   async fetchArticleList(filters: ArticleListFilters) {
       const { keyword, offset, max, recordYear, authorId, articleType, dataTypeId } = filters;
       const options = {
          method: "GET",
@@ -34,16 +37,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async addArticle(data: {
-      articleType: number;
-      datePublish: string;
-      author: Author;
-      members: Member[];
-      name: string;
-      files: any[];
-      publisher: string;
-      impactFactorId: string;
-   }) {
+   async addArticle(data: ArticleForm) {
       const req = {
          articleType: data.articleType || 0,
          datePublish: genTextDate({ date: data.datePublish, format: "YYYY-MM-DD", oldFormat: "DD-MM-YYYY", isBuddhistYear: true }),
@@ -53,7 +47,7 @@ export default {
             personnelType: data.author.personnelType,
             name: data.author.nameAuthor,
          },
-         members: [] as Member[],
+         members: [] as WorkMember[],
          name: data.name,
          files: [] as any[],
          publisher: data.publisher,
@@ -85,18 +79,7 @@ export default {
       };
       return await fetchApi(options);
    },
-   async updateArticle(data: {
-      id: number;
-      articleType: number;
-      datePublish: string;
-      author: Author;
-      members: Member[];
-      name: string;
-      files: any[];
-      filesDelete: any[];
-      publisher: string;
-      impactFactorId: string;
-   }) {
+   async updateArticle(data: ArticleUpdateForm) {
       const req = {
          articleType: data.articleType || 0,
          datePublish: genTextDate({ date: data.datePublish, format: "YYYY-MM-DD", oldFormat: "DD-MM-YYYY", isBuddhistYear: true }),
@@ -106,7 +89,7 @@ export default {
             personnelType: data.author.personnelType,
             name: data.author.nameAuthor,
          },
-         members: [] as Member[],
+         members: [] as WorkMember[],
          name: data.name,
          files: [] as any[],
          publisher: data.publisher,
@@ -154,17 +137,3 @@ export default {
       return await fetchApi(options);
    },
 };
-
-interface Author {
-   personnelType?: number;
-   prefix: number;
-   userId: number;
-   nameAuthor?: string;
-}
-
-interface Member {
-   personnelType?: number;
-   positionId: number;
-   userId: number;
-   name?: string;
-}

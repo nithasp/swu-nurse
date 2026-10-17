@@ -1,28 +1,10 @@
 import { Row } from '../types/database.types';
+import { ImportResult, ImportServiceDeps } from '../types/import.types';
 import { MasterItem } from '../types/master.types';
 import { AppError } from '../utils/errors';
 import { numberOr, textOrNull } from '../utils/rows';
-import { AcademicService } from './academic.service';
 import { parseThaiDate } from './excel.service';
-import { MasterService } from './master.service';
-import { PersonnelService } from './personnel.service';
 import { WorkService } from './work.service';
-
-interface Deps {
-  master: MasterService;
-  personnel: PersonnelService;
-  researches: WorkService;
-  articles: WorkService;
-  textbooks: WorkService;
-  academic: AcademicService;
-  findUserIdByEmail: (email: string) => Promise<number | null>;
-}
-
-export interface ImportResult {
-  imported: number;
-  skipped: number;
-  errors: string[];
-}
 
 const DEFAULT_IMPORT_PASSWORD = 'Swu@12345678';
 
@@ -31,7 +13,7 @@ const pick = (row: Row, prefix: string): unknown => {
   return key ? row[key] : undefined;
 };
 
-export function createImportService(deps: Deps) {
+export function createImportService(deps: ImportServiceDeps) {
   async function masterId(type: string, name: unknown): Promise<number | null> {
     const text = textOrNull(name);
     if (!text) return null;

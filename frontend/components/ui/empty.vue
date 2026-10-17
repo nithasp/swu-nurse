@@ -3,7 +3,7 @@
       <div class="mt-40 flex items-center justify-center">
          <div class="text-center">
             <img :src="EmptyStage" alt="Empty Stage" class="h-28 m-auto" />
-            <p class="py-3">{{ text || 'โปรดค้นหาข้อมูลที่ต้องการ'}}</p>
+            <p class="py-3">{{ text || $t("common.searchPrompt") }}</p>
          </div>
       </div>
    </div>
