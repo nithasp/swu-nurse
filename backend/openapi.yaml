@@ -30,6 +30,9 @@ info:
     the login page), `40101` wrong credentials, `40300` forbidden, `40301` demo account is
     read-only, `40400` not found, `40900` conflict, `42900` rate limited, `50000` internal error.
 
+    Messages and system labels are Thai by default; send `Accept-Language: en` for English. The
+    response examples use made-up sample records, not data from the database.
+
     ## Pagination
 
     Lists take `offset` (default 0) and `max` (page size, default 10; `-1` returns everything) and
@@ -173,27 +176,1923 @@ components:
         positionId: { type: integer }
         personnelType: { type: integer, description: master id of บุคลากรภายใน / บุคลากรภายนอก }
         name: { type: string, description: Free-text name for external people }
+
   responses:
     Unauthorized:
       description: Token missing, expired or revoked (code 40100)
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
+          example:
+            code: 40100
+            message: หมดอายุการใช้งาน กรุณาเข้าสู่ระบบใหม่
+            responseObject: null
+            error: token_expired
     Forbidden:
       description: The selected role lacks this menu (code 40300) or the demo account is read-only (40301)
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
-    Ok:
-      description: Success envelope
+          examples:
+            forbidden:
+              summary: Role lacks the menu
+              value:
+                code: 40300
+                message: ไม่มีสิทธิ์เข้าถึงเมนูนี้
+                responseObject: null
+                error: forbidden
+            readOnly:
+              summary: Demo account is read-only
+              value:
+                code: 40301
+                message: บัญชีสาธิตไม่สามารถแก้ไขข้อมูลได้
+                responseObject: null
+                error: read_only
+    InvalidCredentials:
+      description: Wrong credentials (code 40101)
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/Envelope' }
+          schema: { $ref: '#/components/schemas/Error' }
+          example:
+            code: 40101
+            message: ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง
+            responseObject: null
+            error: invalid_credentials
+    UsernameTaken:
+      description: Username already exists (code 40900)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example:
+            code: 40900
+            message: ชื่อผู้ใช้งานนี้มีอยู่ในระบบแล้ว
+            responseObject: null
+            error: conflict
     Xlsx:
       description: An .xlsx workbook
       content:
         application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
           schema: { type: string, format: binary }
+
+    Saved:
+      description: Saved
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example: { code: 20000, message: บันทึกข้อมูลสำเร็จ, responseObject: null }
+    SavedId:
+      description: Saved; `id` of the record
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example: { code: 20000, message: บันทึกข้อมูลสำเร็จ, responseObject: { id: 128 } }
+    Deleted:
+      description: Deleted
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example: { code: 20000, message: ลบข้อมูลสำเร็จ, responseObject: null }
+    PasswordChanged:
+      description: Password changed
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example: { code: 20000, message: เปลี่ยนรหัสผ่านสำเร็จ, responseObject: null }
+    PersonnelImported:
+      description: Rows imported, plus the rows skipped and why
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: นำเข้าข้อมูลสำเร็จ 14 รายการ
+            responseObject:
+              imported: 14
+              skipped: 1
+              errors: ['แถว 9: ต้องมีอีเมล ชื่อ และนามสกุล']
+    WorkImported:
+      description: Rows imported, plus the rows skipped and why
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: นำเข้าข้อมูลสำเร็จ 8 รายการ
+            responseObject:
+              imported: 8
+              skipped: 1
+              errors: ['แถว 6: ต้องมีชื่อผลงาน']
+    AcademicImported:
+      description: Rows imported, plus the rows skipped and why
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: นำเข้าข้อมูลสำเร็จ 5 รายการ
+            responseObject:
+              imported: 5
+              skipped: 1
+              errors: ['แถว 4: ไม่พบแหล่งที่มาของงบประมาณ "เงินบริจาค"']
+
+    LoginOk:
+      description: Token, profile and the roles to choose from
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Envelope'
+              - properties:
+                  responseObject: { $ref: '#/components/schemas/LoginResult' }
+          example:
+            code: 20000
+            message: เข้าสู่ระบบสำเร็จ
+            responseObject:
+              token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjI3LCJzaWQiOiI1YjNlOWMxYS03ZDI0LTRmMGUtYThiNi0yYzlmNDFkN2UwMzUiLCJpYXQiOjE3OTYzNDYxMzUsImV4cCI6MTc5NjM4OTMzNX0.ZUi4X3-FxRZ1NUzjTits25gdOtSp-dgXEvryuoOY_zs
+              profile:
+                id: 27
+                username: paweena.th@swu.ac.th
+                firstname: ปวีณา
+                lastname: ธนสาร
+                email: paweena.th@swu.ac.th
+                selectedRoleId: 6
+                roleName: อาจารย์
+                isDemo: false
+              roles:
+                - { id: 4, name: เจ้าหน้าที่งานวิจัย }
+                - { id: 6, name: อาจารย์ }
+              setFirstTimePass: true
+    DemoLoginOk:
+      description: Token and profile of the shared demo account
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Envelope'
+              - properties:
+                  responseObject: { $ref: '#/components/schemas/LoginResult' }
+          example:
+            code: 20000
+            message: เข้าสู่ระบบสาธิตสำเร็จ
+            responseObject:
+              token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInNpZCI6ImM4MWYwZDZlLTNhOTUtNGI3Yy05ZTAyLTZkNGE4YjFmMmM1NyIsImRlbW8iOnRydWUsImlhdCI6MTc5NjM0NjEzNSwiZXhwIjoxNzk2Mzg5MzM1fQ.uLrB_2YGqJZaKYsDAIUhLmGFEhNy2cKsEuTgwjsIaIw
+              profile:
+                id: 2
+                username: demo@swu.ac.th
+                firstname: ผู้เยี่ยมชม
+                lastname: ระบบสาธิต
+                email: demo@swu.ac.th
+                selectedRoleId: 1
+                roleName: ผู้ดูแลระบบ
+                isDemo: true
+              roles:
+                - { id: 1, name: ผู้ดูแลระบบ }
+                - { id: 2, name: ผู้บริหาร }
+              setFirstTimePass: true
+    Registered:
+      description: The new account
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สมัครสมาชิกสำเร็จ กรุณาเข้าสู่ระบบ
+            responseObject: { id: 64, username: sirinya.ch@swu.ac.th }
+    LoggedOut:
+      description: Session revoked
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example: { code: 20000, message: ออกจากระบบสำเร็จ, responseObject: null }
+
+    AccountProfile:
+      description: Profile and the roles the user may act as
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              profile:
+                id: 27
+                username: paweena.th@swu.ac.th
+                firstname: ปวีณา
+                lastname: ธนสาร
+                email: paweena.th@swu.ac.th
+                selectedRoleId: 6
+                roleName: อาจารย์
+                isDemo: false
+              roles:
+                - { id: 4, name: เจ้าหน้าที่งานวิจัย }
+                - { id: 6, name: อาจารย์ }
+    AccountRoles:
+      description: Roles the user may act as
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              roles:
+                - { id: 4, name: เจ้าหน้าที่งานวิจัย }
+                - { id: 6, name: อาจารย์ }
+    RoleSelected:
+      description: Profile with the newly selected role
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: เลือกสิทธิ์ผู้ใช้สำเร็จ
+            responseObject:
+              profile:
+                id: 27
+                username: paweena.th@swu.ac.th
+                firstname: ปวีณา
+                lastname: ธนสาร
+                email: paweena.th@swu.ac.th
+                selectedRoleId: 4
+                roleName: เจ้าหน้าที่งานวิจัย
+                isDemo: false
+    PermissionMenu:
+      description: Every sidebar module and sub-menu, flagged with whether the selected role may open it
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              modules:
+                - code: Dashboard
+                  name: Dashboard
+                  permission: true
+                  children:
+                    - { code: DashboardPersonnel, name: Dashboard งานบุคคล, permission: true }
+                    - { code: DashboardResearch, name: Dashboard งานวิจัย, permission: true }
+                    - { code: DashboardAdministrator, name: Dashboard งานบริการวิชาการ, permission: true }
+                - code: Personnel
+                  name: งานบุคคล
+                  permission: false
+                  children:
+                    - { code: PersonnelOverview, name: รายงานบุคลากร, permission: false }
+                    - { code: PersonnelRoleManagement, name: จัดการสิทธิ์ผู้ใช้งาน, permission: false }
+                - code: Research
+                  name: งานวิจัย
+                  permission: true
+                  children:
+                    - { code: ResearchOverview, name: งานวิจัย, permission: true }
+                    - { code: ResearchArticle, name: บทความวิจัย/วิชาการ, permission: true }
+                    - { code: ResearchDocument, name: หนังสือ/ตำรา, permission: true }
+                    - { code: ResearchTextBook, name: ทรัพย์สินทางปัญญา, permission: false }
+                - code: Administrator
+                  name: งานบริการวิชาการ
+                  permission: false
+                  children:
+                    - { code: AdministrationOverview, name: บันทึกงานบริการวิชาการ, permission: false }
+                - code: Report
+                  name: รายงาน
+                  permission: false
+                  children:
+                    - { code: ReportPersonnel, name: รายงานงานบุคคล, permission: false }
+                    - { code: ReportAdministration, name: รายงานงานบริการวิชาการ, permission: false }
+                - { code: Master, name: กำหนดค่าพื้นฐาน, permission: false, children: [] }
+                - { code: History, name: ประวัติการใช้งาน, permission: false, children: [] }
+                - { code: Account, name: ข้อมูลของฉัน, permission: true, children: [] }
+
+    RoleList:
+      description: A page of roles
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              roles:
+                - id: 7
+                  name: หัวหน้าสาขาวิชา
+                  enabled: true
+                  isFixed: false
+                  isDefault: false
+                  dateUpdated: '2026-11-18T03:42:10.512Z'
+                  permissions:
+                    - { id: 1, name: Dashboard }
+                    - { id: 2, name: Dashboard งานบุคคล }
+                    - { id: 3, name: Dashboard งานวิจัย }
+                    - { id: 15, name: รายงาน }
+                    - { id: 16, name: รายงานงานบุคคล }
+                    - { id: 20, name: ข้อมูลของฉัน }
+                - id: 8
+                  name: เจ้าหน้าที่ประกันคุณภาพการศึกษา
+                  enabled: false
+                  isFixed: false
+                  isDefault: false
+                  dateUpdated: '2026-11-25T08:05:37.904Z'
+                  permissions:
+                    - { id: 1, name: Dashboard }
+                    - { id: 4, name: Dashboard งานบริการวิชาการ }
+                    - { id: 15, name: รายงาน }
+                    - { id: 17, name: รายงานงานบริการวิชาการ }
+                    - { id: 19, name: ประวัติการใช้งาน }
+                    - { id: 20, name: ข้อมูลของฉัน }
+              total: 8
+    PermissionOptions:
+      description: Sub-menus that can be granted (a module is granted through its sub-menus)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              permission:
+                - { id: 2, name: Dashboard งานบุคคล, code: DashboardPersonnel }
+                - { id: 3, name: Dashboard งานวิจัย, code: DashboardResearch }
+                - { id: 4, name: Dashboard งานบริการวิชาการ, code: DashboardAdministrator }
+                - { id: 6, name: รายงานบุคลากร, code: PersonnelOverview }
+                - { id: 7, name: จัดการสิทธิ์ผู้ใช้งาน, code: PersonnelRoleManagement }
+                - { id: 9, name: งานวิจัย, code: ResearchOverview }
+                - { id: 10, name: บทความวิจัย/วิชาการ, code: ResearchArticle }
+                - { id: 11, name: หนังสือ/ตำรา, code: ResearchDocument }
+                - { id: 12, name: ทรัพย์สินทางปัญญา, code: ResearchTextBook }
+                - { id: 14, name: บันทึกงานบริการวิชาการ, code: AdministrationOverview }
+                - { id: 16, name: รายงานงานบุคคล, code: ReportPersonnel }
+                - { id: 17, name: รายงานงานบริการวิชาการ, code: ReportAdministration }
+                - { id: 18, name: กำหนดค่าพื้นฐาน, code: Master }
+                - { id: 19, name: ประวัติการใช้งาน, code: History }
+                - { id: 20, name: ข้อมูลของฉัน, code: Account }
+    RoleDetail:
+      description: One role with its permissions
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              role:
+                id: 7
+                name: หัวหน้าสาขาวิชา
+                enabled: true
+                isFixed: false
+                isDefault: false
+                dateUpdated: '2026-11-18T03:42:10.512Z'
+                permissions:
+                  - { id: 1, name: Dashboard }
+                  - { id: 2, name: Dashboard งานบุคคล }
+                  - { id: 3, name: Dashboard งานวิจัย }
+                  - { id: 15, name: รายงาน }
+                  - { id: 16, name: รายงานงานบุคคล }
+                  - { id: 20, name: ข้อมูลของฉัน }
+    RoleSaved:
+      description: The saved role; parent modules of the chosen sub-menus are granted too
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: บันทึกข้อมูลสำเร็จ
+            responseObject:
+              role:
+                id: 7
+                name: หัวหน้าสาขาวิชา
+                enabled: true
+                isFixed: false
+                isDefault: false
+                dateUpdated: '2026-12-04T02:31:08.276Z'
+                permissions:
+                  - { id: 1, name: Dashboard }
+                  - { id: 2, name: Dashboard งานบุคคล }
+                  - { id: 3, name: Dashboard งานวิจัย }
+                  - { id: 15, name: รายงาน }
+                  - { id: 16, name: รายงานงานบุคคล }
+                  - { id: 20, name: ข้อมูลของฉัน }
+
+    PersonnelList:
+      description: A page of personnel; agency, position and division come from the latest rate holding
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              personnels:
+                - id: 27
+                  username: paweena.th@swu.ac.th
+                  enabled: true
+                  fullname: ผศ.ดร. ปวีณา ธนสาร
+                  name: ผศ.ดร. ปวีณา ธนสาร
+                  fullnameEn: Asst. Prof. Dr. Paweena Thanasarn
+                  prefix: ผศ.ดร.
+                  firstname: ปวีณา
+                  lastname: ธนสาร
+                  firstnameEn: Paweena
+                  lastnameEn: Thanasarn
+                  gender: female
+                  citizenId: 3-1012-04587-21-6
+                  age: 44
+                  dateStartedAtSwu: '2014-05-31T17:00:00.000Z'
+                  durationSinceStart: 12 ปี 6 เดือน
+                  personnelStatusId: 23
+                  personnelStatus: ปฏิบัติงาน
+                  personnelTypeId: 21
+                  personnelType: สายวิชาการ
+                  agencyId: 35
+                  agency: สาขาวิชาการพยาบาลผู้ใหญ่และผู้สูงอายุ
+                  positionId: 41
+                  position: อาจารย์
+                  academicPositionId: 50
+                  academicPosition: ผู้ช่วยศาสตราจารย์
+                  division: คณะพยาบาลศาสตร์
+                - id: 31
+                  username: chanida.ru@swu.ac.th
+                  enabled: true
+                  fullname: นางสาว ชนิดา รุ่งเรืองศรี
+                  name: นางสาว ชนิดา รุ่งเรืองศรี
+                  fullnameEn: Miss Chanida Rungruengsri
+                  prefix: นางสาว
+                  firstname: ชนิดา
+                  lastname: รุ่งเรืองศรี
+                  firstnameEn: Chanida
+                  lastnameEn: Rungruengsri
+                  gender: female
+                  citizenId: 1-1037-00284-51-6
+                  age: 32
+                  dateStartedAtSwu: '2019-09-30T17:00:00.000Z'
+                  durationSinceStart: 7 ปี 2 เดือน
+                  personnelStatusId: 23
+                  personnelStatus: ปฏิบัติงาน
+                  personnelTypeId: 22
+                  personnelType: สายสนับสนุนวิชาการ
+                  agencyId: 40
+                  agency: สำนักงานคณบดี
+                  positionId: 42
+                  position: นักวิชาการศึกษา
+                  academicPositionId: null
+                  academicPosition: '-'
+                  division: สำนักงานคณบดี คณะพยาบาลศาสตร์
+              total: 62
+    PersonnelShort:
+      description: Id and name pairs of enabled personnel
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              personnels:
+                - { id: 31, fullname: นางสาว ชนิดา รุ่งเรืองศรี, name: ชนิดา รุ่งเรืองศรี }
+                - { id: 19, fullname: ดร. ธีรวัฒน์ แสงอรุณ, name: ธีรวัฒน์ แสงอรุณ }
+                - { id: 27, fullname: ผศ.ดร. ปวีณา ธนสาร, name: ปวีณา ธนสาร }
+              total: 62
+    PersonnelDetail:
+      description: Account, roles and registration info (unset ids are 0, unset text is an empty string)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              id: 27
+              username: paweena.th@swu.ac.th
+              enabled: true
+              roles:
+                - { id: 4, name: เจ้าหน้าที่งานวิจัย }
+                - { id: 6, name: อาจารย์ }
+              info:
+                prefixId: 9
+                internalPrefixId: 15
+                firstname: ปวีณา
+                middlename: ''
+                lastname: ธนสาร
+                firstnameEn: Paweena
+                middlenameEn: ''
+                lastnameEn: Thanasarn
+                gender: female
+                citizenId: 3-1012-04587-21-6
+                dateStarted: '2014-05-31T17:00:00.000Z'
+                dateStartedGov: ''
+                personnelStatusId: 23
+                professtionalLicenseNo: '4511098765'
+                dateOfRetirement: '2042-09-29T17:00:00.000Z'
+                passportNo: ''
+                dateStartedAtSwu: '2014-05-31T17:00:00.000Z'
+                personnelTypeId: 21
+                dateReportToWork: '2014-05-31T17:00:00.000Z'
+                nursingMembershipNo: NM-0458721
+                dateNursingMembershipExpired: '2028-03-16T17:00:00.000Z'
+                reasonForRetirement: ''
+                detailForRetirement: ''
+                imageId: 342
+                nursingAssociationNo: 45-0128734
+                nursingAssociationExpireType: 1
+                dateNursingAssociationExpired: '2030-01-14T17:00:00.000Z'
+                image: https://files.example.com/swu-nurse/images/2025-08-21/3f2b8c1e-9a47-4d1b-b6c0-5e8f2a91d4c7-paweena.jpg
+    PersonnelHistory:
+      description: Personal history, current address and the first emergency contact
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              personnelHistory:
+                dateOfBirth: '1982-03-16T17:00:00.000Z'
+                nationalityId: 134
+                religionId: 136
+                ethnicityId: 131
+                dateOfRetirement: '2042-09-29T17:00:00.000Z'
+                maritalStatusId: 141
+                numberOfSibling: 3
+                bloodTypeId: 128
+                bloodTypeRhId: 129
+                militaryServiceStatusId: 144
+                chronicDisease: '-'
+                orderInSibling: 2
+              currentAddress:
+                houseNo: 59/12
+                village: ''
+                building: ''
+                floor: ''
+                soi: สุขุมวิท 31
+                moo: ''
+                room: ''
+                street: สุขุมวิท
+                subDistrictId: 237
+                districtId: 236
+                provinceId: 235
+                zipcode: '10110'
+                didNumber: ''
+                tel: '022584471'
+                fax: ''
+                website: ''
+                universityTel: '026495000'
+                internalUniversityTel: '27315'
+                internalUniversityTelConnect: ''
+                contactTel: ''
+                mobileNumber: '0812457730'
+                buasriID: paweenat
+                primaryEmail: paweena.th@swu.ac.th
+                secondaryEmail: paweena.t82@gmail.com
+              emergencyContact:
+                id: 54
+                userId: 27
+                prefix: นาย
+                firstname: กฤษดา
+                middlename: ''
+                lastname: ธนสาร
+                relationship: คู่สมรส
+                workplace:
+                  branch: บริษัท สยามเมดิคอลซัพพลาย จำกัด
+                  houseNo: '88'
+                  moo: ''
+                  village: ''
+                  building: อาคารเอ็มไพร์ทาวเวอร์
+                  floor: '21'
+                  room: ''
+                  soi: ''
+                  street: สาทร
+                  subDistrictId: 0
+                  districtId: 0
+                  provinceId: 235
+                  zipcode: '10120'
+                  tel: '026701120'
+                  fax: ''
+                currentAddress:
+                  houseNo: 59/12
+                  moo: ''
+                  village: ''
+                  building: ''
+                  floor: ''
+                  room: ''
+                  soi: สุขุมวิท 31
+                  street: สุขุมวิท
+                  subDistrictId: 237
+                  districtId: 236
+                  provinceId: 235
+                  zipcode: '10110'
+                  tel: '0896120458'
+                  fax: ''
+                createdAt: '2025-03-12T04:22:17.648Z'
+                updatedAt: '2026-07-02T09:14:03.115Z'
+    EmergencyContacts:
+      description: All emergency contacts of the person
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              emergencyContacts:
+                - id: 54
+                  userId: 27
+                  prefix: นาย
+                  firstname: กฤษดา
+                  middlename: ''
+                  lastname: ธนสาร
+                  relationship: คู่สมรส
+                  workplace:
+                    branch: บริษัท สยามเมดิคอลซัพพลาย จำกัด
+                    houseNo: '88'
+                    street: สาทร
+                    provinceId: 235
+                    zipcode: '10120'
+                    tel: '026701120'
+                  currentAddress:
+                    houseNo: 59/12
+                    soi: สุขุมวิท 31
+                    street: สุขุมวิท
+                    subDistrictId: 237
+                    districtId: 236
+                    provinceId: 235
+                    zipcode: '10110'
+                    tel: '0896120458'
+                  createdAt: '2025-03-12T04:22:17.648Z'
+                  updatedAt: '2026-07-02T09:14:03.115Z'
+    EmergencyContactsSaved:
+      description: All emergency contacts after the save
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: บันทึกข้อมูลสำเร็จ
+            responseObject:
+              emergencyContacts:
+                - id: 54
+                  userId: 27
+                  prefix: นาย
+                  firstname: กฤษดา
+                  middlename: ''
+                  lastname: ธนสาร
+                  relationship: คู่สมรส
+                  workplace: { branch: บริษัท สยามเมดิคอลซัพพลาย จำกัด, tel: '026701120' }
+                  currentAddress: { houseNo: 59/12, street: สุขุมวิท, provinceId: 235, zipcode: '10110', tel: '0896120458' }
+                  createdAt: '2025-03-12T04:22:17.648Z'
+                  updatedAt: '2026-12-04T03:08:44.502Z'
+                - id: 97
+                  userId: 27
+                  prefix: นาง
+                  firstname: สมพร
+                  middlename: ''
+                  lastname: ศักดิ์ศรีงาม
+                  relationship: มารดา
+                  workplace: {}
+                  currentAddress: { houseNo: '125', moo: '4', street: สุวรรณศร, zipcode: '26120', tel: '0817734092' }
+                  createdAt: '2026-12-04T03:08:44.502Z'
+                  updatedAt: '2026-12-04T03:08:44.502Z'
+    CvFile:
+      description: The CV file, or an empty object when none is uploaded
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              fileId: 377
+              filename: CV_Paweena_Thanasarn_2026.pdf
+              url: https://files.example.com/swu-nurse/cv/2026-06-10/a41c7e02-6f3b-4d58-9b1e-0c8d25f7e913-CV_Paweena_Thanasarn_2026.pdf
+    CvUploaded:
+      description: The uploaded CV (replaces the previous one)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: อัปโหลดไฟล์ CV สำเร็จ
+            responseObject:
+              fileId: 377
+              filename: CV_Paweena_Thanasarn_2026.pdf
+              url: https://files.example.com/swu-nurse/cv/2026-06-10/a41c7e02-6f3b-4d58-9b1e-0c8d25f7e913-CV_Paweena_Thanasarn_2026.pdf
+    CvDeleted:
+      description: CV removed
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example: { code: 20000, message: ลบไฟล์ CV สำเร็จ, responseObject: null }
+
+    SubRecordList:
+      description: A page of one sub-record type; each row adds the names of its lookup ids
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          examples:
+            address:
+              summary: address
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  addressList:
+                    - id: 61
+                      userId: 27
+                      enabled: true
+                      addressTypeId: 178
+                      houseNo: '25'
+                      moo: null
+                      floor: null
+                      soi: สุขุมวิท 39
+                      room: null
+                      street: สุขุมวิท
+                      subDistrictId: 238
+                      districtId: 236
+                      provinceId: 235
+                      zipcode: '10110'
+                      building: null
+                      village: null
+                      fax: null
+                      tel: '022584471'
+                      createdAt: '2025-03-12T04:20:51.330Z'
+                      updatedAt: '2025-03-12T04:20:51.330Z'
+                      dateCreated: '2025-03-12T04:20:51.330Z'
+                      dateUpdated: '2025-03-12T04:20:51.330Z'
+                      addressType: ที่อยู่ตามทะเบียนบ้าน
+                      address: 25 ซอย สุขุมวิท 39 ถนน สุขุมวิท ต. คลองตันเหนือ อ. เขตวัฒนา จ. กรุงเทพมหานคร 10110
+                  total: 2
+            currency:
+              summary: currency (rate holding)
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  currencyList:
+                    - id: 88
+                      userId: 27
+                      currencyId: 155
+                      currencyNumber: null
+                      budgetTypeId: 173
+                      positionId: 41
+                      workBranchId: 34
+                      agencyId: 35
+                      salary: 58390
+                      experienceCompensation: 0
+                      specialCompensation: 5600
+                      currencyType: พนักงานมหาวิทยาลัย
+                      divisionId: 175
+                      academicPositionId: 50
+                      placementDate: '2021-09-30T17:00:00.000Z'
+                      currentLevel: ชำนาญการ
+                      maxLevel: ชำนาญการพิเศษ
+                      createdAt: '2021-10-04T02:11:29.017Z'
+                      updatedAt: '2025-10-07T06:40:12.883Z'
+                      dateCreated: '2021-10-04T02:11:29.017Z'
+                      dateUpdated: '2025-10-07T06:40:12.883Z'
+                      currencyNo: (1) 7-1008
+                      currency: (1) 7-1008
+                      budgetType: เงินรายได้มหาวิทยาลัย
+                      position: อาจารย์
+                      workBranch: งานการเรียนการสอน
+                      agency: สาขาวิชาการพยาบาลผู้ใหญ่และผู้สูงอายุ
+                      division: คณะพยาบาลศาสตร์
+                      academicPosition: ผู้ช่วยศาสตราจารย์
+                  total: 3
+            education:
+              summary: education
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  educations:
+                    - id: 73
+                      userId: 27
+                      educationYearId: 203
+                      educationLevelId: 73
+                      educationInstitutionId: 97
+                      educationCertificationId: 77
+                      educationalBranchId: 86
+                      dateStartEducation: '2016-05-31T17:00:00.000Z'
+                      course: ปรัชญาดุษฎีบัณฑิต สาขาวิชาการพยาบาล
+                      yearFinishEducationId: 206
+                      dateFinishEducation: '2020-05-14T17:00:00.000Z'
+                      govCertify: true
+                      evaluate: true
+                      remark: null
+                      countryId: 181
+                      avgGrade: 3.92
+                      createdAt: '2020-07-01T03:25:40.552Z'
+                      updatedAt: '2020-07-01T03:25:40.552Z'
+                      dateCreated: '2020-07-01T03:25:40.552Z'
+                      dateUpdated: '2020-07-01T03:25:40.552Z'
+                      educationYear: '2559'
+                      educationLevel: ปริญญาเอก
+                      educationCertification: ปรัชญาดุษฎีบัณฑิต (ปร.ด.)
+                      educationalBranch: การพยาบาลผู้ใหญ่และผู้สูงอายุ
+                      educationInstitution: มหาวิทยาลัยมหิดล
+                      yearFinishEducation: '2562'
+                      country: ไทย
+                  total: 3
+            educationAdditional:
+              summary: educationAdditional (further education)
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  educations:
+                    - id: 19
+                      userId: 27
+                      educationYearId: 203
+                      contractNumber: มศว 0458/2559
+                      educationLevelId: 73
+                      course: ปรัชญาดุษฎีบัณฑิต สาขาวิชาการพยาบาล
+                      dateLeaveEducationStart: '2016-05-31T17:00:00.000Z'
+                      dateLeaveEducationEnd: '2020-05-30T17:00:00.000Z'
+                      implementation: กลับเข้าปฏิบัติงานตามสัญญาลาศึกษา
+                      leaveTypeId: 62
+                      educationCertificationId: 77
+                      educationInstitutionId: 97
+                      createdAt: '2016-05-20T07:48:02.391Z'
+                      updatedAt: '2020-06-02T02:10:55.760Z'
+                      dateCreated: '2016-05-20T07:48:02.391Z'
+                      dateUpdated: '2020-06-02T02:10:55.760Z'
+                      educationYear: '2559'
+                      educationLevel: ปริญญาเอก
+                      educationCertifiation: ปรัชญาดุษฎีบัณฑิต (ปร.ด.)
+                      educationCertification: ปรัชญาดุษฎีบัณฑิต (ปร.ด.)
+                      educationInstitution: มหาวิทยาลัยมหิดล
+                      leaveType: ลาศึกษาต่อภายในประเทศ
+                  total: 1
+            educationAdditionalProgress:
+              summary: educationAdditionalProgress
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  educations:
+                    - id: 42
+                      userId: 27
+                      educationAdditionalId: 19
+                      educationYearLevel: 3
+                      dateReported: '2019-01-14T17:00:00.000Z'
+                      reportTopicId: 108
+                      detail: ผ่านการสอบโครงร่างวิทยานิพนธ์ อยู่ระหว่างเก็บข้อมูล
+                      createdAt: '2019-01-16T04:02:18.204Z'
+                      updatedAt: '2019-01-16T04:02:18.204Z'
+                      dateCreated: '2019-01-16T04:02:18.204Z'
+                      dateUpdated: '2019-01-16T04:02:18.204Z'
+                      reportTopic: รายงานความก้าวหน้าวิทยานิพนธ์
+                  total: 6
+            contract:
+              summary: contract
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  contracts:
+                    - id: 36
+                      userId: 27
+                      contractNo: พม.0127/2566
+                      dateContract: '2023-05-31T17:00:00.000Z'
+                      dateHired: '2014-05-31T17:00:00.000Z'
+                      dateContractExpired: '2028-05-30T17:00:00.000Z'
+                      dateContractCancel: null
+                      detail: ต่อสัญญาจ้างระยะที่ 3 (5 ปี)
+                      contractTypeId: 53
+                      cancelContract: false
+                      createdAt: '2023-06-05T03:17:44.120Z'
+                      updatedAt: '2023-06-05T03:17:44.120Z'
+                      dateCreated: '2023-06-05T03:17:44.120Z'
+                      dateUpdated: '2023-06-05T03:17:44.120Z'
+                      contractType: สัญญาจ้างพนักงานมหาวิทยาลัย
+                  total: 3
+            leave:
+              summary: leave
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  leaves:
+                    - id: 214
+                      userId: 27
+                      leaveTypeId: 59
+                      leaveRangeType: 1
+                      remark: ลาพักผ่อนประจำปี
+                      dateLeaveStart: '2026-10-12T17:00:00.000Z'
+                      dateLeaveEnd: '2026-10-15T17:00:00.000Z'
+                      createdAt: '2026-09-28T02:44:31.907Z'
+                      updatedAt: '2026-09-28T02:44:31.907Z'
+                      dateCreated: '2026-09-28T02:44:31.907Z'
+                      dateUpdated: '2026-09-28T02:44:31.907Z'
+                      leaveType: ลาพักผ่อน
+                  total: 11
+            training:
+              summary: training
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  trainings:
+                    - id: 157
+                      userId: 27
+                      educationYearId: 213
+                      dateTrainingStart: '2026-08-18T17:00:00.000Z'
+                      dateTrainingEnd: '2026-08-20T17:00:00.000Z'
+                      duration: 3 วัน
+                      course: หลักสูตรการพยาบาลผู้ป่วยโรคหลอดเลือดสมองระยะเฉียบพลัน
+                      trainingPaymentTypeId: 1
+                      budgetYearId: 231
+                      subject: การพยาบาลผู้ป่วยโรคหลอดเลือดสมอง
+                      trainingTypeId: 65
+                      institution: สถาบันประสาทวิทยา
+                      location: กรุงเทพมหานคร
+                      lecturer: รศ.ดร.สุวิมล ทองประเสริฐ
+                      matchGuideline:
+                        vision: false
+                        nurse: true
+                        teaching: true
+                        research: true
+                        academic: false
+                        profession: true
+                        management: false
+                        other: false
+                        otherRemark: ''
+                      objective: เพื่อพัฒนาความรู้และทักษะการประเมินผู้ป่วยโรคหลอดเลือดสมองระยะเฉียบพลัน
+                      detail: การประเมิน NIHSS การดูแลหลังได้รับยาละลายลิ่มเลือด และการฟื้นฟูระยะแรก
+                      summary: ได้แนวปฏิบัติการประเมินและเฝ้าระวังอาการทางระบบประสาทที่ใช้ได้จริงบนหอผู้ป่วย
+                      apply: ปรับปรุงเนื้อหารายวิชาการพยาบาลผู้ใหญ่ 2 และการสอนภาคปฏิบัติ
+                      evaluation: ผ่านการประเมินหลังการอบรม
+                      suggestion: null
+                      trainingPayment: 4500
+                      createdAt: '2026-08-24T06:12:09.645Z'
+                      updatedAt: '2026-08-24T06:12:09.645Z'
+                      dateCreated: '2026-08-24T06:12:09.645Z'
+                      dateUpdated: '2026-08-24T06:12:09.645Z'
+                      educationYear: '2569'
+                      trainingType: อบรมเชิงปฏิบัติการ
+                      trainingPaymentType: มีค่าใช้จ่าย
+                      budgetYear: '2569'
+                  total: 7
+    SubRecordDetail:
+      description: One sub-record with its attached files (address records carry no files)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          examples:
+            leave:
+              summary: leave
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject: &leaveRecord
+                  id: 214
+                  userId: 27
+                  leaveTypeId: 59
+                  leaveRangeType: 1
+                  remark: ลาพักผ่อนประจำปี
+                  dateLeaveStart: '2026-10-12T17:00:00.000Z'
+                  dateLeaveEnd: '2026-10-15T17:00:00.000Z'
+                  createdAt: '2026-09-28T02:44:31.907Z'
+                  updatedAt: '2026-09-28T02:44:31.907Z'
+                  dateCreated: '2026-09-28T02:44:31.907Z'
+                  dateUpdated: '2026-09-28T02:44:31.907Z'
+                  leaveType: ลาพักผ่อน
+                  files:
+                    - fileId: 512
+                      filename: leave-request-2569-10.pdf
+                      url: https://files.example.com/swu-nurse/documents/2026-09-28/6b1d9f30-2e7a-4c85-a0d4-93f5b8e21c6a-leave-request-2569-10.pdf
+                      link: https://files.example.com/swu-nurse/documents/2026-09-28/6b1d9f30-2e7a-4c85-a0d4-93f5b8e21c6a-leave-request-2569-10.pdf
+                      add: false
+                      delete: false
+            contract:
+              summary: contract
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  id: 36
+                  userId: 27
+                  contractNo: พม.0127/2566
+                  dateContract: '2023-05-31T17:00:00.000Z'
+                  dateHired: '2014-05-31T17:00:00.000Z'
+                  dateContractExpired: '2028-05-30T17:00:00.000Z'
+                  dateContractCancel: null
+                  detail: ต่อสัญญาจ้างระยะที่ 3 (5 ปี)
+                  contractTypeId: 53
+                  cancelContract: false
+                  createdAt: '2023-06-05T03:17:44.120Z'
+                  updatedAt: '2023-06-05T03:17:44.120Z'
+                  dateCreated: '2023-06-05T03:17:44.120Z'
+                  dateUpdated: '2023-06-05T03:17:44.120Z'
+                  contractType: สัญญาจ้างพนักงานมหาวิทยาลัย
+                  files:
+                    - fileId: 288
+                      filename: contract-2566-signed.pdf
+                      url: https://files.example.com/swu-nurse/documents/2023-06-05/d27a8e14-0b9c-4f63-8a51-7e2c4f9b0d38-contract-2566-signed.pdf
+                      link: https://files.example.com/swu-nurse/documents/2023-06-05/d27a8e14-0b9c-4f63-8a51-7e2c4f9b0d38-contract-2566-signed.pdf
+                      add: false
+                      delete: false
+    SubRecordSaved:
+      description: The saved sub-record with its attached files
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: บันทึกข้อมูลสำเร็จ
+            responseObject: *leaveRecord
+
+    LeaveReport:
+      description: Leave records; full-day leaves count in days, half-day leaves in hours
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              userLeave:
+                - id: 221
+                  nameTh: นางสาว ชนิดา รุ่งเรืองศรี
+                  nameEn: Miss Chanida Rungruengsri
+                  workStartDate: '2019-09-30T17:00:00.000Z'
+                  start: '2026-11-03T01:30:00.000Z'
+                  end: '2026-11-03T05:00:00.000Z'
+                  amount: 3.5
+                  unit: ชั่วโมง
+                  leaveType: ลาป่วย
+                  agency: สำนักงานคณบดี
+                  remark: พบแพทย์ตามนัด
+                - id: 214
+                  nameTh: ผศ.ดร. ปวีณา ธนสาร
+                  nameEn: Asst. Prof. Dr. Paweena Thanasarn
+                  workStartDate: '2014-05-31T17:00:00.000Z'
+                  start: '2026-10-12T17:00:00.000Z'
+                  end: '2026-10-15T17:00:00.000Z'
+                  amount: 4
+                  unit: วัน
+                  leaveType: ลาพักผ่อน
+                  agency: สาขาวิชาการพยาบาลผู้ใหญ่และผู้สูงอายุ
+                  remark: ลาพักผ่อนประจำปี
+              summary: []
+              total: 2
+    TrainingReport:
+      description: People with at least one training in the year range and their count per year
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              userTrainingList:
+                - id: 31
+                  prefix: นางสาว
+                  firstName: ชนิดา
+                  lastName: รุ่งเรืองศรี
+                  position: นักวิชาการศึกษา
+                  academicPosition: '-'
+                  educationCert: ศึกษาศาสตรมหาบัณฑิต (ศษ.ม.)
+                  dateTrainingStart: '2019-09-30T17:00:00.000Z'
+                  trainingStatistics:
+                    - { val: '2567', amount: 1 }
+                    - { val: '2568', amount: 0 }
+                    - { val: '2569', amount: 2 }
+                - id: 27
+                  prefix: ผศ.ดร.
+                  firstName: ปวีณา
+                  lastName: ธนสาร
+                  position: อาจารย์
+                  academicPosition: ผู้ช่วยศาสตราจารย์
+                  educationCert: ปรัชญาดุษฎีบัณฑิต (ปร.ด.)
+                  dateTrainingStart: '2014-05-31T17:00:00.000Z'
+                  trainingStatistics:
+                    - { val: '2567', amount: 2 }
+                    - { val: '2568', amount: 3 }
+                    - { val: '2569', amount: 1 }
+              summary:
+                - { year: '2567' }
+                - { year: '2568' }
+                - { year: '2569' }
+              total: 2
+    AcademicReport:
+      description: Projects with how they tie into teaching and research
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              academicServiceList:
+                - id: 23
+                  educationYear: '2568'
+                  name: โครงการอบรมเชิงปฏิบัติการการดูแลผู้ป่วยโรคหลอดเลือดสมองสำหรับผู้ดูแลในครอบครัว
+                  owner: ผศ.ดร. ปวีณา ธนสาร
+                  budgetSource: เงินรายได้
+                  teachingIntegration: บูรณาการกับรายวิชาการพยาบาลผู้ใหญ่ 2 โดยให้นิสิตชั้นปีที่ 3 ร่วมเป็นวิทยากรกลุ่มย่อย
+                  suggestion: ควรเพิ่มการติดตามเยี่ยมบ้านหลังการอบรม
+                  researchIntefration: ใช้ข้อมูลจากโครงการเป็นข้อมูลพื้นฐานของงานวิจัยเรื่องภาระของผู้ดูแล
+                  researchIntegration: ใช้ข้อมูลจากโครงการเป็นข้อมูลพื้นฐานของงานวิจัยเรื่องภาระของผู้ดูแล
+              total: 1
+
+    ResearchList:
+      description: A page of researches (`leader` and `author` carry the same owner name)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              researchs:
+                - id: 64
+                  recordYear: '2569'
+                  leader: ผศ.ดร. ปวีณา ธนสาร
+                  author: ผศ.ดร. ปวีณา ธนสาร
+                  ownerId: 27
+                  member:
+                    - { member: ธีรวัฒน์ แสงอรุณ }
+                    - { member: ดร.อรอุมา ทองคำ (นักวิจัยภายนอก) }
+                  memberNames: ธีรวัฒน์ แสงอรุณ, ดร.อรอุมา ทองคำ (นักวิจัยภายนอก)
+                  name: ผลของโปรแกรมเสริมสร้างความรอบรู้ด้านสุขภาพต่อพฤติกรรมการควบคุมความดันโลหิตของผู้สูงอายุในอำเภอองครักษ์
+                  dataType: TCI กลุ่ม 1
+                  impactFactor: TCI กลุ่ม 1
+                  articleType: '-'
+                  publisher: วารสารพยาบาลทหารบก
+                  datePublish: '2026-03-15'
+                  funding: ทุนวิจัยเงินรายได้คณะพยาบาลศาสตร์
+                  budgetAmount: 120000
+                  dateCreated: '2026-03-20T07:15:42.118Z'
+              total: 28
+    ResearchDetail:
+      description: One research with its leader, members and files
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              researches:
+                id: 64
+                name: ผลของโปรแกรมเสริมสร้างความรอบรู้ด้านสุขภาพต่อพฤติกรรมการควบคุมความดันโลหิตของผู้สูงอายุในอำเภอองครักษ์
+                datePublish: '2026-03-15'
+                publisher: วารสารพยาบาลทหารบก
+                impactFactor: { id: 110, name: TCI กลุ่ม 1 }
+                files:
+                  - fileId: 503
+                    filename: ethics-approval-SWUEC-214-2567.pdf
+                    url: https://files.example.com/swu-nurse/documents/2026-03-20/2c6f1a9e-5b7d-4e2a-9f31-8a4c0d7e6b15-ethics-approval-SWUEC-214-2567.pdf
+                    link: https://files.example.com/swu-nurse/documents/2026-03-20/2c6f1a9e-5b7d-4e2a-9f31-8a4c0d7e6b15-ethics-approval-SWUEC-214-2567.pdf
+                    add: false
+                    delete: false
+                members:
+                  - user: { id: 19, name: ธีรวัฒน์ แสงอรุณ }
+                    position: { id: 41, name: อาจารย์ }
+                    personnelType: { id: 197, name: บุคลากรภายใน, code: internal }
+                  - user: { id: 0, name: ดร.อรอุมา ทองคำ (นักวิจัยภายนอก) }
+                    position: { id: 0, name: '' }
+                    personnelType: { id: 198, name: บุคลากรภายนอก, code: external }
+                recordYear: 2569
+                dateCreated: '2026-03-20T07:15:42.118Z'
+                dateUpdated: '2026-04-02T03:51:20.067Z'
+                leader:
+                  user: { id: 27, name: ปวีณา ธนสาร }
+                  prefix: { id: 9, name: ผศ.ดร. }
+                  personnelType: { id: 197, name: บุคลากรภายใน, code: internal }
+                contractNumber: RS-2568-017
+                dateContractStart: '2025-01-06'
+                dateContractEnd: '2025-12-30'
+                funding: { id: 190, name: ทุนวิจัยเงินรายได้คณะพยาบาลศาสตร์ }
+                budgetSponser: คณะพยาบาลศาสตร์
+                budgetAmount: 120000
+                humanEthicsCertificate: SWUEC/E-214/2567
+                weight: 0.8
+                cost: 120000
+    ArticleList:
+      description: A page of articles
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              article:
+                - id: 41
+                  recordYear: '2569'
+                  leader: ดร. ธีรวัฒน์ แสงอรุณ
+                  author: ดร. ธีรวัฒน์ แสงอรุณ
+                  ownerId: 19
+                  member:
+                    - { member: ปวีณา ธนสาร }
+                  memberNames: ปวีณา ธนสาร
+                  name: 'บทบาทพยาบาลในการดูแลผู้ป่วยผ่าตัดแบบวันเดียวกลับ: แนวทางการเตรียมความพร้อมก่อนจำหน่าย'
+                  dataType: TCI กลุ่ม 2
+                  impactFactor: TCI กลุ่ม 2
+                  articleType: บทความวิชาการ
+                  publisher: วารสารวิทยาลัยพยาบาลบรมราชชนนี กรุงเทพ
+                  datePublish: '2026-06-30'
+                  funding: ''
+                  dateCreated: '2026-07-08T04:26:13.590Z'
+              total: 31
+    ArticleDetail:
+      description: One article with its author, members and files
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              article:
+                id: 41
+                name: 'บทบาทพยาบาลในการดูแลผู้ป่วยผ่าตัดแบบวันเดียวกลับ: แนวทางการเตรียมความพร้อมก่อนจำหน่าย'
+                datePublish: '2026-06-30'
+                publisher: วารสารวิทยาลัยพยาบาลบรมราชชนนี กรุงเทพ
+                impactFactor: { id: 111, name: TCI กลุ่ม 2 }
+                files: []
+                members:
+                  - user: { id: 27, name: ปวีณา ธนสาร }
+                    position: { id: 41, name: อาจารย์ }
+                    personnelType: { id: 197, name: บุคลากรภายใน, code: internal }
+                recordYear: 2569
+                dateCreated: '2026-07-08T04:26:13.590Z'
+                dateUpdated: '2026-07-08T04:26:13.590Z'
+                author:
+                  user: { id: 19, name: ธีรวัฒน์ แสงอรุณ }
+                  prefix: { id: 7, name: ดร. }
+                  personnelType: { id: 197, name: บุคลากรภายใน, code: internal }
+                articleType: { id: 188, name: บทความวิชาการ }
+    TextbookList:
+      description: A page of textbooks
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              textbook:
+                - id: 15
+                  recordYear: '2568'
+                  leader: รศ.ดร. มยุรี กิตติวงศ์
+                  author: รศ.ดร. มยุรี กิตติวงศ์
+                  ownerId: 12
+                  member:
+                    - { member: ปวีณา ธนสาร }
+                  memberNames: ปวีณา ธนสาร
+                  name: 'การพยาบาลผู้ป่วยโรคไตเรื้อรัง: แนวคิดและการประยุกต์ใช้'
+                  dataType: ตำราระดับชาติ
+                  impactFactor: ตำราระดับชาติ
+                  articleType: '-'
+                  publisher: สำนักพิมพ์มหาวิทยาลัยศรีนครินทรวิโรฒ
+                  datePublish: '2025-11-20'
+                  funding: ทุนสนับสนุนการผลิตตำรา คณะพยาบาลศาสตร์
+                  dateCreated: '2025-12-01T09:02:47.331Z'
+              total: 6
+    TextbookDetail:
+      description: One textbook with its author, co-authors, reviewers (`experts`) and files
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              textbook:
+                id: 15
+                name: 'การพยาบาลผู้ป่วยโรคไตเรื้อรัง: แนวคิดและการประยุกต์ใช้'
+                datePublish: '2025-11-20'
+                publisher: สำนักพิมพ์มหาวิทยาลัยศรีนครินทรวิโรฒ
+                impactFactor: { id: 117, name: ตำราระดับชาติ }
+                files: []
+                members:
+                  - user: { id: 27, name: ปวีณา ธนสาร }
+                    position: { id: 41, name: อาจารย์ }
+                    personnelType: { id: 197, name: บุคลากรภายใน, code: internal }
+                recordYear: 2568
+                dateCreated: '2025-12-01T09:02:47.331Z'
+                dateUpdated: '2025-12-01T09:02:47.331Z'
+                author:
+                  user: { id: 12, name: มยุรี กิตติวงศ์ }
+                  prefix: { id: 11, name: รศ.ดร. }
+                  personnelType: { id: 197, name: บุคลากรภายใน, code: internal }
+                experts:
+                  - user: { id: 0, name: รศ.ดร.ประภาพร จันทร์หอม (ผู้ทรงคุณวุฒิภายนอก) }
+                    position: { id: 0, name: '' }
+                    personnelType: { id: 198, name: บุคลากรภายนอก, code: external }
+                funding: ทุนสนับสนุนการผลิตตำรา คณะพยาบาลศาสตร์
+
+    AcademicList:
+      description: A page of academic service projects (`educationYear` is the Christian year, `educationYearBe` the Buddhist year)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              academicServices:
+                - id: 25
+                  educationYear: 2026
+                  educationYearBe: 2569
+                  name: โครงการอบรมหลักสูตรการพยาบาลเฉพาะทาง สาขาการพยาบาลผู้ป่วยแผลเรื้อรัง
+                  budgetSourceId: 3
+                  budgetSource: ค่าลงทะเบียน
+                  budgetSourceCode: registration
+                  ownerId: 12
+                  owner: รศ.ดร. มยุรี กิตติวงศ์
+                  dateStart: '2026-08-31T17:00:00.000Z'
+                  dateEnd: '2026-12-24T17:00:00.000Z'
+                  dateCreated: '2026-07-15T03:40:26.871Z'
+                - id: 23
+                  educationYear: 2025
+                  educationYearBe: 2568
+                  name: โครงการอบรมเชิงปฏิบัติการการดูแลผู้ป่วยโรคหลอดเลือดสมองสำหรับผู้ดูแลในครอบครัว
+                  budgetSourceId: 1
+                  budgetSource: เงินรายได้
+                  budgetSourceCode: income
+                  ownerId: 27
+                  owner: ผศ.ดร. ปวีณา ธนสาร
+                  dateStart: '2026-02-15T02:00:00.000Z'
+                  dateEnd: '2026-02-16T09:00:00.000Z'
+                  dateCreated: '2026-01-09T06:58:13.402Z'
+              total: 18
+    AcademicOwners:
+      description: People who own at least one project
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              owners:
+                - { id: 27, name: ปวีณา ธนสาร }
+                - { id: 12, name: มยุรี กิตติวงศ์ }
+    AcademicDetail:
+      description: |
+        One project. Income and government-budget projects use `rounds`, `targets` and the budget
+        fields; registration-fee projects use `participant`, `revenue` and `trainingAlumniList`.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              academic:
+                id: 23
+                budgetSourceId: 1
+                name: โครงการอบรมเชิงปฏิบัติการการดูแลผู้ป่วยโรคหลอดเลือดสมองสำหรับผู้ดูแลในครอบครัว
+                dateStart: '2026-02-15T02:00:00.000Z'
+                dateEnd: '2026-02-16T09:00:00.000Z'
+                rounds:
+                  - { no: 1, dateStart: '2026-02-15T02:00:00.000Z', dateEnd: '2026-02-16T09:00:00.000Z' }
+                targets:
+                  - { id: 1, name: ผู้ดูแลผู้ป่วยในครอบครัว, count: 60 }
+                  - { id: 2, name: อาสาสมัครสาธารณสุขประจำหมู่บ้าน, count: 20 }
+                location: ห้องประชุม 401 มหาวิทยาลัยศรีนครินทรวิโรฒ ประสานมิตร
+                receiveBudget: 85000
+                useBudget: 78450
+                objective: เพื่อให้ผู้ดูแลมีความรู้และทักษะในการดูแลผู้ป่วยโรคหลอดเลือดสมองที่บ้าน
+                benefit: ผู้ดูแลสามารถป้องกันภาวะแทรกซ้อนและส่งเสริมการฟื้นฟูสภาพผู้ป่วยได้
+                suggestion: ควรเพิ่มการติดตามเยี่ยมบ้านหลังการอบรม
+                satisfaction: '4.62'
+                teachingIntegration: บูรณาการกับรายวิชาการพยาบาลผู้ใหญ่ 2 โดยให้นิสิตชั้นปีที่ 3 ร่วมเป็นวิทยากรกลุ่มย่อย
+                cultureIntegration: null
+                researchIntegration: ใช้ข้อมูลจากโครงการเป็นข้อมูลพื้นฐานของงานวิจัยเรื่องภาระของผู้ดูแล
+                reason: null
+                participant: null
+                revenue: null
+                receiveEducationFundCount: null
+                receiveEducationFundAlumniCount: null
+                trainingAlumniList: []
+                operationTrainingSiteName: null
+                satisfactionOperationAvg: null
+                satisfactionTheoryAvg: null
+                satisfactionOverallAvg: null
+                createdBy: 27
+                createdAt: '2026-01-09T06:58:13.402Z'
+                updatedAt: '2026-02-23T08:17:50.239Z'
+                deletedAt: null
+                dateCreated: '2026-01-09T06:58:13.402Z'
+                dateUpdated: '2026-02-23T08:17:50.239Z'
+                budgetSource: เงินรายได้
+                budgetSourceCode: income
+                owner: ผศ.ดร. ปวีณา ธนสาร
+                ownerId: 27
+                subDistrictId: 237
+                districtId: 236
+                provinceId: 235
+                subDistrictID: 237
+                districtID: 236
+                provinceID: 235
+                traingingSiteCount: 0
+                educationYear: 2025
+                summaryFiles:
+                  - fileId: 498
+                    filename: project-summary-stroke-caregiver.pdf
+                    url: https://files.example.com/swu-nurse/documents/2026-02-23/9e4b2d71-83c6-4a0f-b5e8-1f7c3a6d29b4-project-summary-stroke-caregiver.pdf
+                    link: https://files.example.com/swu-nurse/documents/2026-02-23/9e4b2d71-83c6-4a0f-b5e8-1f7c3a6d29b4-project-summary-stroke-caregiver.pdf
+                    add: false
+                    delete: false
+
+    DashboardPersonnelAgency:
+      description: Headcount per agency, open positions (`free`) and share of the total
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              label:
+                - สาขาวิชาการพยาบาลผู้ใหญ่และผู้สูงอายุ
+                - สาขาวิชาการพยาบาลเด็ก
+                - สาขาวิชาการพยาบาลมารดา ทารก และการผดุงครรภ์
+                - สาขาวิชาการพยาบาลจิตเวชและสุขภาพจิต
+                - สาขาวิชาการพยาบาลชุมชน
+                - สำนักงานคณบดี
+              data: [14, 9, 8, 7, 9, 15]
+              free: [2, 1, 2, 1, 1, 3]
+              percent: [22.58, 14.52, 12.9, 11.29, 14.52, 24.19]
+              total: 62
+    DashboardEducationLevel:
+      description: Highest education level per personnel type
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              items:
+                - type: ข้อมูลระดับวุฒิการศึกษาสายวิชาการ
+                  label: [ปริญญาตรี, ประกาศนียบัตรบัณฑิต, ปริญญาโท, ปริญญาเอก, หลังปริญญาเอก]
+                  data: [0, 0, 17, 21, 1]
+                  percent: [0, 0, 43.59, 53.85, 2.56]
+                  total: 39
+                - type: ข้อมูลระดับวุฒิการศึกษาสายสนับสนุนวิชาการ
+                  label: [ปริญญาตรี, ประกาศนียบัตรบัณฑิต, ปริญญาโท, ปริญญาเอก, หลังปริญญาเอก]
+                  data: [14, 1, 8, 0, 0]
+                  percent: [60.87, 4.35, 34.78, 0, 0]
+                  total: 23
+    DashboardAcademicPosition:
+      description: Academic positions per personnel type
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              items:
+                - type: ข้อมูลตำแหน่งวิชาการสายวิชาการ
+                  label: [อาจารย์, ผู้ช่วยศาสตราจารย์, รองศาสตราจารย์, ศาสตราจารย์]
+                  data: [22, 13, 4, 0]
+                  percent: [56.41, 33.33, 10.26, 0]
+                  total: 39
+                - type: ข้อมูลตำแหน่งวิชาการสายสนับสนุนวิชาการ
+                  label: [อาจารย์, ผู้ช่วยศาสตราจารย์, รองศาสตราจารย์, ศาสตราจารย์, ไม่มีตำแหน่งวิชาการ]
+                  data: [0, 0, 0, 0, 23]
+                  percent: [0, 0, 0, 0, 100]
+                  total: 23
+    DashboardResearchPercent:
+      description: Works per year; the last element of each series is the total across the years
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              years: ['2567', '2568', '2569']
+              research: [9, 12, 7, 28]
+              article: [14, 11, 6, 31]
+              textbook: [2, 3, 1, 6]
+              summary: [25, 26, 14, 65]
+              percent: [38.46, 40, 21.54, 100]
+    DashboardResearchYear:
+      description: Researches per person per year; `summary` ends with the grand total
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              labels: [ปวีณา ธนสาร, ธีรวัฒน์ แสงอรุณ]
+              years: ['2567', '2568', '2569']
+              data:
+                - [2, 1, 3]
+                - [0, 2, 1]
+              summary: [2, 3, 4, 9]
+              percent: [22.22, 33.33, 44.44]
+    DashboardResearchAgency:
+      description: Researches per leader's agency per year; `summary` ends with the grand total
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              label:
+                - สาขาวิชาการพยาบาลผู้ใหญ่และผู้สูงอายุ
+                - สาขาวิชาการพยาบาลเด็ก
+                - สาขาวิชาการพยาบาลมารดา ทารก และการผดุงครรภ์
+                - สาขาวิชาการพยาบาลจิตเวชและสุขภาพจิต
+                - สาขาวิชาการพยาบาลชุมชน
+                - สำนักงานคณบดี
+              years: ['2567', '2568', '2569']
+              datas:
+                - [3, 4, 2]
+                - [1, 2, 1]
+                - [2, 2, 1]
+                - [1, 1, 1]
+                - [2, 3, 2]
+                - [0, 0, 0]
+              summary: [9, 12, 7, 28]
+              percent: [32.14, 42.86, 25]
+    DashboardResearchFunding:
+      description: Internal vs external research funding (baht) per year; the last element is the total
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              year: ['2567', '2568', '2569']
+              internal: ['480,000', '615,000', '390,000', '1,485,000']
+              external: ['1,250,000', '2,100,000', '860,000', '4,210,000']
+              summary: ['1,730,000', '2,715,000', '1,250,000', '5,695,000']
+    DashboardAcademicOwner:
+      description: Projects per owner per year
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              years: ['2567', '2568', '2569']
+              items:
+                - { label: ปวีณา ธนสาร, data: [2, 3, 1] }
+                - { label: มยุรี กิตติวงศ์, data: [1, 1, 2] }
+    DashboardBudgetAmount:
+      description: Budget (baht) per budget source per budget year
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              years: ['2567', '2568', '2569']
+              items:
+                - { label: เงินรายได้, code: income, data: [245000, 310000, 185000] }
+                - { label: เงินแผ่นดิน, code: national, data: [400000, 0, 520000] }
+                - { label: ค่าลงทะเบียน, code: registration, data: [672000, 845500, 390000] }
+    DashboardBudgetCount:
+      description: Project count per budget source per year
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              years: ['2567', '2568', '2569']
+              items:
+                - { label: เงินรายได้, code: income, data: [3, 4, 2] }
+                - { label: เงินแผ่นดิน, code: national, data: [1, 0, 2] }
+                - { label: ค่าลงทะเบียน, code: registration, data: [2, 3, 1] }
+
+    MasterLookup:
+      description: |
+        The list under its own key (`prefixList`, `agencyList`, `subDistrictList`, ...). master_data
+        lists share one item shape; the derived lists (years, owners, members) are `{ id, name }`.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          examples:
+            prefix:
+              summary: prefix
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  prefixList:
+                    - id: 4
+                      name: นาย
+                      nameTh: นาย
+                      nameEn: Mr.
+                      code: mr
+                      parentId: null
+                      parent: null
+                      amount: null
+                      no: นาย
+                      typeTh: นาย
+                      zipcodes: null
+                      dateCreated: '2025-01-10T08:00:00.000Z'
+                      dateUpdated: '2025-01-10T08:00:00.000Z'
+                    - id: 9
+                      name: ผศ.ดร.
+                      nameTh: ผศ.ดร.
+                      nameEn: Asst. Prof. Dr.
+                      code: asst_dr
+                      parentId: null
+                      parent: null
+                      amount: null
+                      no: ผศ.ดร.
+                      typeTh: ผศ.ดร.
+                      zipcodes: null
+                      dateCreated: '2025-01-10T08:00:00.000Z'
+                      dateUpdated: '2025-01-10T08:00:00.000Z'
+            agency:
+              summary: agency (amount = number of positions)
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  agencyList:
+                    - id: 35
+                      name: สาขาวิชาการพยาบาลผู้ใหญ่และผู้สูงอายุ
+                      nameTh: สาขาวิชาการพยาบาลผู้ใหญ่และผู้สูงอายุ
+                      nameEn: null
+                      code: adult
+                      parentId: null
+                      parent: null
+                      amount: 16
+                      no: สาขาวิชาการพยาบาลผู้ใหญ่และผู้สูงอายุ
+                      typeTh: สาขาวิชาการพยาบาลผู้ใหญ่และผู้สูงอายุ
+                      zipcodes: null
+                      dateCreated: '2025-01-10T08:00:00.000Z'
+                      dateUpdated: '2025-01-10T08:00:00.000Z'
+            subdistrict:
+              summary: subdistrict?districtId=236
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  subDistrictList:
+                    - id: 237
+                      name: คลองเตยเหนือ
+                      nameTh: คลองเตยเหนือ
+                      nameEn: null
+                      code: null
+                      parentId: 236
+                      parent: null
+                      amount: null
+                      no: คลองเตยเหนือ
+                      typeTh: คลองเตยเหนือ
+                      zipcodes: '10110'
+                      dateCreated: '2025-01-10T08:00:00.000Z'
+                      dateUpdated: '2025-01-10T08:00:00.000Z'
+            leaveType:
+              summary: leaveType?parent=annualLeave
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  leaveTypeList:
+                    - id: 57
+                      name: ลาป่วย
+                      nameTh: ลาป่วย
+                      nameEn: null
+                      code: sick
+                      parentId: null
+                      parent: annualLeave
+                      amount: null
+                      no: ลาป่วย
+                      typeTh: ลาป่วย
+                      zipcodes: null
+                      dateCreated: '2025-01-10T08:00:00.000Z'
+                      dateUpdated: '2025-01-10T08:00:00.000Z'
+            recordYear:
+              summary: recordYear
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  recordYearList:
+                    - { id: '2569', name: '2569', nameTh: '2569' }
+                    - { id: '2568', name: '2568', nameTh: '2568' }
+                    - { id: '2567', name: '2567', nameTh: '2567' }
+            leader:
+              summary: leader
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  leaderList:
+                    - { id: 27, name: ปวีณา ธนสาร }
+                    - { id: 12, name: มยุรี กิตติวงศ์ }
+            members:
+              summary: members?remove=27
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  memberList:
+                    - { id: 31, name: ชนิดา รุ่งเรืองศรี }
+                    - { id: 19, name: ธีรวัฒน์ แสงอรุณ }
+            trainingPaymentType:
+              summary: trainingPaymentType
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  trainingPaymentTypeList:
+                    - { id: 1, name: มีค่าใช้จ่าย, nameTh: มีค่าใช้จ่าย, code: paid }
+                    - { id: 2, name: ไม่มีค่าใช้จ่าย, nameTh: ไม่มีค่าใช้จ่าย, code: free }
+    MasterManagedList:
+      description: A page of a managed master list under its own key (`agencyList`, `leaveTypeList`, ...)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          examples:
+            agency:
+              summary: agency
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  agencyList:
+                    - id: 35
+                      nameTh: สาขาวิชาการพยาบาลผู้ใหญ่และผู้สูงอายุ
+                      nameEn: ''
+                      name: สาขาวิชาการพยาบาลผู้ใหญ่และผู้สูงอายุ
+                      amount: 16
+                      parent: ''
+                      code: adult
+                      dateCreated: '2025-01-10T08:00:00.000Z'
+                      dateUpdated: '2025-01-10T08:00:00.000Z'
+                    - id: 36
+                      nameTh: สาขาวิชาการพยาบาลเด็ก
+                      nameEn: ''
+                      name: สาขาวิชาการพยาบาลเด็ก
+                      amount: 10
+                      parent: ''
+                      code: child
+                      dateCreated: '2025-01-10T08:00:00.000Z'
+                      dateUpdated: '2026-05-19T02:33:48.160Z'
+                  total: 6
+            leaveType:
+              summary: leaveType
+              value:
+                code: 20000
+                message: สำเร็จ
+                responseObject:
+                  leaveTypeList:
+                    - id: 59
+                      nameTh: ลาพักผ่อน
+                      nameEn: ''
+                      name: ลาพักผ่อน
+                      amount: null
+                      parent: annualLeave
+                      code: vacation
+                      dateCreated: '2025-01-10T08:00:00.000Z'
+                      dateUpdated: '2025-01-10T08:00:00.000Z'
+                    - id: 62
+                      nameTh: ลาศึกษาต่อภายในประเทศ
+                      nameEn: ''
+                      name: ลาศึกษาต่อภายในประเทศ
+                      amount: null
+                      parent: educationalLeave
+                      code: study_domestic
+                      dateCreated: '2025-01-10T08:00:00.000Z'
+                      dateUpdated: '2025-01-10T08:00:00.000Z'
+                  total: 8
+    MasterManagedItem:
+      description: One item under the type's item key (`agency`, `leaveType`, `prefix`, ...)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              agency:
+                id: 36
+                nameTh: สาขาวิชาการพยาบาลเด็ก
+                nameEn: ''
+                name: สาขาวิชาการพยาบาลเด็ก
+                amount: 10
+                parent: ''
+                code: child
+                dateCreated: '2025-01-10T08:00:00.000Z'
+                dateUpdated: '2026-05-19T02:33:48.160Z'
+    MasterManagedSaved:
+      description: The saved item under the type's item key
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: บันทึกข้อมูลสำเร็จ
+            responseObject:
+              agency:
+                id: 412
+                nameTh: สาขาวิชาการพยาบาลพื้นฐาน
+                nameEn: ''
+                name: สาขาวิชาการพยาบาลพื้นฐาน
+                amount: 8
+                parent: ''
+                code: null
+                dateCreated: '2026-12-04T03:20:15.733Z'
+                dateUpdated: '2026-12-04T03:20:15.733Z'
+
+    HistoryList:
+      description: A page of usage history, newest first
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              historyList:
+                - id: 90412
+                  dateCreated: '2026-12-04T02:15:33.204Z'
+                  userId: 27
+                  username: paweena.th@swu.ac.th
+                  name: ปวีณา ธนสาร
+                  roleId: 6
+                  roleName: อาจารย์
+                  moduleCode: ResearchOverview
+                  module: งานวิจัย
+                  action: CREATE
+                  ipAddress: 203.0.113.47
+                - id: 90398
+                  dateCreated: '2026-12-04T01:02:15.871Z'
+                  userId: 27
+                  username: paweena.th@swu.ac.th
+                  name: ปวีณา ธนสาร
+                  roleId: 6
+                  roleName: อาจารย์
+                  moduleCode: Account
+                  module: ข้อมูลของฉัน
+                  action: LOGIN
+                  ipAddress: 203.0.113.47
+              total: 1284
+    HistoryRoles:
+      description: Roles for the filter
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              roles:
+                - { id: 1, name: ผู้ดูแลระบบ }
+                - { id: 2, name: ผู้บริหาร }
+                - { id: 3, name: เจ้าหน้าที่งานบุคคล }
+                - { id: 4, name: เจ้าหน้าที่งานวิจัย }
+                - { id: 5, name: เจ้าหน้าที่บริการวิชาการ }
+                - { id: 6, name: อาจารย์ }
+                - { id: 7, name: หัวหน้าสาขาวิชา }
+                - { id: 8, name: เจ้าหน้าที่ประกันคุณภาพการศึกษา }
+    HistoryModules:
+      description: Menus for the filter (`id` is the menu code)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: สำเร็จ
+            responseObject:
+              modules:
+                - { id: DashboardPersonnel, name: Dashboard งานบุคคล }
+                - { id: DashboardResearch, name: Dashboard งานวิจัย }
+                - { id: DashboardAdministrator, name: Dashboard งานบริการวิชาการ }
+                - { id: PersonnelOverview, name: รายงานบุคลากร }
+                - { id: PersonnelRoleManagement, name: จัดการสิทธิ์ผู้ใช้งาน }
+                - { id: ResearchOverview, name: งานวิจัย }
+                - { id: ResearchArticle, name: บทความวิจัย/วิชาการ }
+                - { id: ResearchDocument, name: หนังสือ/ตำรา }
+                - { id: ResearchTextBook, name: ทรัพย์สินทางปัญญา }
+                - { id: AdministrationOverview, name: บันทึกงานบริการวิชาการ }
+                - { id: ReportPersonnel, name: รายงานงานบุคคล }
+                - { id: ReportAdministration, name: รายงานงานบริการวิชาการ }
+                - { id: Master, name: กำหนดค่าพื้นฐาน }
+                - { id: History, name: ประวัติการใช้งาน }
+                - { id: Account, name: ข้อมูลของฉัน }
+
+    FileUploaded:
+      description: '`{ fileId, filename, url }` to reference from a record'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+          example:
+            code: 20000
+            message: อัปโหลดไฟล์สำเร็จ
+            responseObject:
+              fileId: 503
+              filename: ethics-approval-SWUEC-214-2567.pdf
+              url: https://files.example.com/swu-nurse/documents/2026-03-20/2c6f1a9e-5b7d-4e2a-9f31-8a4c0d7e6b15-ethics-approval-SWUEC-214-2567.pdf
 
 security:
   - bearerAuth: []
@@ -215,17 +2114,8 @@ paths:
                 username: { type: string, example: admin@swu.ac.th }
                 password: { type: string, example: Admin@12345678 }
       responses:
-        '200':
-          description: Token, profile and the roles to choose from
-          content:
-            application/json:
-              schema:
-                allOf:
-                  - $ref: '#/components/schemas/Envelope'
-                  - properties:
-                      responseObject: { $ref: '#/components/schemas/LoginResult' }
-        '401':
-          description: Wrong credentials (code 40101)
+        '200': { $ref: '#/components/responses/LoginOk' }
+        '401': { $ref: '#/components/responses/InvalidCredentials' }
   /auth/demo:
     post:
       tags: [Auth]
@@ -233,7 +2123,7 @@ paths:
       summary: Sign in as the shared demo account without a password
       description: Used by the frontend to open the site for visitors. Answers 404 when DEMO_LOGIN_ENABLED=false.
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/DemoLoginOk' }
   /auth/register:
     post:
       tags: [Auth]
@@ -253,14 +2143,14 @@ paths:
                 firstname: { type: string }
                 lastname: { type: string }
       responses:
-        '201': { $ref: '#/components/responses/Ok' }
-        '409': { description: Username already exists }
+        '201': { $ref: '#/components/responses/Registered' }
+        '409': { $ref: '#/components/responses/UsernameTaken' }
   /auth/logout:
     put:
       tags: [Auth]
       summary: Revoke the current session
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/LoggedOut' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
   /account/profile:
@@ -268,13 +2158,13 @@ paths:
       tags: [Account]
       summary: Profile of the signed-in user
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/AccountProfile' }
   /account/role:
     get:
       tags: [Account]
       summary: Roles the user may act as
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/AccountRoles' }
     put:
       tags: [Account]
       summary: Select the active role
@@ -284,7 +2174,7 @@ paths:
           required: true
           schema: { type: integer }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/RoleSelected' }
   /account/setFirstTime:
     post:
       tags: [Account]
@@ -298,13 +2188,13 @@ paths:
                 password: { type: string }
                 confirmPassword: { type: string }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/PasswordChanged' }
   /account/permission:
     get:
       tags: [Account]
       summary: Sidebar menu tree with permission flags for the selected role
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/PermissionMenu' }
 
   /role:
     get:
@@ -323,7 +2213,7 @@ paths:
           schema: { type: string }
           description: Comma-separated permission ids
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/RoleList' }
     post:
       tags: [Roles]
       summary: Create a role
@@ -337,7 +2227,7 @@ paths:
                 enabled: { type: boolean }
                 permissionIds: { type: array, items: { type: integer } }
       responses:
-        '201': { $ref: '#/components/responses/Ok' }
+        '201': { $ref: '#/components/responses/RoleSaved' }
   /role/permission:
     get:
       tags: [Roles]
@@ -345,7 +2235,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/keyword'
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/PermissionOptions' }
   /role/{id}:
     parameters:
       - $ref: '#/components/parameters/id'
@@ -353,17 +2243,17 @@ paths:
       tags: [Roles]
       summary: Role detail
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/RoleDetail' }
     post:
       tags: [Roles]
       summary: Update a role
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/RoleSaved' }
     delete:
       tags: [Roles]
       summary: Delete a role (refused for the fixed admin role or while users hold it)
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/Deleted' }
 
   /personnel/list:
     get:
@@ -378,7 +2268,7 @@ paths:
         - { name: dateStartedAtSwuA, in: query, schema: { type: string, format: date-time } }
         - { name: dateStartedAtSwuB, in: query, schema: { type: string, format: date-time } }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/PersonnelList' }
   /personnel/short:
     get:
       tags: [Personnel]
@@ -388,7 +2278,7 @@ paths:
         - $ref: '#/components/parameters/max'
         - $ref: '#/components/parameters/keyword'
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/PersonnelShort' }
   /personnel/add:
     post:
       tags: [Personnel]
@@ -405,7 +2295,7 @@ paths:
                 roles: { type: array, items: { type: integer } }
                 info: { type: object, description: Registration fields (prefixId, firstname, lastname, citizenId, dateStartedAtSwu, personnelTypeId, imageId, ...) }
       responses:
-        '201': { $ref: '#/components/responses/Ok' }
+        '201': { $ref: '#/components/responses/SavedId' }
   /personnel/template:
     get:
       tags: [Personnel]
@@ -430,7 +2320,7 @@ paths:
               properties:
                 fileId: { type: integer }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/PersonnelImported' }
   /personnel/{id}:
     parameters:
       - $ref: '#/components/parameters/id'
@@ -438,17 +2328,17 @@ paths:
       tags: [Personnel]
       summary: Personnel detail (account, roles and registration info)
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/PersonnelDetail' }
     post:
       tags: [Personnel]
       summary: Update personnel
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/Saved' }
     delete:
       tags: [Personnel]
       summary: Delete personnel (soft delete, sessions revoked)
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/Deleted' }
   /personnel/{id}/changePassword:
     post:
       tags: [Personnel]
@@ -456,7 +2346,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/id'
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/PasswordChanged' }
   /personnel/{id}/history:
     parameters:
       - $ref: '#/components/parameters/id'
@@ -464,12 +2354,12 @@ paths:
       tags: [Personnel]
       summary: Personal history and current address
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/PersonnelHistory' }
     post:
       tags: [Personnel]
       summary: Save personal history and current address
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/Saved' }
   /personnel/{id}/emergency/list:
     get:
       tags: [Personnel]
@@ -477,7 +2367,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/id'
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/EmergencyContacts' }
   /personnel/{id}/emergency:
     post:
       tags: [Personnel]
@@ -485,7 +2375,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/id'
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/EmergencyContactsSaved' }
   /personnel/{id}/emergency/{emergencyId}:
     delete:
       tags: [Personnel]
@@ -494,7 +2384,7 @@ paths:
         - $ref: '#/components/parameters/id'
         - { name: emergencyId, in: path, required: true, schema: { type: integer } }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/Deleted' }
   /personnel/{id}/cv:
     parameters:
       - $ref: '#/components/parameters/id'
@@ -502,7 +2392,7 @@ paths:
       tags: [Personnel]
       summary: CV file reference
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/CvFile' }
     post:
       tags: [Personnel]
       summary: Upload a CV (multipart field `file`, .pdf/.docx)
@@ -514,12 +2404,12 @@ paths:
               properties:
                 file: { type: string, format: binary }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/CvUploaded' }
     delete:
       tags: [Personnel]
       summary: Remove the CV
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/CvDeleted' }
 
   /personnel/{id}/{resource}/list:
     get:
@@ -536,7 +2426,7 @@ paths:
         - $ref: '#/components/parameters/offset'
         - $ref: '#/components/parameters/max'
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/SubRecordList' }
   /personnel/{id}/{resource}:
     post:
       tags: [Personnel sub-records]
@@ -545,7 +2435,7 @@ paths:
         - $ref: '#/components/parameters/id'
         - { name: resource, in: path, required: true, schema: { type: string } }
       responses:
-        '201': { $ref: '#/components/responses/Ok' }
+        '201': { $ref: '#/components/responses/SubRecordSaved' }
   /personnel/{id}/{resource}/{subId}:
     parameters:
       - $ref: '#/components/parameters/id'
@@ -555,17 +2445,17 @@ paths:
       tags: [Personnel sub-records]
       summary: Sub-record detail with its files
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/SubRecordDetail' }
     post:
       tags: [Personnel sub-records]
       summary: Update a sub-record
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/SubRecordSaved' }
     delete:
       tags: [Personnel sub-records]
       summary: Delete a sub-record and its files
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/Deleted' }
 
   /personnel/leave/report/list:
     get:
@@ -580,7 +2470,7 @@ paths:
         - { name: dateStart, in: query, schema: { type: string, format: date-time } }
         - { name: dateEnd, in: query, schema: { type: string, format: date-time } }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/LeaveReport' }
   /personnel/training/report/list:
     get:
       tags: [Reports]
@@ -594,7 +2484,7 @@ paths:
         - { name: year, in: query, schema: { type: string }, description: Buddhist year }
         - { name: numberOfYears, in: query, schema: { type: string, enum: ['1', '2'] }, description: 1 = 3 years, 2 = 6 years }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/TrainingReport' }
   /academic/report/list:
     get:
       tags: [Reports]
@@ -605,7 +2495,7 @@ paths:
         - $ref: '#/components/parameters/keyword'
         - { name: educationYear, in: query, schema: { type: string }, description: Comma-separated educationYear master ids }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/AcademicReport' }
 
   /researches:
     get:
@@ -619,7 +2509,7 @@ paths:
         - { name: leaderId, in: query, schema: { type: string } }
         - { name: dataTypeId, in: query, schema: { type: string }, description: Impact factor ids }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/ResearchList' }
     post:
       tags: [Research]
       summary: Create a research
@@ -646,7 +2536,7 @@ paths:
                 cost: { type: number }
                 files: { type: array, items: { $ref: '#/components/schemas/FileChange' } }
       responses:
-        '201': { $ref: '#/components/responses/Ok' }
+        '201': { $ref: '#/components/responses/SavedId' }
   /researches/{id}:
     parameters:
       - $ref: '#/components/parameters/id'
@@ -654,17 +2544,17 @@ paths:
       tags: [Research]
       summary: Research detail (`responseObject.researches`)
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/ResearchDetail' }
     post:
       tags: [Research]
       summary: Update a research
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/SavedId' }
     delete:
       tags: [Research]
       summary: Delete a research
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/Deleted' }
   /researches/template:
     get:
       tags: [Research]
@@ -682,7 +2572,7 @@ paths:
       tags: [Research]
       summary: Import from an uploaded template
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/WorkImported' }
 
   /article:
     get:
@@ -697,12 +2587,12 @@ paths:
         - { name: articleType, in: query, schema: { type: string } }
         - { name: dataTypeId, in: query, schema: { type: string } }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/ArticleList' }
     post:
       tags: [Articles]
       summary: Create an article (body like research plus `articleType`, `author`)
       responses:
-        '201': { $ref: '#/components/responses/Ok' }
+        '201': { $ref: '#/components/responses/SavedId' }
   /article/{id}:
     parameters:
       - $ref: '#/components/parameters/id'
@@ -710,17 +2600,17 @@ paths:
       tags: [Articles]
       summary: Article detail (`responseObject.article`)
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/ArticleDetail' }
     post:
       tags: [Articles]
       summary: Update an article
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/SavedId' }
     delete:
       tags: [Articles]
       summary: Delete an article
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/Deleted' }
   /article/template:
     get:
       tags: [Articles]
@@ -738,7 +2628,7 @@ paths:
       tags: [Articles]
       summary: Import from an uploaded template
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/WorkImported' }
 
   /textbook:
     get:
@@ -751,12 +2641,12 @@ paths:
         - { name: recordYear, in: query, schema: { type: string } }
         - { name: textbookOwner, in: query, schema: { type: string } }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/TextbookList' }
     post:
       tags: [Textbooks]
       summary: Create a textbook (body like research plus `author`, `experts`, `funding` text)
       responses:
-        '201': { $ref: '#/components/responses/Ok' }
+        '201': { $ref: '#/components/responses/SavedId' }
   /textbook/{id}:
     parameters:
       - $ref: '#/components/parameters/id'
@@ -764,17 +2654,17 @@ paths:
       tags: [Textbooks]
       summary: Textbook detail (`responseObject.textbook`)
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/TextbookDetail' }
     post:
       tags: [Textbooks]
       summary: Update a textbook
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/SavedId' }
     delete:
       tags: [Textbooks]
       summary: Delete a textbook
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/Deleted' }
   /textbook/template:
     get:
       tags: [Textbooks]
@@ -792,7 +2682,7 @@ paths:
       tags: [Textbooks]
       summary: Import from an uploaded template
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/WorkImported' }
 
   /academic/list:
     get:
@@ -806,19 +2696,19 @@ paths:
         - { name: budgetSourceIds, in: query, schema: { type: string } }
         - { name: ownerIds, in: query, schema: { type: string } }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/AcademicList' }
   /academic/owner:
     get:
       tags: [Academic services]
       summary: Project owners for the filter dropdown
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/AcademicOwners' }
   /academic:
     post:
       tags: [Academic services]
       summary: Create a project (budgetSourceId 1 = income, 2 = government budget, 3 = registration fee)
       responses:
-        '201': { $ref: '#/components/responses/Ok' }
+        '201': { $ref: '#/components/responses/SavedId' }
   /academic/{id}:
     parameters:
       - $ref: '#/components/parameters/id'
@@ -826,17 +2716,17 @@ paths:
       tags: [Academic services]
       summary: Project detail (`responseObject.academic`)
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/AcademicDetail' }
     post:
       tags: [Academic services]
       summary: Update a project
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/SavedId' }
     delete:
       tags: [Academic services]
       summary: Delete a project
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/Deleted' }
   /academic/template:
     get:
       tags: [Academic services]
@@ -854,26 +2744,26 @@ paths:
       tags: [Academic services]
       summary: Import from an uploaded template
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/AcademicImported' }
 
   /dashboard/personnel/agency:
     get:
       tags: [Dashboards]
       summary: Personnel per agency with vacancies and percentages (`/export` variant returns .xlsx)
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/DashboardPersonnelAgency' }
   /dashboard/personnel/educationLevel:
     get:
       tags: [Dashboards]
       summary: Highest education level per personnel type
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/DashboardEducationLevel' }
   /dashboard/personnel/academicPosition:
     get:
       tags: [Dashboards]
       summary: Academic positions per personnel type
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/DashboardAcademicPosition' }
   /dashboard/researches/percent:
     get:
       tags: [Dashboards]
@@ -883,7 +2773,7 @@ paths:
         - { name: year, in: query, schema: { type: string } }
         - { name: numberOfYears, in: query, schema: { type: string, enum: ['1', '2'] } }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/DashboardResearchPercent' }
   /dashboard/researches/year:
     get:
       tags: [Dashboards]
@@ -896,19 +2786,19 @@ paths:
         - { name: year, in: query, schema: { type: string } }
         - { name: numberOfYear, in: query, schema: { type: string } }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/DashboardResearchYear' }
   /dashboard/researches/agency:
     get:
       tags: [Dashboards]
       summary: Research count per agency per year
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/DashboardResearchAgency' }
   /dashboard/researches/funding:
     get:
       tags: [Dashboards]
       summary: Internal vs external funding per year
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/DashboardResearchFunding' }
   /dashboard/academic/owner/summary:
     get:
       tags: [Dashboards]
@@ -919,19 +2809,19 @@ paths:
         - { name: year, in: query, schema: { type: string } }
         - { name: yearPrevCount, in: query, schema: { type: string, enum: ['3', '6'] } }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/DashboardAcademicOwner' }
   /dashboard/academic/budgetSource/summary:
     get:
       tags: [Dashboards]
       summary: Budget per source per budget year
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/DashboardBudgetAmount' }
   /dashboard/academic/budgetSource/amountSummary:
     get:
       tags: [Dashboards]
       summary: Project count per source per year
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/DashboardBudgetCount' }
 
   /master/{list}:
     get:
@@ -949,7 +2839,7 @@ paths:
       parameters:
         - { name: list, in: path, required: true, schema: { type: string } }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/MasterLookup' }
 
   /masterManagement/{type}:
     parameters:
@@ -962,7 +2852,7 @@ paths:
         - $ref: '#/components/parameters/max'
         - $ref: '#/components/parameters/keyword'
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/MasterManagedList' }
     post:
       tags: [Master data management]
       summary: Create an item
@@ -977,7 +2867,7 @@ paths:
                 amount: { type: integer, description: agency only (number of positions) }
                 parent: { type: string, description: leaveType only, annualLeave or educationalLeave }
       responses:
-        '201': { $ref: '#/components/responses/Ok' }
+        '201': { $ref: '#/components/responses/MasterManagedSaved' }
   /masterManagement/{type}/{id}:
     parameters:
       - $ref: '#/components/parameters/masterType'
@@ -986,17 +2876,17 @@ paths:
       tags: [Master data management]
       summary: Item detail
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/MasterManagedItem' }
     post:
       tags: [Master data management]
       summary: Update an item
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/MasterManagedSaved' }
     delete:
       tags: [Master data management]
       summary: Delete an item (soft delete)
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/Deleted' }
 
   /history/list:
     get:
@@ -1011,19 +2901,19 @@ paths:
         - { name: dateA, in: query, schema: { type: string, format: date-time } }
         - { name: dateB, in: query, schema: { type: string, format: date-time } }
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/HistoryList' }
   /history/role:
     get:
       tags: [History]
       summary: Roles for the filter
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/HistoryRoles' }
   /history/module:
     get:
       tags: [History]
       summary: Menus for the filter
       responses:
-        '200': { $ref: '#/components/responses/Ok' }
+        '200': { $ref: '#/components/responses/HistoryModules' }
 
   /fileupload:
     post:
@@ -1037,8 +2927,4 @@ paths:
               properties:
                 file: { type: string, format: binary }
       responses:
-        '201':
-          description: '`{ fileId, filename, url }` to reference from a record'
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/Envelope' }
+        '201': { $ref: '#/components/responses/FileUploaded' }
